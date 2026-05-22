@@ -1,11 +1,15 @@
 import type { ContactFormData, Client } from "@/types";
 
-const LINE_CHANNEL_TOKEN = process.env.LINE_CHANNEL_ACCESS_TOKEN!;
-const LINE_ADMIN_ID      = process.env.LINE_ADMIN_USER_ID!;
-const LINE_NOTIFY_TOKEN  = process.env.LINE_NOTIFY_TOKEN!;
+const LINE_CHANNEL_TOKEN = process.env.LINE_CHANNEL_ACCESS_TOKEN;
+const LINE_ADMIN_ID      = process.env.LINE_ADMIN_USER_ID;
+const LINE_NOTIFY_TOKEN  = process.env.LINE_NOTIFY_TOKEN;
 
 // ── LINE Notify (ส่งหา Group/Token) ──────────────────────────────────
 async function lineNotify(message: string): Promise<boolean> {
+  if (!LINE_NOTIFY_TOKEN || LINE_NOTIFY_TOKEN === "your-line-notify-token") {
+    console.log("LINE_NOTIFY_TOKEN is missing or placeholder. Skipping notification.");
+    return false;
+  }
   try {
     const res = await fetch("https://notify-api.line.me/api/notify", {
       method: "POST",
@@ -23,6 +27,10 @@ async function lineNotify(message: string): Promise<boolean> {
 
 // ── LINE Messaging API (ส่ง Push Message) ────────────────────────────
 async function linePushMessage(userId: string, messages: object[]) {
+  if (!LINE_CHANNEL_TOKEN || LINE_CHANNEL_TOKEN === "your-line-channel-token") {
+    console.log("LINE_CHANNEL_ACCESS_TOKEN is missing or placeholder. Skipping push.");
+    return false;
+  }
   try {
     const res = await fetch("https://api.line.me/v2/bot/message/push", {
       method: "POST",
