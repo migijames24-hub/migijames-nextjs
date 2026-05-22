@@ -127,6 +127,17 @@ export interface ApiResponse<T = void> {
 }
 
 // ── Client Astro Matching ─────────────────────────────────────────────
+export type DestinyFocus =
+  | 'money'
+  | 'love'
+  | 'health'
+  | 'career'
+  | 'power'
+  | 'inner-peace'
+  | 'confidence'
+  | 'communication'
+  | 'spiritual';
+
 export interface ZodiacProfile {
   sign: string;
   element: string;
@@ -147,9 +158,40 @@ export interface RecommendedStone {
   power_level: number;
 }
 
+export interface EnergyLevel {
+  label: string;
+  value: number; // 0 to 100
+}
+
+export interface FingerGuidance {
+  finger: string;
+  hand: string;
+  energy: string;
+  description: string;
+}
+
+export interface SacredPractice {
+  thought: string;
+  speech: string;
+  action: string;
+  ritual: string;
+}
+
 export interface AstroMatchClientResult {
   zodiac: ZodiacProfile;
   recommended_stones: RecommendedStone[];
   personal_message: string;
+  // New deep advisor fields
+  yin_yang: {
+    type: 'Yin (พลังงานหยั่งรู้ สงบ อ่อนโยน)' | 'Yang (พลังงานสร้างสรรค์ ขับเคลื่อน มุ่งมั่น)';
+    description: string;
+  };
+  life_energy_levels: EnergyLevel[];
+  soul_resonance: {
+    deep_need: string;
+    description: string;
+  };
+  finger_guidance: FingerGuidance;
+  sacred_practice: SacredPractice;
 }
 
