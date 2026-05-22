@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createAdminClient } from "@/lib/supabase";
+import { createAdminClient } from "@/lib/supabase-admin";
 import { sendContactConfirmation } from "@/lib/resend";
 import { notifyNewContact } from "@/lib/line";
 import { getPresignedUploadUrl, buildKey } from "@/lib/r2";

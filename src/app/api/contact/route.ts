@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createAdminClient, mapGoalToEnergyGoal } from "@/lib/supabase";
+import { createAdminClient, mapGoalToEnergyGoal } from "@/lib/supabase-admin";
 import { sendContactConfirmation, sendAdminContactAlert } from "@/lib/resend";
 import { notifyNewContact } from "@/lib/line";
 import type { ContactFormData, ApiResponse } from "@/types";
