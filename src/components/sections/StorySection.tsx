@@ -48,7 +48,7 @@ export default function StorySection() {
               <em className="font-serif-italic text-champagne-500 not-italic">ทุกร้านจิวเวลรี่ที่คุณเคยรู้จัก</em>
             </h2>
 
-            <div className="space-y-6 font-sans text-xs md:text-[13px] text-ink-600 leading-relaxed font-thai tracking-wider opacity-95">
+            <div className="space-y-6 font-sans text-[15px] md:text-[14px] text-ink-700 leading-relaxed font-thai tracking-wide">
               {/* AEO: Direct definition — answers "MigiJames คืออะไร" */}
               <p>
                 <strong>MigiJames</strong> คือแบรนด์ <strong>อัญมณีสั่งทำเฉพาะบุคคล (Bespoke Sacred Jewelry)</strong> ในประเทศไทย
@@ -81,13 +81,13 @@ export default function StorySection() {
             <div className="grid grid-cols-2 gap-6 pt-6 border-t border-champagne-200/50">
               <div>
                 <h4 className="font-prompt text-sm font-bold text-ink-800 tracking-wider mb-2">✦ Cosmic Resonance</h4>
-                <p className="font-sans text-[11px] text-ink-400 font-thai tracking-widest leading-relaxed">
+                <p className="font-sans text-[13px] text-ink-600 font-thai tracking-wide leading-relaxed">
                   ปรับความถี่อัญมณีให้สอดรับดวงชะตาและราศีเฉพาะบุคคล
                 </p>
               </div>
               <div>
                 <h4 className="font-prompt text-sm font-bold text-ink-800 tracking-wider mb-2">✦ Pure Masterpiece</h4>
-                <p className="font-sans text-[11px] text-ink-400 font-thai tracking-widest leading-relaxed">
+                <p className="font-sans text-[13px] text-ink-600 font-thai tracking-wide leading-relaxed">
                   หัตถกรรมชิ้นเดียวในโลก คัดสรรเพื่อจิตวิญญาณคุณโดยเฉพาะ
                 </p>
               </div>

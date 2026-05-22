@@ -100,7 +100,7 @@ export default function HeroSection() {
         </p>
 
         {/* Quiet Luxury Short Descriptor */}
-        <p className="font-sans text-xs md:text-[13px] text-ink-700 max-w-lg mx-auto mb-12 leading-relaxed tracking-widest font-thai font-medium">
+        <p className="font-sans text-[15px] md:text-[14px] text-ink-700 max-w-lg mx-auto mb-12 leading-relaxed tracking-wide font-thai font-medium">
           เราไม่ได้รังสรรค์เพียงเครื่องประดับ แต่เราออกแบบช่องพลังงานเฉพาะบุคคล<br />
           ผ่านศาสตร์อัญมณีล้ำค่าและแผนผังพลังดวงดาวของจิตวิญญาณคุณอย่างแท้จริง
         </p>

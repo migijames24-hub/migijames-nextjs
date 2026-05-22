@@ -42,7 +42,7 @@ export default function BespokeSection() {
             </h2>
           </div>
           <div className="lg:col-span-5 animate-fade-up lg:pt-8">
-            <p className="font-sans text-xs md:text-[13px] text-ink-500 leading-relaxed font-thai tracking-wider opacity-90">
+            <p className="font-sans text-[15px] md:text-[14px] text-ink-700 leading-relaxed font-thai tracking-wide">
               ทุกชิ้นงานสั่งทำของ MigiJames เริ่มต้นขึ้นด้วยความอ่อนโยนจากการทำความเข้าใจสภาวะภายในของคุณ ผ่านกระบวนการที่ออกแบบอย่างเป็นระบบและเคารพต่อการสั่นสะเทือนทางธรรมชาติสูงสุด
             </p>
           </div>
@@ -67,7 +67,7 @@ export default function BespokeSection() {
                   {step.title}
                 </h3>
                 
-                <p className="font-sans text-[11px] text-ink-500 leading-relaxed font-thai tracking-wider opacity-90">
+                <p className="font-sans text-[13px] text-ink-600 leading-relaxed font-thai tracking-wide">
                   {step.desc}
                 </p>
               </div>

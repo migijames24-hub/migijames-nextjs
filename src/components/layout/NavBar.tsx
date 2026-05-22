@@ -109,7 +109,7 @@ export default function NavBar() {
               key={item.label}
               href={item.href}
               onClick={() => setMenuOpen(false)}
-              className="block font-sans text-[10px] tracking-[0.25em] uppercase font-bold text-ink-600
+              className="block font-sans text-sm tracking-[0.2em] uppercase font-bold text-ink-700
                          hover:text-champagne-600 transition-colors duration-500"
             >
               {item.label}
@@ -119,14 +119,14 @@ export default function NavBar() {
             <a
               href="#astro-match"
               onClick={() => setMenuOpen(false)}
-              className="text-center font-sans text-[10px] tracking-[0.2em] uppercase font-bold text-champagne-600 py-2 font-thai"
+              className="text-center font-sans text-sm tracking-[0.15em] uppercase font-bold text-champagne-600 py-2 font-thai"
             >
               วิเคราะห์พลังดวงดาว
             </a>
             <a
               href="#booking"
               onClick={() => setMenuOpen(false)}
-              className="block px-4 py-3 bg-ink-800 text-cream-50 text-center text-[10px] tracking-[0.2em] uppercase font-bold rounded-sm
+              className="block px-4 py-3.5 bg-ink-800 text-cream-50 text-center text-sm tracking-[0.15em] uppercase font-bold rounded-sm
                          hover:bg-champagne-600 hover:text-white transition-all duration-500"
             >
               Request Call

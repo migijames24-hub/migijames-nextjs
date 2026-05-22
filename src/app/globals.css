@@ -121,6 +121,16 @@ h1, h2, h3, h4 { font-family: var(--font-prompt); }
   }
 }
 
+/* ── Mobile Readability ────────────────────────────────────────────── */
+@media (max-width: 639px) {
+  /* Bump root size → all rem values scale up proportionally */
+  html { font-size: 17px; }
+  /* Looser line-height for Thai script on small screens */
+  p, li { line-height: 1.9; }
+  /* Prevent iOS auto-zoom on inputs */
+  body { -webkit-text-size-adjust: 100%; }
+}
+
 /* ── Keyframes ─────────────────────────────────────────────────────── */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(16px); }

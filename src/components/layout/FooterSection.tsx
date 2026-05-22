@@ -14,7 +14,7 @@ export default function FooterSection() {
                 <div className="font-serif text-xl text-ink-800 font-bold">
                   <em className="text-champagne-600 not-italic">Migi</em>James
                 </div>
-                <p className="font-sans text-[8px] tracking-[0.3em] text-ink-400 uppercase font-semibold">
+                <p className="font-sans text-[10px] tracking-[0.25em] text-ink-500 uppercase font-semibold">
                   Sacred Alchemical Jewelry
                 </p>
               </div>
@@ -40,7 +40,7 @@ export default function FooterSection() {
                 <li key={item.label}>
                   <a
                     href={item.href}
-                    className="font-sans text-[12px] tracking-[0.15em] text-ink-500
+                    className="font-sans text-[14px] tracking-[0.1em] text-ink-600
                                hover:text-champagne-600 transition-colors duration-300 font-semibold"
                   >
                     {item.label}
@@ -63,10 +63,10 @@ export default function FooterSection() {
         </div>
 
         <div className="border-t border-champagne-200/50 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="font-sans text-[11px] text-ink-400 font-thai">
+          <p className="font-sans text-[13px] text-ink-500 font-thai">
             © 2026 MigiJames. All rights reserved.
           </p>
-          <p className="font-sans text-[11px] text-ink-300 italic font-thai">
+          <p className="font-sans text-[12px] text-ink-400 italic font-thai">
             Designed with love — Sacred Alchemical Jewelry Since 2018
           </p>
         </div>

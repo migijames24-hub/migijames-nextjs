@@ -15,7 +15,7 @@ export default function CollectionsSection() {
           <h2 className="font-prompt text-[clamp(2rem,4vw,3.2rem)] font-light text-ink-800 tracking-wide mb-6">
             5 คอลเลคชั่นพลังงาน <em className="font-serif-italic text-champagne-500 not-italic">อัญมณีลิขิตชะตา</em>
           </h2>
-          <p className="font-sans text-xs md:text-[13px] text-ink-400 max-w-xl mx-auto leading-relaxed tracking-wider font-thai opacity-90">
+          <p className="font-sans text-[15px] md:text-[14px] text-ink-600 max-w-xl mx-auto leading-relaxed tracking-wide font-thai">
             คัดสรรคลื่นพลังธรรมชาติที่ตรงกับตัวตนและแผนที่ดวงดาวของคุณ เพื่อดึงดูดกระแสพลังงานชีวิตที่เป็นระบบ นำความสงบและรุ่งเรืองเข้ามาสู่ชีวิตอย่างไร้รอยต่อ
           </p>
         </div>
@@ -51,7 +51,7 @@ export default function CollectionsSection() {
                 "{item.tagline}"
               </div>
 
-              <p className="font-sans text-[11px] text-ink-500 leading-relaxed min-h-[4rem] font-thai opacity-90">
+              <p className="font-sans text-[13px] text-ink-600 leading-relaxed min-h-[4rem] font-thai">
                 {item.description}
               </p>
 
@@ -96,7 +96,7 @@ export default function CollectionsSection() {
                 {HERO_PRODUCT.name}
               </h3>
 
-              <p className="font-sans text-xs sm:text-[13px] text-ink-600 leading-relaxed mb-8 font-thai tracking-wider opacity-95">
+              <p className="font-sans text-[15px] sm:text-[14px] text-ink-700 leading-relaxed mb-8 font-thai tracking-wide">
                 {HERO_PRODUCT.description} การคัดสรรแร่อัญมณีพิเศษเพื่อสอดประสานกับแรงดึงดูดธรรมชาติ รังสรรค์ด้วยประณีตศิลป์ชั้นสูงเพื่อให้ตัวคุณและพลังงานแวดล้อมสอดประสานกันอย่างสมบูรณ์แบบสูงสุด
               </p>
 
@@ -113,7 +113,7 @@ export default function CollectionsSection() {
               </div>
 
               <div className="border-t border-champagne-200 pt-8 mb-8">
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-y-3.5 gap-x-6 text-[11px] text-ink-500 font-thai tracking-wider leading-relaxed">
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-y-3.5 gap-x-6 text-[13px] text-ink-600 font-thai tracking-wide leading-relaxed">
                   <li className="flex items-center gap-2">
                     <span className="text-champagne-500 text-sm">✦</span> พลังงานดึงดูดความอุดมสมบูรณ์ไม่สิ้นสุด
                   </li>
