@@ -21,46 +21,49 @@ export default function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-obsidian"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-cream-50"
     >
       {/* ── Atmospheric backgrounds ── */}
       <div className="absolute inset-0">
-        {/* Deep radial gradients */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-5%,rgba(201,169,110,0.15),transparent)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_60%_at_20%_80%,rgba(139,107,166,0.08),transparent)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_40%_50%_at_80%_70%,rgba(42,107,90,0.07),transparent)]" />
+        {/* Subtle linen/grain overlay */}
+        <div className="absolute inset-0 bg-[url('/images/texture.png')] opacity-[0.02] pointer-events-none" />
+        
+        {/* Deep warm radial gradients */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-5%,rgba(201,168,132,0.15),transparent)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_60%_at_20%_80%,rgba(232,217,197,0.25),transparent)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_40%_50%_at_80%_70%,rgba(201,168,132,0.12),transparent)]" />
 
         {/* Diamond wireframe - subtle background graphic */}
-        <div className="absolute inset-0 flex items-center justify-center opacity-[0.035]">
+        <div className="absolute inset-0 flex items-center justify-center opacity-[0.06]">
           <svg viewBox="0 0 500 500" className="w-[700px] h-[700px]">
             <polygon points="250,30 470,180 400,470 100,470 30,180"
-              fill="none" stroke="#c9a96e" strokeWidth="0.6" />
+              fill="none" stroke="#C9A884" strokeWidth="0.8" />
             <polygon points="250,30 470,180 250,250"
-              fill="none" stroke="#c9a96e" strokeWidth="0.3" />
+              fill="none" stroke="#C9A884" strokeWidth="0.4" />
             <polygon points="250,30 30,180 250,250"
-              fill="none" stroke="#c9a96e" strokeWidth="0.3" />
+              fill="none" stroke="#C9A884" strokeWidth="0.4" />
             <polygon points="250,250 470,180 400,470"
-              fill="none" stroke="#c9a96e" strokeWidth="0.3" />
+              fill="none" stroke="#C9A884" strokeWidth="0.4" />
             <polygon points="250,250 30,180 100,470"
-              fill="none" stroke="#c9a96e" strokeWidth="0.3" />
+              fill="none" stroke="#C9A884" strokeWidth="0.4" />
             <polygon points="250,250 400,470 100,470"
-              fill="none" stroke="#c9a96e" strokeWidth="0.3" />
+              fill="none" stroke="#C9A884" strokeWidth="0.4" />
             <line x1="250" y1="30" x2="250" y2="470"
-              stroke="#c9a96e" strokeWidth="0.2" />
+              stroke="#C9A884" strokeWidth="0.3" />
             <line x1="30" y1="180" x2="470" y2="180"
-              stroke="#c9a96e" strokeWidth="0.2" />
+              stroke="#C9A884" strokeWidth="0.3" />
             <circle cx="250" cy="250" r="160"
-              fill="none" stroke="#c9a96e" strokeWidth="0.3" />
+              fill="none" stroke="#C9A884" strokeWidth="0.4" />
             <circle cx="250" cy="250" r="80"
-              fill="none" stroke="#c9a96e" strokeWidth="0.2" />
+              fill="none" stroke="#C9A884" strokeWidth="0.3" />
           </svg>
         </div>
 
         {/* Diagonal pattern */}
         <div
-          className="absolute inset-0 opacity-[0.025]"
+          className="absolute inset-0 opacity-[0.015]"
           style={{
-            backgroundImage: 'repeating-linear-gradient(45deg, #c9a96e 0, #c9a96e 1px, transparent 0, transparent 50%)',
+            backgroundImage: 'repeating-linear-gradient(45deg, #C9A884 0, #C9A884 1px, transparent 0, transparent 50%)',
             backgroundSize: '28px 28px',
           }}
         />
@@ -70,11 +73,11 @@ export default function HeroSection() {
       {PARTICLES.map((p, i) => (
         <div
           key={i}
-          className={`gem-particle ${p.size} ${p.opacity}`}
+          className={`absolute w-1 h-1 bg-champagne-400 rounded-full ${p.opacity}`}
           style={{
             left: p.left,
             bottom: '-20px',
-            animationDuration: p.duration,
+            animation: `fadeUp ${p.duration} linear infinite`,
             animationDelay: p.delay,
           }}
         />
@@ -83,43 +86,40 @@ export default function HeroSection() {
       {/* ── Hero Content ── */}
       <div
         className={`
-          relative z-10 text-center px-8
+          relative z-10 text-center px-6 max-w-4xl mx-auto
           transition-all duration-[1400ms] ease-out
           ${loaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}
         `}
       >
         {/* Eyebrow */}
-        <div className="text-eyebrow flex items-center justify-center gap-4 mb-10">
-          <span className="w-10 h-px bg-gold/50" />
+        <div className="text-xs font-semibold tracking-widest uppercase text-champagne-600 flex items-center justify-center gap-4 mb-8">
+          <span className="w-10 h-px bg-champagne-300" />
           Jewelry Story Telling · Since 2018
-          <span className="w-10 h-px bg-gold/50" />
+          <span className="w-10 h-px bg-champagne-300" />
         </div>
 
         {/* Main headline */}
-        <h1 className="text-display font-display text-white mb-4">
-          <span className="block text-display-xl">
-            <em className="text-gold not-italic">Migi</em>James
-          </span>
+        <h1 className="font-serif text-display-xl font-bold text-ink-800 mb-6">
+          <em className="text-champagne-600 not-italic">Migi</em>James
         </h1>
 
         {/* Subheadline */}
-        <p className="font-display text-display-sm text-white/35 italic font-light mb-6 tracking-wide">
-          เพชรที่เลือกคุณ — ไม่ใช่คุณเลือกเพชร
+        <p className="font-serif-italic text-2xl md:text-3xl text-ink-600 italic font-light mb-6 tracking-wide">
+          "เพชรที่เลือกคุณ — ไม่ใช่คุณเลือกเพชร"
         </p>
 
         {/* Descriptor */}
-        <p className="font-body text-[13px] text-white/35 tracking-[0.18em] max-w-[440px] mx-auto mb-14 leading-[2.2] font-light">
-          เราไม่ได้ขายเครื่องประดับ<br />
-          เราออกแบบพลังงานเฉพาะบุคคล<br />
-          ผ่านศาสตร์อัญมณีและพื้นดวงชะตา
+        <p className="font-sans text-sm md:text-base text-ink-500 max-w-md mx-auto mb-10 leading-relaxed font-thai">
+          เราไม่ได้ขายเครื่องประดับ แต่เราออกแบบพลังงานเฉพาะบุคคล<br />
+          ผ่านศาสตร์อัญมณีและพื้นดวงชะตาของคุณอย่างแท้จริง
         </p>
 
         {/* CTAs */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a href="#astro" className="btn-gold">
-            วิเคราะห์ดวงฟรี
+          <a href="#astro" className="btn-primary min-w-[180px] shadow-champagne-md">
+            🔮 วิเคราะห์ดวงฟรี
           </a>
-          <a href="#collections" className="btn-outline-light">
+          <a href="#collections" className="btn-outline min-w-[180px]">
             ชม Collection
           </a>
         </div>
@@ -131,9 +131,9 @@ export default function HeroSection() {
             { value: '7+',   label: 'ปีประสบการณ์' },
             { value: '100%', label: 'เฉพาะบุคคล' },
           ].map((item, i) => (
-            <div key={item.label} className={`text-center animate-fade-up-delay-${i+1}`}>
-              <div className="font-display text-2xl text-gold font-light tracking-widest">{item.value}</div>
-              <div className="font-body text-[9px] tracking-[0.3em] uppercase text-white/30 mt-2">
+            <div key={item.label} className="text-center">
+              <div className="font-serif text-2xl text-champagne-600 font-bold tracking-wider">{item.value}</div>
+              <div className="font-sans text-[9px] tracking-[0.25em] uppercase text-ink-400 font-semibold mt-2">
                 {item.label}
               </div>
             </div>
@@ -142,10 +142,11 @@ export default function HeroSection() {
       </div>
 
       {/* ── Scroll indicator ── */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 opacity-30">
-        <span className="font-body text-[8px] tracking-[0.4em] text-white uppercase">Scroll</span>
-        <div className="w-px h-12 bg-gradient-to-b from-gold to-transparent animate-pulse-slow" />
+      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 opacity-40">
+        <span className="font-sans text-[8px] tracking-[0.4em] text-ink-400 uppercase font-semibold">Scroll</span>
+        <div className="w-px h-12 bg-gradient-to-b from-champagne-400 to-transparent" />
       </div>
     </section>
   )
 }
+

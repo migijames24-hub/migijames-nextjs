@@ -5,7 +5,7 @@ import Link from 'next/link'
 const NAV_ITEMS = [
   { label: 'Collections', href: '#collections' },
   { label: 'Bespoke',     href: '#bespoke' },
-  { label: 'Astro Match', href: '#astro' },
+  { label: 'Astro Match', href: '#astro-match' },
   { label: 'Story',       href: '#story' },
 ]
 
@@ -23,34 +23,34 @@ export default function NavBar() {
     <nav
       className={`
         fixed top-0 left-0 right-0 z-50
-        transition-all duration-700
+        transition-all duration-500
         ${scrolled
-          ? 'bg-obsidian/90 backdrop-blur-md border-b border-white/5 py-4'
-          : 'py-6'
+          ? 'bg-cream-100/90 backdrop-blur-md border-b border-champagne-200/50 py-3 shadow-warm-sm'
+          : 'bg-transparent py-5'
         }
       `}
     >
-      <div className="section-inner px-8 flex items-center justify-between">
+      <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
 
         {/* Logo */}
         <Link href="/" className="flex flex-col leading-none group">
-          <span className="font-display text-2xl tracking-[0.05em] text-white font-light
-                           group-hover:text-gold transition-colors duration-300">
-            <em className="text-gold not-italic">Migi</em>James
+          <span className="font-serif text-2xl tracking-[0.05em] text-ink-800 font-bold
+                           group-hover:text-champagne-600 transition-colors duration-300">
+            <em className="text-champagne-600 not-italic">Migi</em>James
           </span>
-          <span className="font-body text-[8px] tracking-[0.4em] text-white/30 uppercase mt-0.5">
+          <span className="font-sans text-[8px] tracking-[0.4em] text-ink-400 uppercase mt-0.5 font-semibold">
             Jewelry Story Telling
           </span>
         </Link>
 
         {/* Desktop nav */}
-        <ul className="hidden md:flex items-center gap-10">
+        <ul className="hidden md:flex items-center gap-8">
           {NAV_ITEMS.map(item => (
             <li key={item.label}>
               <a
                 href={item.href}
-                className="font-body text-[10px] tracking-[0.25em] uppercase
-                           text-white/40 hover:text-white transition-colors duration-300"
+                className="font-sans text-[11px] tracking-[0.2em] uppercase font-semibold
+                           text-ink-500 hover:text-ink-800 transition-colors duration-300"
               >
                 {item.label}
               </a>
@@ -61,15 +61,15 @@ export default function NavBar() {
         {/* CTA */}
         <div className="hidden md:flex items-center gap-6">
           <a
-            href="#astro"
-            className="font-body text-[10px] tracking-[0.25em] uppercase
-                       text-gold/70 hover:text-gold transition-colors duration-300"
+            href="#astro-match"
+            className="font-sans text-[11px] tracking-[0.2em] uppercase font-bold
+                       text-champagne-600 hover:text-champagne-700 transition-colors duration-300"
           >
-            วิเคราะห์ดวงฟรี
+            🔮 วิเคราะห์ดวงฟรี
           </a>
           <a
             href="#booking"
-            className="btn-gold"
+            className="btn-primary text-[10px] tracking-[0.15em] uppercase px-5 py-2.5 rounded shadow-champagne-sm"
           >
             นัดปรึกษา
           </a>
@@ -77,9 +77,10 @@ export default function NavBar() {
 
         {/* Mobile menu button */}
         <button
-          className="md:hidden text-white/60 hover:text-white transition-colors p-2"
+          className="md:hidden text-ink-600 hover:text-ink-800 transition-colors p-2"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="เปิดเมนู"
+          suppressHydrationWarning={true}
         >
           <div className="space-y-1.5">
             <span className={`block w-6 h-px bg-current transition-all duration-300 origin-center
@@ -94,27 +95,37 @@ export default function NavBar() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="md:hidden bg-obsidian/95 border-t border-white/5 px-8 py-8 space-y-6">
+        <div className="md:hidden bg-cream-100/95 border-t border-champagne-200 px-6 py-6 space-y-4 shadow-warm-md">
           {NAV_ITEMS.map(item => (
             <a
               key={item.label}
               href={item.href}
               onClick={() => setMenuOpen(false)}
-              className="block font-body text-[11px] tracking-[0.3em] uppercase text-white/50
-                         hover:text-gold transition-colors duration-300"
+              className="block font-sans text-[11px] tracking-[0.25em] uppercase font-semibold text-ink-600
+                         hover:text-champagne-600 transition-colors duration-300"
             >
               {item.label}
             </a>
           ))}
-          <a
-            href="#booking"
-            onClick={() => setMenuOpen(false)}
-            className="block btn-gold text-center mt-4"
-          >
-            นัดปรึกษา
-          </a>
+          <div className="pt-2 flex flex-col gap-3">
+            <a
+              href="#astro-match"
+              onClick={() => setMenuOpen(false)}
+              className="text-center font-sans text-[11px] tracking-[0.2em] uppercase font-bold text-champagne-600 py-2"
+            >
+              🔮 วิเคราะห์ดวงฟรี
+            </a>
+            <a
+              href="#booking"
+              onClick={() => setMenuOpen(false)}
+              className="block btn-primary text-center py-3 text-xs tracking-[0.15em] uppercase"
+            >
+              นัดปรึกษา
+            </a>
+          </div>
         </div>
       )}
     </nav>
   )
 }
+

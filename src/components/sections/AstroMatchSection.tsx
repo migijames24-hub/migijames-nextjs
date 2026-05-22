@@ -1,21 +1,21 @@
 'use client'
 import { useState } from 'react'
 import { buildAstroMatchResult } from '@/lib/astro'
-import type { AstroMatchResult } from '@/types'
+import type { AstroMatchClientResult } from '@/types'
 
 type Purpose = 'money' | 'love' | 'health' | 'power'
 
 const PURPOSES: { value: Purpose; label: string; icon: string }[] = [
-  { value: 'money',  label: 'เสริมการเงิน',  icon: '✦' },
-  { value: 'love',   label: 'เสริมความรัก',  icon: '♡' },
-  { value: 'health', label: 'เสริมสุขภาพ',   icon: '◈' },
-  { value: 'power',  label: 'เสริมอำนาจ',    icon: '◆' },
+  { value: 'money',  label: 'เสริมการเงิน',  icon: '💰' },
+  { value: 'love',   label: 'เสริมความรัก',  icon: '💖' },
+  { value: 'health', label: 'เสริมสุขภาพ',   icon: '🍀' },
+  { value: 'power',  label: 'เสริมอำนาจ',    icon: '👑' },
 ]
 
 export default function AstroMatchSection() {
   const [birthdate, setBirthdate] = useState('')
   const [purpose, setPurpose] = useState<Purpose>('money')
-  const [result, setResult] = useState<AstroMatchResult | null>(null)
+  const [result, setResult] = useState<AstroMatchClientResult | null>(null)
   const [loading, setLoading] = useState(false)
 
   const handleAnalyze = () => {
@@ -30,74 +30,74 @@ export default function AstroMatchSection() {
   }
 
   return (
-    <section id="astro" className="bg-obsidian py-24 md:py-32 px-8 relative">
-      <div className="section-inner relative z-10">
+    <section id="astro-match" className="bg-cream-100 py-24 md:py-32 px-6 relative overflow-hidden">
+      {/* Background radial soft light */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-champagne-200/25 blur-[120px] rounded-full pointer-events-none" />
 
-        {/* Header */}
-        <div className="grid md:grid-cols-2 gap-16 items-start mb-24">
+      <div className="max-w-7xl mx-auto relative z-10">
+        {/* Header Grid */}
+        <div className="grid md:grid-cols-2 gap-12 lg:gap-16 items-center mb-16 md:mb-20">
           <div className="animate-fade-up">
-            <div className="text-eyebrow flex items-center gap-3 mb-6 text-gold/60">
-              <span className="w-8 h-px bg-gold/40" />
+            <div className="text-xs font-semibold tracking-widest uppercase text-champagne-600 flex items-center gap-3 mb-4">
+              <span className="w-8 h-px bg-champagne-300" />
               Special Feature · Astro Matching
             </div>
-            <h2 className="font-display text-display-md text-white font-light leading-tight mb-8">
-              อัญมณีที่ <em className="text-gold not-italic">ถูกดวง</em> กับคุณ
+            <h2 className="font-serif text-display-md text-ink-800 font-bold leading-tight mb-6">
+              ค้นพบอัญมณีที่ <em className="font-serif-italic text-champagne-600 not-italic">ถูกโฉลกดวงชะตา</em> ของคุณ
             </h2>
-            <p className="font-body text-[14px] text-white/40 leading-[2] font-light max-w-sm">
-              ทุกชิ้นงานของ MigiJames เริ่มต้นด้วยความเข้าใจในพลังงานดวงชะตา 
-              ระบบจะวิเคราะห์ราศี ธาตุ และแนะนำอัญมณีที่ช่วยส่งเสริมพลังชีวิตคุณ
+            <p className="font-sans text-sm text-ink-600 leading-relaxed max-w-lg">
+              ทุกชิ้นงานของ MigiJames เริ่มต้นจากการทำความเข้าใจในพลังงานดวงชะตาเฉพาะบุคคล 
+              ระบบจะประเมินราศี ธาตุเจ้าเรือน และดาวครองเรือน เพื่อแนะนำอัญมณีนำทางชีวิตที่ช่วยฟื้นฟูและหนุนนำพลังในด้านที่คุณต้องการมากที่สุด
             </p>
           </div>
 
-          {/* Stats */}
-          <div className="grid grid-cols-2 gap-4 animate-fade-up-delay-1">
+          {/* Stats Grid */}
+          <div className="grid grid-cols-2 gap-4 animate-fade-up">
             {[
-              { n: '12', label: 'ราศี', sub: 'ครบถ้วนตามโหราศาสตร์' },
-              { n: '4',  label: 'ธาตุ', sub: 'ดิน น้ำ ลม ไฟ' },
-              { n: '30+', label: 'อัญมณี', sub: 'อัญมณีหายากทั่วโลก' },
-              { n: '1:1',  label: 'Bespoke', sub: 'ออกแบบเฉพาะบุคคล' },
+              { n: '12', label: 'ราศีดวงชะตา', sub: 'ครบถ้วนแม่นยำตามโหราศาสตร์' },
+              { n: '4',  label: 'ธาตุพลังงาน', sub: 'ดิน น้ำ ลม ไฟ บรรจบกัน' },
+              { n: '30+', label: 'ชนิดอัญมณีเลอค่า', sub: 'คัดเกรดหายากและบริสุทธิ์สูง' },
+              { n: '1:1',  label: 'Bespoke Design', sub: 'ออกแบบขึ้นชิ้นงานเดี่ยวในโลก' },
             ].map(s => (
-              <div key={s.label} className="p-6 border border-white/5 bg-white/[0.01] text-center hover:border-gold/20 transition-all duration-500">
-                <div className="font-display text-3xl text-gold font-light mb-1">{s.n}</div>
-                <div className="font-body text-[10px] tracking-[0.2em] text-white/60 uppercase mt-1">
+              <div key={s.label} className="p-6 border border-champagne-200/50 bg-white/70 backdrop-blur-sm rounded-xl text-center shadow-warm-sm hover:border-champagne-400 transition-all duration-300">
+                <div className="font-serif text-3xl text-champagne-600 font-bold mb-1">{s.n}</div>
+                <div className="font-sans text-[10px] tracking-[0.2em] text-ink-800 uppercase font-semibold mt-1">
                   {s.label}
                 </div>
-                <div className="font-body text-[9px] text-white/20 mt-2">{s.sub}</div>
+                <div className="font-sans text-[9.5px] text-ink-400 mt-2 leading-relaxed">{s.sub}</div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Interactive analyzer */}
-        <div className="border border-white/5 bg-white/[0.01] relative overflow-hidden animate-fade-up-delay-2">
-          {/* Subtle light effect */}
-          <div className="absolute -top-24 -left-24 w-48 h-48 bg-gold/5 blur-[80px] rounded-full" />
-          <div className="absolute -bottom-24 -right-24 w-48 h-48 bg-gold/5 blur-[80px] rounded-full" />
-
-          <div className="p-8 md:p-16 relative z-10">
-            <div className="text-center mb-12">
-              <span className="font-body text-[11px] tracking-[0.4em] uppercase text-gold/50">
-                ✦ &nbsp; Discover Your Gem &nbsp; ✦
-              </span>
+        {/* Interactive Analyzer Card */}
+        <div className="border border-champagne-200/80 bg-white/95 rounded-2xl shadow-champagne-sm overflow-hidden animate-fade-up">
+          <div className="p-8 md:p-12 lg:p-16 relative">
+            <div className="text-center mb-10">
+              <span className="font-serif-italic text-lg text-champagne-600 block mb-2">✦ Discover Your Celestial Resonance ✦</span>
+              <p className="font-sans text-xs text-ink-400 tracking-wider">ใส่ข้อมูลวันเกิดของคุณเพื่อเปิดตารางวิเคราะห์ดวงชะตาเฉพาะบุคคล</p>
             </div>
 
-            {/* Form */}
-            <div className="grid md:grid-cols-2 gap-8 max-w-2xl mx-auto mb-12">
+            {/* Form Fields */}
+            <div className="grid md:grid-cols-2 gap-8 max-w-2xl mx-auto mb-10">
+              {/* Date Input */}
               <div className="space-y-3">
-                <label className="block font-body text-[10px] tracking-[0.2em] uppercase text-white/40">
-                  วันเกิดของคุณ
+                <label className="block font-sans text-xs font-semibold tracking-wider text-ink-800">
+                  วันเดือนปีเกิดของคุณ
                 </label>
                 <input
                   type="date"
                   value={birthdate}
                   onChange={e => setBirthdate(e.target.value)}
-                  className="w-full bg-white/[0.02] border border-white/10 px-4 py-4 text-white font-body text-sm
-                             focus:outline-none focus:border-gold/30 transition-colors"
+                  className="input"
+                  suppressHydrationWarning={true}
                 />
               </div>
+
+              {/* Purpose Selection */}
               <div className="space-y-3">
-                <label className="block font-body text-[10px] tracking-[0.2em] uppercase text-white/40">
-                  พลังงานที่ต้องการเสริม
+                <label className="block font-sans text-xs font-semibold tracking-wider text-ink-800">
+                  พลังงานที่ต้องการเน้นเสริมส่ง
                 </label>
                 <div className="grid grid-cols-2 gap-2">
                   {PURPOSES.map(p => (
@@ -105,15 +105,15 @@ export default function AstroMatchSection() {
                       key={p.value}
                       onClick={() => setPurpose(p.value)}
                       className={`
-                        font-body text-[10px] tracking-[0.1em]
-                        py-3.5 px-3 border transition-all duration-500
+                        font-sans text-xs tracking-wide py-3 px-3 rounded-lg border font-medium flex items-center justify-center gap-2 transition-all duration-300
                         ${purpose === p.value
-                          ? 'border-gold bg-gold/5 text-gold'
-                          : 'border-white/5 text-white/30 hover:border-white/20'
+                          ? 'border-champagne-400 bg-champagne-100/50 text-champagne-700 shadow-sm'
+                          : 'border-champagne-200 bg-white text-ink-600 hover:border-champagne-300 hover:bg-cream-50'
                         }
                       `}
+                      suppressHydrationWarning={true}
                     >
-                      <span className="mr-2 text-xs">{p.icon}</span>
+                      <span>{p.icon}</span>
                       {p.label}
                     </button>
                   ))}
@@ -121,76 +121,81 @@ export default function AstroMatchSection() {
               </div>
             </div>
 
+            {/* Analyze Button */}
             <div className="text-center mb-12">
               <button
                 onClick={handleAnalyze}
                 disabled={!birthdate || loading}
                 className={`
-                  btn-gold min-w-[280px]
-                  disabled:opacity-20 disabled:cursor-not-allowed
+                  btn-primary min-w-[280px] py-3.5 shadow-warm-sm
+                  disabled:opacity-40 disabled:cursor-not-allowed
                   ${loading ? 'animate-pulse' : ''}
                 `}
+                suppressHydrationWarning={true}
               >
-                {loading ? 'วิเคราะห์พลังงาน...' : 'ค้นหาอัญมณีประจำตัว'}
+                {loading ? 'กำลังวิเคราะห์ดวงดาวชะตา...' : '🔮 ตรวจสอบอัญมณีคู่ชีวิตของคุณ'}
               </button>
             </div>
 
-            {/* Result */}
+            {/* Analysis Results Display */}
             {result && (
-              <div className="border-t border-white/5 pt-16 animate-fade-in">
+              <div className="border-t border-champagne-200/60 pt-12 mt-12 animate-fade-in">
                 {/* Zodiac header */}
-                <div className="text-center mb-12">
-                  <div className="font-display text-4xl text-white font-light mb-4 tracking-wider">
-                    {result.zodiac.sign}
+                <div className="text-center mb-10">
+                  <div className="font-serif text-4xl text-ink-800 font-bold mb-3 tracking-wide">
+                    ราศี{result.zodiac.sign}
                   </div>
-                  <div className="flex items-center justify-center gap-6 mb-6">
-                    <span className="font-body text-[11px] tracking-[0.3em] uppercase text-gold">
+                  <div className="flex items-center justify-center gap-4 mb-4">
+                    <span className="badge-collection">
                       ธาตุ{result.zodiac.element}
                     </span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-gold/30" />
-                    <span className="font-body text-[11px] tracking-[0.3em] uppercase text-white/40">
-                      ดาวครอง: {result.zodiac.ruling_planet}
+                    <span className="w-1.5 h-1.5 rounded-full bg-champagne-400" />
+                    <span className="font-sans text-xs text-ink-600 font-medium">
+                      ดาวประคองหลัก: {result.zodiac.ruling_planet}
                     </span>
                   </div>
-                  <p className="font-body text-[14px] text-white/30 leading-relaxed italic max-w-md mx-auto">
+                  <p className="font-serif-italic text-lg text-champagne-600 leading-relaxed max-w-md mx-auto">
                     "{result.zodiac.personality}"
                   </p>
                 </div>
 
-                {/* Recommended stones */}
-                <div className="grid md:grid-cols-3 gap-4 max-w-2xl mx-auto mb-12">
+                {/* Recommended Stones Grid */}
+                <div className="grid sm:grid-cols-3 gap-6 max-w-3xl mx-auto mb-10">
                   {result.recommended_stones.map((stone, i) => (
                     <div
                       key={stone.name}
-                      className="p-8 border border-white/5 bg-white/[0.01] text-center"
+                      className="p-6 border border-champagne-200/50 bg-cream-50/70 rounded-xl text-center shadow-warm-sm hover:bg-cream-50 transition-colors"
                     >
-                      <div className="text-4xl mb-6">{stone.emoji}</div>
-                      <div className="font-display text-lg text-white font-light mb-2 tracking-wide">
+                      <div className="text-4xl mb-4 filter drop-shadow-sm">{stone.emoji}</div>
+                      <div className="font-serif text-lg text-ink-800 font-bold mb-2">
                         {stone.name}
                       </div>
-                      <div className="font-body text-[12px] text-white/20 leading-relaxed mb-4">
+                      <p className="font-sans text-xs text-ink-600 leading-relaxed mb-4 min-h-[3rem]">
                         {stone.benefit}
-                      </div>
-                      <div className="flex justify-center gap-1.5">
-                        {Array.from({ length: 3 }).map((_, j) => (
-                          <span
-                            key={j}
-                            className={`w-1 h-1 rounded-full
-                              ${j < stone.power_level ? 'bg-gold' : 'bg-white/10'}`}
-                          />
-                        ))}
+                      </p>
+                      <div className="flex justify-center gap-1.5 pt-2 border-t border-champagne-200/40">
+                        <span className="text-[10px] uppercase font-bold tracking-wider text-ink-400 mr-1">Power Level</span>
+                        <div className="flex items-center gap-1">
+                          {Array.from({ length: 3 }).map((_, j) => (
+                            <span
+                              key={j}
+                              className={`w-2 h-2 rounded-full
+                                ${j < stone.power_level ? 'bg-champagne-500' : 'bg-champagne-200'}`}
+                            />
+                          ))}
+                        </div>
                       </div>
                     </div>
                   ))}
                 </div>
 
-                {/* Personal message */}
-                <div className="text-center max-w-xl mx-auto py-8 px-6 bg-gold/[0.02] border border-gold/10">
-                  <p className="font-display text-lg text-gold/80 italic leading-relaxed mb-8">
+                {/* Master Personalized Message Box */}
+                <div className="text-center max-w-2xl mx-auto py-8 px-6 bg-cream-50 border border-champagne-300 rounded-xl shadow-warm-sm">
+                  <p className="font-serif-italic text-lg text-ink-800 leading-relaxed mb-6">
                     "{result.personal_message}"
                   </p>
-                  <a href="#booking" className="btn-gold group">
-                    <span className="relative z-10">พูดคุยรายละเอียดเพิ่มเติม</span>
+                  <a href="#booking" className="btn-primary min-w-[240px]">
+                    นัดหมายออกแบบอัญมณีเฉพาะดวงชะตา 📲
                   </a>
                 </div>
               </div>

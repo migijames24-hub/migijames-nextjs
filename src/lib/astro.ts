@@ -1,4 +1,4 @@
-import type { ZodiacSign, ZodiacProfile, Element, AstroMatchResult, RecommendedStone } from '@/types'
+import type { ZodiacSign, ZodiacProfile, AstroMatchClientResult, RecommendedStone } from '@/types'
 
 // ── Zodiac Database ──────────────────────────────────────────
 export const ZODIAC_DATA: ZodiacProfile[] = [
@@ -105,7 +105,7 @@ export function getZodiacFromBirthdate(birthdate: Date): ZodiacProfile {
   const month = birthdate.getMonth() + 1
   const day = birthdate.getDate()
 
-  const boundaries: [ZodiacSign, number, number][] = [
+  const boundaries: [string, number, number][] = [
     ['ราศีมกร',  12, 22], ['ราศีกุมภ์',  1, 20],
     ['ราศีมีน',   2, 19], ['ราศีเมษ',    3, 21],
     ['ราศีพฤษภ', 4, 20],  ['ราศีเมถุน',  5, 21],
@@ -152,7 +152,7 @@ const GEM_DETAILS: Record<string, { emoji: string; power: 1 | 2 | 3 }> = {
 export function buildAstroMatchResult(
   birthdate: Date,
   purpose: 'money' | 'love' | 'health' | 'power'
-): AstroMatchResult {
+): AstroMatchClientResult {
   const zodiac = getZodiacFromBirthdate(birthdate)
 
   const purposeMessages: Record<string, string> = {

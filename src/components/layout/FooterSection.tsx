@@ -1,23 +1,23 @@
 export default function FooterSection() {
   return (
-    <footer className="bg-obsidian border-t border-white/5 py-16 px-8">
-      <div className="section-inner">
+    <footer className="bg-cream-200 border-t border-champagne-300/30 py-16 px-6">
+      <div className="max-w-6xl mx-auto">
         <div className="grid md:grid-cols-3 gap-12 mb-12">
           <div>
-            <div className="font-display text-xl text-white font-light mb-3">
-              <em className="text-gold not-italic">Migi</em>James
+            <div className="font-serif text-xl text-ink-800 font-bold mb-2">
+              <em className="text-champagne-600 not-italic">Migi</em>James
             </div>
-            <p className="font-body text-[10px] tracking-[0.3em] text-white/30 uppercase mb-4">
+            <p className="font-sans text-[10px] tracking-[0.3em] text-ink-400 uppercase mb-4 font-semibold">
               Jewelry Story Telling
             </p>
-            <p className="font-body text-[12px] text-white/30 leading-relaxed">
+            <p className="font-sans text-[13px] text-ink-600 leading-relaxed font-thai">
               ไม่ใช่แค่ขายเครื่องประดับ<br />
               เราออกแบบพลังงานเฉพาะบุคคล
             </p>
           </div>
 
           <div>
-            <div className="font-body text-[9px] tracking-[0.3em] uppercase text-gold/60 mb-5">
+            <div className="font-sans text-[10px] tracking-[0.25em] uppercase text-champagne-600 font-bold mb-5">
               Navigation
             </div>
             <ul className="space-y-3">
@@ -31,8 +31,8 @@ export default function FooterSection() {
                 <li key={item.label}>
                   <a
                     href={item.href}
-                    className="font-body text-[11px] tracking-[0.2em] text-white/30
-                               hover:text-gold transition-colors duration-300"
+                    className="font-sans text-[12px] tracking-[0.15em] text-ink-500
+                               hover:text-champagne-600 transition-colors duration-300 font-semibold"
                   >
                     {item.label}
                   </a>
@@ -42,22 +42,22 @@ export default function FooterSection() {
           </div>
 
           <div>
-            <div className="font-body text-[9px] tracking-[0.3em] uppercase text-gold/60 mb-5">
+            <div className="font-sans text-[10px] tracking-[0.25em] uppercase text-champagne-600 font-bold mb-5">
               ติดต่อ
             </div>
-            <div className="space-y-3 font-body text-[12px] text-white/30">
-              <p>Line: @migijames</p>
-              <p>Instagram: @migijames</p>
-              <p>migijames.com</p>
+            <div className="space-y-3 font-sans text-[13px] text-ink-600 font-thai">
+              <p>Line: <strong className="text-ink-800">@migijames</strong></p>
+              <p>Instagram: <strong className="text-ink-800">@migijames</strong></p>
+              <p>Website: <strong className="text-ink-800">migijames.com</strong></p>
             </div>
           </div>
         </div>
 
-        <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="font-body text-[10px] text-white/20">
-            © 2024 MigiJames. All rights reserved.
+        <div className="border-t border-champagne-200/50 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="font-sans text-[11px] text-ink-400 font-thai">
+            © 2026 MigiJames. All rights reserved.
           </p>
-          <p className="font-body text-[10px] text-white/15">
+          <p className="font-sans text-[11px] text-ink-300 italic font-thai">
             Designed with love — Jewelry Story Telling Since 2018
           </p>
         </div>
@@ -65,3 +65,4 @@ export default function FooterSection() {
     </footer>
   )
 }
+

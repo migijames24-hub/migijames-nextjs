@@ -1,93 +1,89 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: [
-    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/app/**/*.{js,ts,jsx,tsx,mdx}',
-  ],
+  content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
     extend: {
       colors: {
-        obsidian:  '#0a0806',
-        charcoal:  '#1a1612',
-        'warm-dark': '#2d2420',
-        gold: {
-          DEFAULT: '#c9a96e',
-          light:   '#e8d5b0',
-          bright:  '#d4af37',
-          dark:    '#9a7a4a',
-          pale:    '#f5ede0',
+        // ── MigiJames Champagne Palette ──────────────────
+        cream: {
+          50:  "#FDFCF9",
+          100: "#F8F4EE",
+          200: "#F2EBE0",
+          300: "#EAE0D2",
         },
-        cream:  '#faf6f0',
-        ivory:  '#f5ede0',
-        mist:   '#b8a898',
-        stone:  '#6b5d52',
-        gem: {
-          diamond:   '#e8f4fd',
-          ruby:      '#c0392b',
-          sapphire:  '#2980b9',
-          emerald:   '#27ae60',
-          amethyst:  '#8e44ad',
-          citrine:   '#f39c12',
+        champagne: {
+          100: "#F0E4D0",
+          200: "#E8D9C5",
+          300: "#D8C4A8",
+          400: "#C9A884",   // Primary accent
+          500: "#B8916A",
+          600: "#9B7A57",   // Dark accent
+          700: "#7A5E41",
+          800: "#5C4530",
+          900: "#3D2D1E",
         },
+        ink: {
+          50:  "#F5F2F0",
+          100: "#E8E2DC",
+          200: "#C5B8AE",
+          300: "#A09080",
+          400: "#8C7B6B",   // Muted text
+          500: "#6B5A4E",
+          600: "#5C4E43",   // Body text
+          700: "#3F3530",
+          800: "#2C2420",   // Primary text
+          900: "#1A1410",
+        },
+        // ── Status colors ─────────────────────────────────
+        success: "#4A7C59",
+        warning: "#C9942A",
+        error:   "#B5453A",
       },
       fontFamily: {
-        display: ['Playfair Display', 'Georgia', 'serif'],
-        body:    ['Sarabun', 'sans-serif'],
-        script:  ['Libre Baskerville', 'serif'],
+        serif: ["Cormorant Garamond", "Playfair Display", "Georgia", "serif"],
+        sans:  ["DM Sans", "Sarabun", "system-ui", "sans-serif"],
+        thai:  ["Sarabun", "system-ui", "sans-serif"],
       },
       fontSize: {
-        'display-xl': ['clamp(64px, 12vw, 140px)', { lineHeight: '1' }],
-        'display-lg': ['clamp(40px, 7vw, 88px)',   { lineHeight: '1.05' }],
-        'display-md': ['clamp(28px, 4vw, 56px)',   { lineHeight: '1.15' }],
-        'display-sm': ['clamp(20px, 3vw, 36px)',   { lineHeight: '1.25' }],
+        "display-xl": ["clamp(2.5rem, 6vw, 5rem)", { lineHeight: "1.1", letterSpacing: "-0.02em" }],
+        "display-lg": ["clamp(2rem, 4vw, 3.5rem)",  { lineHeight: "1.15" }],
+        "display-md": ["clamp(1.5rem, 3vw, 2.5rem)", { lineHeight: "1.2" }],
       },
-      letterSpacing: {
-        'ultra':  '0.5em',
-        'wide-2': '0.3em',
-        'wide-3': '0.25em',
+      spacing: {
+        "18": "4.5rem",
+        "22": "5.5rem",
+        "30": "7.5rem",
+      },
+      borderRadius: {
+        "4xl": "2rem",
+      },
+      boxShadow: {
+        "champagne-sm": "0 2px 8px rgba(201,168,132,0.15)",
+        "champagne-md": "0 4px 20px rgba(201,168,132,0.25)",
+        "champagne-lg": "0 8px 40px rgba(201,168,132,0.3)",
+        "warm-sm":      "0 2px 8px rgba(44,36,32,0.08)",
+        "warm-md":      "0 4px 24px rgba(44,36,32,0.12)",
       },
       animation: {
-        'fade-up':      'fadeUp 1.2s ease forwards',
-        'fade-in':      'fadeIn 0.8s ease forwards',
-        'drift':        'drift linear infinite',
-        'shimmer':      'shimmer 3s linear infinite',
-        'pulse-slow':   'pulse 4s ease-in-out infinite',
-        'spin-slow':    'spin 20s linear infinite',
-        'spin-reverse': 'spin 25s linear infinite reverse',
+        "fade-up":    "fadeUp 0.6s ease-out forwards",
+        "fade-in":    "fadeIn 0.5s ease-out forwards",
+        "shimmer":    "shimmer 2s linear infinite",
       },
       keyframes: {
         fadeUp: {
-          '0%':   { opacity: '0', transform: 'translateY(32px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
+          "0%":   { opacity: "0", transform: "translateY(20px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
         },
         fadeIn: {
-          '0%':   { opacity: '0' },
-          '100%': { opacity: '1' },
-        },
-        drift: {
-          '0%':   { transform: 'translateY(0) rotate(0deg)' },
-          '100%': { transform: 'translateY(-100vh) rotate(360deg)' },
+          "0%":   { opacity: "0" },
+          "100%": { opacity: "1" },
         },
         shimmer: {
-          '0%':   { backgroundPosition: '-200% center' },
-          '100%': { backgroundPosition: '200% center' },
+          "0%":   { backgroundPosition: "-200% 0" },
+          "100%": { backgroundPosition: "200% 0" },
         },
-      },
-      backgroundImage: {
-        'gold-shimmer': 'linear-gradient(90deg, #9a7a4a, #c9a96e, #e8d5b0, #c9a96e, #9a7a4a)',
-        'luxury-dark':  'radial-gradient(ellipse 80% 60% at 50% -10%, rgba(201,169,110,0.12), transparent)',
-        'gem-glow':     'radial-gradient(circle at center, rgba(201,169,110,0.15), transparent 70%)',
-      },
-      spacing: {
-        '18': '4.5rem',
-        '88': '22rem',
-        '128': '32rem',
-      },
-      borderWidth: {
-        '0.5': '0.5px',
       },
     },
   },
   plugins: [],
-}
+};

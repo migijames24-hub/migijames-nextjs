@@ -1,0 +1,13 @@
+name = "migijames-proxy"
+main = "worker.js"
+compatibility_date = "2024-01-01"
+
+[vars]
+SITE_URL = "https://migijames.com"
+
+[[routes]]
+pattern = "api.migijames.com/*"
+zone_name = "migijames.com"
+
+[site]
+bucket = "./.vercel/output/static"

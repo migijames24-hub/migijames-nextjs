@@ -41,50 +41,55 @@ export default function BookingSection() {
   }
 
   return (
-    <section id="booking" className="bg-obsidian py-24 md:py-32 px-8 relative">
-      <div className="section-inner max-w-2xl relative z-10">
+    <section id="booking" className="bg-white py-24 md:py-32 px-6 relative">
+      <div className="max-w-2xl mx-auto relative z-10">
+        {/* Title Area */}
         <div className="text-center mb-16 animate-fade-up">
-          <div className="text-eyebrow flex items-center justify-center gap-4 mb-6 text-gold/60">
-            <span className="w-8 h-px bg-gold/40" />
-            Reservation · Contact
-            <span className="w-8 h-px bg-gold/40" />
+          <div className="text-xs font-semibold tracking-widest uppercase text-champagne-600 flex items-center justify-center gap-4 mb-4">
+            <span className="w-8 h-px bg-champagne-300" />
+            Reservation & Consultation
+            <span className="w-8 h-px bg-champagne-300" />
           </div>
-          <h2 className="font-display text-display-md text-white font-light mb-6 tracking-wide">
-            เริ่มต้น <em className="text-gold not-italic">การเดินทาง</em> ของคุณ
+          <h2 className="font-serif text-display-md text-ink-800 font-bold mb-4">
+            เริ่มต้นการเดินทาง <em className="font-serif-italic text-champagne-600 not-italic">จัดสรรพลังงานชีวิต</em>
           </h2>
-          <p className="font-body text-[14px] text-white/30 leading-relaxed font-light">
-            นัดปรึกษาส่วนตัวโดยไม่มีค่าใช้จ่าย 
-            ทีมงานผู้เชี่ยวชาญจะติดต่อกลับเพื่อยืนยันเวลาภายใน 24 ชั่วโมง
+          <p className="font-sans text-sm text-ink-500 leading-relaxed">
+            ลงทะเบียนจองสิทธิ์นัดปรึกษาออกแบบพลังงานและอัญมณีเฉพาะบุคคลฟรี ไม่มีค่าใช้จ่าย 
+            ผู้เชี่ยวชาญส่วนตัวจะติดต่อกลับผ่านช่องทางของคุณเพื่อยืนยันวันนัดหมายภายใน 24 ชั่วโมง
           </p>
         </div>
 
         {status === 'sent' ? (
-          <div className="border border-white/5 bg-white/[0.01] p-16 text-center animate-fade-in">
-            <div className="text-4xl mb-8">✦</div>
-            <h3 className="font-display text-2xl text-gold font-light mb-4">เราได้รับข้อมูลของคุณแล้ว</h3>
-            <p className="font-body text-[14px] text-white/40 leading-relaxed max-w-xs mx-auto">
-              ทีมงาน MigiJames จะติดต่อกลับผ่านช่องทางที่คุณให้ไว้โดยเร็วที่สุด
+          <div className="border border-champagne-300 bg-cream-50 rounded-2xl p-12 text-center shadow-champagne-sm animate-fade-in">
+            <div className="text-5xl mb-6">✨</div>
+            <h3 className="font-serif text-2xl text-ink-800 font-bold mb-4">ทางเราได้รับข้อมูลของคุณแล้ว</h3>
+            <p className="font-sans text-sm text-ink-600 leading-relaxed max-w-sm mx-auto mb-8">
+              ทีมผู้เชี่ยวชาญการถอดรหัสพลังงานดวงชะตาของ MigiJames จะดำเนินการตรวจสอบเบื้องต้น และโทรติดต่อกลับท่านโดยเร็วที่สุดเพื่อยืนยันวันและเวลาทำการปรึกษาค่ะ
             </p>
+            <div className="text-xs text-champagne-600 font-semibold uppercase tracking-wider">
+              ✦ Thank you for trusting MigiJames ✦
+            </div>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-8 animate-fade-up-delay-1">
-            <div className="grid md:grid-cols-2 gap-8">
-              <div className="space-y-3">
-                <label className="block font-body text-[10px] tracking-[0.2em] uppercase text-white/40">
-                  ชื่อ-นามสกุล *
+          <form onSubmit={handleSubmit} className="bg-cream-50/50 border border-champagne-200/60 rounded-2xl p-8 md:p-12 shadow-warm-sm space-y-6 animate-fade-up">
+            {/* Input Row: Name & Phone */}
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <label className="block font-sans text-xs font-semibold tracking-wide text-ink-800">
+                  ชื่อ-นามสกุลของคุณ *
                 </label>
                 <input
                   type="text"
                   required
                   value={form.name}
                   onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
-                  className="w-full bg-white/[0.02] border border-white/10 px-4 py-4 text-white font-body text-sm
-                             focus:outline-none focus:border-gold/30 transition-colors"
-                  placeholder="กรุณาระบุชื่อของคุณ"
+                  className="input"
+                  placeholder="กรุณาระบุชื่อ นามสกุล"
+                  suppressHydrationWarning={true}
                 />
               </div>
-              <div className="space-y-3">
-                <label className="block font-body text-[10px] tracking-[0.2em] uppercase text-white/40">
+              <div className="space-y-2">
+                <label className="block font-sans text-xs font-semibold tracking-wide text-ink-800">
                   เบอร์โทรศัพท์ติดต่อ *
                 </label>
                 <input
@@ -92,63 +97,65 @@ export default function BookingSection() {
                   required
                   value={form.phone}
                   onChange={e => setForm(f => ({ ...f, phone: e.target.value }))}
-                  className="w-full bg-white/[0.02] border border-white/10 px-4 py-4 text-white font-body text-sm
-                             focus:outline-none focus:border-gold/30 transition-colors"
+                  className="input"
                   placeholder="08x-xxx-xxxx"
+                  suppressHydrationWarning={true}
                 />
               </div>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-8">
-              <div className="space-y-3">
-                <label className="block font-body text-[10px] tracking-[0.2em] uppercase text-white/40">
-                  อีเมล (ไม่บังคับ)
+            {/* Input Row: Email & Birthday */}
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <label className="block font-sans text-xs font-semibold tracking-wide text-ink-800">
+                  ที่อยู่อีเมลของคุณ (ไม่บังคับ)
                 </label>
                 <input
                   type="email"
                   value={form.email}
                   onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
-                  className="w-full bg-white/[0.02] border border-white/10 px-4 py-4 text-white font-body text-sm
-                             focus:outline-none focus:border-gold/30 transition-colors"
+                  className="input"
                   placeholder="email@example.com"
+                  suppressHydrationWarning={true}
                 />
               </div>
-              <div className="space-y-3">
-                <label className="block font-body text-[10px] tracking-[0.2em] uppercase text-white/40">
-                  วัน/เดือน/ปี เกิด (เพื่อวิเคราะห์ดวง)
+              <div className="space-y-2">
+                <label className="block font-sans text-xs font-semibold tracking-wide text-ink-800">
+                  วัน/เดือน/ปี เกิด (เพื่อถอดรหัสพื้นดวงเบื้องต้น)
                 </label>
                 <input
                   type="date"
                   value={form.birthday}
                   onChange={e => setForm(f => ({ ...f, birthday: e.target.value }))}
-                  className="w-full bg-white/[0.02] border border-white/10 px-4 py-4 text-white font-body text-sm
-                             focus:outline-none focus:border-gold/30 transition-colors"
+                  className="input"
+                  suppressHydrationWarning={true}
                 />
               </div>
             </div>
 
-            <div className="space-y-4">
-              <label className="block font-body text-[10px] tracking-[0.2em] uppercase text-white/40">
-                ช่องทางการปรึกษาที่สะดวก
+            {/* Channel selection */}
+            <div className="space-y-3">
+              <label className="block font-sans text-xs font-semibold tracking-wide text-ink-800">
+                ช่องทางการพูดคุยปรึกษาที่ท่านสะดวกที่สุด
               </label>
               <div className="grid grid-cols-3 gap-3">
                 {[
-                  { value: 'online', label: 'Online' },
-                  { value: 'onsite', label: 'On-site' },
-                  { value: 'workshop', label: 'Workshop' },
+                  { value: 'online', label: 'Online (Zoom)' },
+                  { value: 'onsite', label: 'On-site (Gallery)' },
+                  { value: 'workshop', label: 'Exclusive Workshop' },
                 ].map(opt => (
                   <button
                     key={opt.value}
                     type="button"
                     onClick={() => setForm(f => ({ ...f, type: opt.value as typeof form.type }))}
                     className={`
-                      font-body text-[10px] tracking-[0.1em] uppercase
-                      py-4 border transition-all duration-500
+                      font-sans text-[11px] tracking-wide py-3.5 px-2 rounded-lg border font-semibold text-center transition-all duration-300
                       ${form.type === opt.value
-                        ? 'border-gold bg-gold/5 text-gold'
-                        : 'border-white/5 text-white/30 hover:border-white/20'
+                        ? 'border-champagne-400 bg-champagne-100/50 text-champagne-700 shadow-sm'
+                        : 'border-champagne-200 bg-white text-ink-600 hover:border-champagne-300 hover:bg-cream-50'
                       }
                     `}
+                    suppressHydrationWarning={true}
                   >
                     {opt.label}
                   </button>
@@ -156,34 +163,35 @@ export default function BookingSection() {
               </div>
             </div>
 
-            <div className="space-y-3">
-              <label className="block font-body text-[10px] tracking-[0.2em] uppercase text-white/40">
-                เรื่องที่คุณสนใจ หรือ อัญมณีที่ต้องการ
+            {/* Inquiry textarea */}
+            <div className="space-y-2">
+              <label className="block font-sans text-xs font-semibold tracking-wide text-ink-800">
+                รายละเอียดเรื่องที่ท่านสนใจ หรือ อัญมณีที่ต้องการเป็นพิเศษ
               </label>
               <textarea
                 rows={4}
                 value={form.topic}
                 onChange={e => setForm(f => ({ ...f, topic: e.target.value }))}
-                className="w-full bg-white/[0.02] border border-white/10 px-4 py-4 text-white font-body text-sm
-                           focus:outline-none focus:border-gold/30 transition-colors resize-none"
-                placeholder="เช่น สนใจสั่งทำแหวนหมั้น, ต้องการปรึกษาเรื่องอัญมณีเสริมดวงการงาน"
+                className="input resize-none"
+                placeholder="เช่น สนใจสั่งทำแหวน Heart Infinity เสริมการเงิน, ต้องการวางพื้นดวงหมั้นคู่รัก"
+                suppressHydrationWarning={true}
               />
             </div>
 
+            {/* Submit button & errors */}
             <div className="pt-4">
               <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="btn-gold w-full disabled:opacity-20 disabled:cursor-not-allowed group relative overflow-hidden"
+                className="btn-primary w-full py-4 shadow-warm-sm"
+                suppressHydrationWarning={true}
               >
-                <span className="relative z-10">
-                  {status === 'sending' ? 'กำลังส่งข้อมูล...' : 'ส่งคำขอนัดหมาย'}
-                </span>
-                <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
+                {status === 'sending' ? 'กำลังส่งข้อมูลนัดหมาย...' : 'จองสิทธิ์ปรึกษาพิเศษส่วนตัวส่วนบุคคล'}
               </button>
+              
               {status === 'error' && (
-                <p className="font-body text-[12px] text-red-400/80 text-center mt-6">
-                  เกิดข้อผิดพลาดชั่วคราว กรุณาลองใหม่อีกครั้ง หรือติดต่อทาง Line
+                <p className="font-sans text-xs font-semibold text-error text-center mt-4">
+                  ❌ เกิดข้อผิดพลาดชั่วคราว กรุณาตรวจสอบข้อมูลหรือลองใหม่อีกครั้ง หรือติดต่อโดยตรงทาง LINE
                 </p>
               )}
             </div>
