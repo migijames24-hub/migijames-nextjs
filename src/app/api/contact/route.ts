@@ -12,28 +12,36 @@ export async function POST(req: NextRequest) {
     const body: ContactFormData = await req.json();
 
     // ── Validate ─────────────────────────────────────────────────────
-    if (!body.name || !body.phone || !body.email) {
+    if (!body.name || !body.phone) {
       return NextResponse.json<ApiResponse>(
-        { success: false, error: "กรุณากรอกข้อมูลให้ครบถ้วน" },
+        { success: false, error: "กรุณากรอกข้อมูลให้ครบถ้วน (ชื่อ และ เบอร์โทรศัพท์)" },
         { status: 400 }
       );
     }
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(body.email)) {
-      return NextResponse.json<ApiResponse>(
-        { success: false, error: "รูปแบบอีเมลไม่ถูกต้อง" },
-        { status: 400 }
-      );
+    if (body.email) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(body.email)) {
+        return NextResponse.json<ApiResponse>(
+          { success: false, error: "รูปแบบอีเมลไม่ถูกต้อง" },
+          { status: 400 }
+        );
+      }
     }
+
+    // ── Prepare Data ──────────────────────────────────────────────────
+    const emailForDb = body.email || `no-email-${body.phone}@migijames.com`;
+    const messageWithLineId = body.lineId
+      ? `[LINE ID: ${body.lineId}]${body.message ? ` | ${body.message}` : ""}`
+      : body.message;
 
     // ── Save to Supabase ──────────────────────────────────────────────
     const supabase = createAdminClient();
     const { error: dbError } = await supabase.from("contacts").insert({
       name:      body.name,
-      email:     body.email,
+      email:     emailForDb,
       phone:     body.phone,
-      message:   body.message,
+      message:   messageWithLineId,
       goal:      body.goal ?? null,
       birthdate: body.birthdate ?? null,
       source:    "website",

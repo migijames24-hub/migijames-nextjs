@@ -29,6 +29,7 @@ const champagneBtn = `
 
 // ── 1. Contact confirmation → Customer ────────────────────────────────
 export async function sendContactConfirmation(data: ContactFormData) {
+  if (!data.email) return null;
   return resend.emails.send({
     from:    `MigiJames <${FROM}>`,
     to:      data.email,
@@ -77,11 +78,12 @@ export async function sendAdminContactAlert(data: ContactFormData) {
         <h2 style="color: #C9A884;">📬 ลูกค้าใหม่ติดต่อเข้ามา</h2>
         <table style="width:100%; border-collapse: collapse; font-size: 14px;">
           <tr><td style="padding: 8px; color: #8C7B6B; width: 100px;">ชื่อ</td><td style="padding: 8px; font-weight: 600;">${data.name}</td></tr>
-          <tr style="background:#F8F4EE;"><td style="padding: 8px; color: #8C7B6B;">อีเมล</td><td style="padding: 8px;">${data.email}</td></tr>
+          <tr style="background:#F8F4EE;"><td style="padding: 8px; color: #8C7B6B;">อีเมล</td><td style="padding: 8px;">${data.email || "ไม่ได้ระบุ"}</td></tr>
           <tr><td style="padding: 8px; color: #8C7B6B;">โทร</td><td style="padding: 8px;">${data.phone}</td></tr>
-          ${data.goal ? `<tr style="background:#F8F4EE;"><td style="padding: 8px; color: #8C7B6B;">เป้าหมาย</td><td style="padding: 8px;">${data.goal}</td></tr>` : ""}
-          ${data.birthdate ? `<tr><td style="padding: 8px; color: #8C7B6B;">วันเกิด</td><td style="padding: 8px;">${data.birthdate}</td></tr>` : ""}
-          <tr style="background:#F8F4EE;"><td style="padding: 8px; color: #8C7B6B;">ข้อความ</td><td style="padding: 8px;">${data.message || "-"}</td></tr>
+          ${data.lineId ? `<tr style="background:#F8F4EE;"><td style="padding: 8px; color: #06C755; font-weight: 600;">LINE ID</td><td style="padding: 8px; color: #06C755; font-weight: 600;">${data.lineId}</td></tr>` : ""}
+          ${data.goal ? `<tr><td style="padding: 8px; color: #8C7B6B;">เป้าหมาย</td><td style="padding: 8px;">${data.goal}</td></tr>` : ""}
+          ${data.birthdate ? `<tr style="background:#F8F4EE;"><td style="padding: 8px; color: #8C7B6B;">วันเกิด</td><td style="padding: 8px;">${data.birthdate}</td></tr>` : ""}
+          <tr><td style="padding: 8px; color: #8C7B6B;">ข้อความ</td><td style="padding: 8px;">${data.message || "-"}</td></tr>
         </table>
         <p style="margin-top: 20px; font-size: 12px; color: #8C7B6B;">
           ส่งจาก migijames.com · ${new Date().toLocaleString("th-TH")}

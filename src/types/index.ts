@@ -107,9 +107,10 @@ export interface ConsultationRecord {
 // ── Contact / Forms ───────────────────────────────────────────────────
 export interface ContactFormData {
   name:      string;
-  email:     string;
+  email?:    string;
   phone:     string;
   message:   string;
+  lineId?:   string;
   goal?:     EnergyGoal;
   birthdate?: string;
 }

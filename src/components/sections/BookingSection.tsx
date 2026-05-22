@@ -6,6 +6,7 @@ export default function BookingSection() {
     name: '',
     phone: '',
     email: '',
+    lineId: '',
     birthday: '',
     type: 'online' as 'online' | 'onsite' | 'workshop',
     date: '',
@@ -24,8 +25,9 @@ export default function BookingSection() {
         body: JSON.stringify({
           name: form.name,
           phone: form.phone,
-          email: form.email,
-          birthday: form.birthday,
+          email: form.email || undefined,
+          lineId: form.lineId || undefined,
+          birthdate: form.birthday || undefined,
           inquiry_type: 'ปรึกษาดวง',
           message: `ประเภท: ${form.type} | วัน: ${form.date} เวลา: ${form.time} | เรื่อง: ${form.topic}`,
         }),
@@ -104,8 +106,8 @@ export default function BookingSection() {
               </div>
             </div>
 
-            {/* Input Row: Email & Birthday */}
-            <div className="grid md:grid-cols-2 gap-6">
+            {/* Input Row: Email, LINE ID & Birthday */}
+            <div className="grid md:grid-cols-3 gap-6">
               <div className="space-y-2">
                 <label className="block font-sans text-xs font-semibold tracking-wide text-ink-800">
                   ที่อยู่อีเมลของคุณ (ไม่บังคับ)
@@ -116,6 +118,19 @@ export default function BookingSection() {
                   onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
                   className="input"
                   placeholder="email@example.com"
+                  suppressHydrationWarning={true}
+                />
+              </div>
+              <div className="space-y-2">
+                <label className="block font-sans text-xs font-semibold tracking-wide text-ink-800">
+                  LINE ID สำหรับติดต่อกลับ (ถ้ามี)
+                </label>
+                <input
+                  type="text"
+                  value={form.lineId}
+                  onChange={e => setForm(f => ({ ...f, lineId: e.target.value }))}
+                  className="input"
+                  placeholder="Line ID"
                   suppressHydrationWarning={true}
                 />
               </div>
