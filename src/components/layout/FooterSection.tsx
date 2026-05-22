@@ -4,12 +4,21 @@ export default function FooterSection() {
       <div className="max-w-6xl mx-auto">
         <div className="grid md:grid-cols-3 gap-12 mb-12">
           <div>
-            <div className="font-serif text-xl text-ink-800 font-bold mb-2">
-              <em className="text-champagne-600 not-italic">Migi</em>James
+            <div className="flex items-center gap-3 mb-3">
+              <img
+                src="/images/logo.png"
+                alt="MigiJames Logo"
+                className="h-12 w-auto object-contain mix-blend-multiply opacity-95"
+              />
+              <div>
+                <div className="font-serif text-xl text-ink-800 font-bold">
+                  <em className="text-champagne-600 not-italic">Migi</em>James
+                </div>
+                <p className="font-sans text-[8px] tracking-[0.3em] text-ink-400 uppercase font-semibold">
+                  Sacred Alchemical Jewelry
+                </p>
+              </div>
             </div>
-            <p className="font-sans text-[10px] tracking-[0.3em] text-ink-400 uppercase mb-4 font-semibold">
-              Jewelry Story Telling
-            </p>
             <p className="font-sans text-[13px] text-ink-600 leading-relaxed font-thai">
               ไม่ใช่แค่ขายเครื่องประดับ<br />
               เราออกแบบพลังงานเฉพาะบุคคล
@@ -58,7 +67,7 @@ export default function FooterSection() {
             © 2026 MigiJames. All rights reserved.
           </p>
           <p className="font-sans text-[11px] text-ink-300 italic font-thai">
-            Designed with love — Jewelry Story Telling Since 2018
+            Designed with love — Sacred Alchemical Jewelry Since 2018
           </p>
         </div>
       </div>

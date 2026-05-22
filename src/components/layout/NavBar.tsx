@@ -33,14 +33,21 @@ export default function NavBar() {
       <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
 
         {/* Logo */}
-        <Link href="/" className="flex flex-col leading-none group">
-          <span className="font-serif text-2xl tracking-[0.05em] text-ink-800 font-bold
-                           group-hover:text-champagne-600 transition-colors duration-300">
-            <em className="text-champagne-600 not-italic">Migi</em>James
-          </span>
-          <span className="font-sans text-[8px] tracking-[0.4em] text-ink-400 uppercase mt-0.5 font-semibold">
-            Jewelry Story Telling
-          </span>
+        <Link href="/" className="flex items-center gap-3 group">
+          <img
+            src="/images/logo.png"
+            alt="MigiJames Logo"
+            className="h-10 w-auto object-contain mix-blend-multiply opacity-95 transition-transform duration-500 group-hover:scale-105"
+          />
+          <div className="flex flex-col leading-none">
+            <span className="font-serif text-2xl tracking-[0.05em] text-ink-800 font-bold
+                             group-hover:text-champagne-600 transition-colors duration-300">
+              <em className="text-champagne-600 not-italic">Migi</em>James
+            </span>
+            <span className="font-sans text-[8px] tracking-[0.4em] text-ink-400 uppercase mt-0.5 font-semibold">
+              Sacred Alchemical Jewelry
+            </span>
+          </div>
         </Link>
 
         {/* Desktop nav */}
