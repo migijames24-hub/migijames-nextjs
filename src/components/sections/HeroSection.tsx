@@ -28,12 +28,12 @@ export default function HeroSection() {
         <img
           src="/images/hero-luxury.png"
           alt="MigiJames Luxury Custom Jewelry"
-          className="w-full h-full object-cover object-center opacity-85 scale-105 animate-[shimmer_20s_infinite_alternate] pointer-events-none transition-transform duration-[2000ms]"
+          className="w-full h-full object-cover object-center opacity-75 scale-105 animate-[shimmer_20s_infinite_alternate] pointer-events-none transition-transform duration-[2000ms]"
           style={{ filter: "contrast(95%) brightness(102%)" }}
         />
         {/* Soft elegant warm overlays for readability */}
-        <div className="absolute inset-0 bg-gradient-to-t from-cream-100/90 via-cream-50/40 to-cream-100/20" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(253,252,249,0.2),rgba(248,244,238,0.7))]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-cream-100/95 via-cream-50/50 to-cream-100/30" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(253,252,249,0.45),rgba(248,244,238,0.8))]" />
       </div>
 
       {/* ── Atmospheric particles & wireframe (Subtle) ── */}
@@ -83,24 +83,24 @@ export default function HeroSection() {
         `}
       >
         {/* Premium Brand Tag */}
-        <div className="text-[10px] font-bold tracking-[0.4em] uppercase text-champagne-600 flex items-center justify-center gap-4 mb-6">
+        <div className="text-[10px] font-bold tracking-[0.4em] uppercase text-champagne-700 flex items-center justify-center gap-4 mb-6">
           <span className="w-12 h-px bg-champagne-300/60" />
           THE SACRED ALCHEMY OF LIGHT
           <span className="w-12 h-px bg-champagne-300/60" />
         </div>
 
         {/* Main Brand Title */}
-        <h1 className="font-prompt text-[clamp(3.5rem,8vw,7rem)] font-light text-ink-800 tracking-[0.08em] leading-none mb-6">
-          <span className="font-semibold text-champagne-500">Migi</span>James
+        <h1 className="font-prompt text-[clamp(3.5rem,8vw,7rem)] font-light text-ink-900 tracking-[0.08em] leading-none mb-6">
+          <span className="font-semibold text-champagne-700">Migi</span>James
         </h1>
 
         {/* Poetic Subheadline */}
-        <p className="font-serif italic text-xl md:text-2xl text-ink-600 font-light mb-8 tracking-wider">
+        <p className="font-serif italic text-xl md:text-2xl text-ink-800 font-medium mb-8 tracking-wider">
           “เพชรที่เลือกคุณ — ไม่ใช่คุณเลือกเพชร”
         </p>
 
         {/* Quiet Luxury Short Descriptor */}
-        <p className="font-sans text-xs md:text-[13px] text-ink-500 max-w-lg mx-auto mb-12 leading-relaxed tracking-widest font-thai opacity-90">
+        <p className="font-sans text-xs md:text-[13px] text-ink-700 max-w-lg mx-auto mb-12 leading-relaxed tracking-widest font-thai font-medium">
           เราไม่ได้รังสรรค์เพียงเครื่องประดับ แต่เราออกแบบช่องพลังงานเฉพาะบุคคล<br />
           ผ่านศาสตร์อัญมณีล้ำค่าและแผนผังพลังดวงดาวของจิตวิญญาณคุณอย่างแท้จริง
         </p>
@@ -116,7 +116,7 @@ export default function HeroSection() {
           </a>
           <a
             href="#collections"
-            className="px-8 py-3.5 border border-ink-800/20 text-ink-800 text-[10px] tracking-[0.25em] uppercase font-bold rounded-sm
+            className="px-8 py-3.5 border border-ink-800/30 text-ink-800 text-[10px] tracking-[0.25em] uppercase font-bold rounded-sm
                      hover:border-ink-800 hover:bg-ink-800 hover:text-cream-50 transition-all duration-500 min-w-[200px]"
           >
             View Collections
@@ -124,15 +124,15 @@ export default function HeroSection() {
         </div>
 
         {/* Subtle Trust Signals / Brand Pillars */}
-        <div className="flex items-center justify-center gap-16 mt-20 opacity-80">
+        <div className="flex items-center justify-center gap-16 mt-20">
           {[
             { value: '500+', label: 'Bespoke Masterpieces' },
             { value: '7+',   label: 'Years of Alchemy' },
             { value: '100%', label: 'Aligned Resonance' },
           ].map((item, i) => (
             <div key={item.label} className="text-center">
-              <div className="font-serif text-xl text-champagne-600 font-light tracking-widest">{item.value}</div>
-              <div className="font-sans text-[8px] tracking-[0.3em] uppercase text-ink-400 font-bold mt-1">
+              <div className="font-serif text-xl text-champagne-700 font-semibold tracking-widest">{item.value}</div>
+              <div className="font-sans text-[8px] tracking-[0.3em] uppercase text-ink-600 font-bold mt-1">
                 {item.label}
               </div>
             </div>
@@ -142,7 +142,7 @@ export default function HeroSection() {
 
       {/* ── Scroll Indicator (Subtle Line) ── */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 opacity-60 z-20">
-        <span className="font-sans text-[8px] tracking-[0.4em] text-ink-400 uppercase font-bold">Scroll</span>
+        <span className="font-sans text-[8px] tracking-[0.4em] text-ink-600 uppercase font-bold">Scroll</span>
         <div className="w-px h-16 bg-gradient-to-b from-champagne-400 to-transparent animate-[shimmer_2s_infinite]" />
       </div>
     </section>
