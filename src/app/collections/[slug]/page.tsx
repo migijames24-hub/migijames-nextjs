@@ -2,6 +2,8 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { COLLECTIONS, getCollection } from '@/lib/collections'
 
+export const runtime = 'edge';
+
 interface CollectionPageProps {
   params: {
     slug: string
