@@ -5,13 +5,14 @@ import { COLLECTIONS, getCollection } from '@/lib/collections'
 export const runtime = 'edge';
 
 interface CollectionPageProps {
-  params: {
+  params: Promise<{
     slug: string
-  }
+  }>
 }
 
-export default function CollectionPage({ params }: CollectionPageProps) {
-  const collection = getCollection(params.slug)
+export default async function CollectionPage({ params }: CollectionPageProps) {
+  const { slug } = await params
+  const collection = getCollection(slug)
 
   if (!collection) {
     notFound()
