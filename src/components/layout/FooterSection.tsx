@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 export default function FooterSection() {
   return (
     <footer className="bg-cream-200 border-t border-champagne-300/30 py-16 px-6">
@@ -31,20 +33,21 @@ export default function FooterSection() {
             </div>
             <ul className="space-y-3">
               {[
-                { label: 'Collections', href: '#collections' },
-                { label: 'Bespoke',     href: '#bespoke' },
-                { label: 'Astro Match', href: '#astro' },
-                { label: 'Our Story',   href: '#story' },
-                { label: 'Booking',     href: '#booking' },
+                { label: 'Collections', href: '/#collections' },
+                { label: 'Bespoke',     href: '/#bespoke' },
+                { label: 'Astro Match', href: '/#astro-match' },
+                { label: 'Our Story',   href: '/#story' },
+                { label: 'Booking',     href: '/#booking' },
+                { label: 'Track Order', href: '/tracker' },
               ].map(item => (
                 <li key={item.label}>
-                  <a
+                  <Link
                     href={item.href}
                     className="font-sans text-[14px] tracking-[0.1em] text-ink-600
                                hover:text-champagne-600 transition-colors duration-300 font-semibold"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

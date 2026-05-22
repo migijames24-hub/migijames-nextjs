@@ -54,6 +54,91 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: true, data: { key, uploadUrl } });
     }
 
+    if (action === "create-mock-order") {
+      const { name, phone, tier, zodiac_sign, element, summary, amount, status } = payload || {};
+
+      if (!name || !phone || !summary) {
+        return NextResponse.json({ success: false, error: "กรุณาระบุชื่อ เบอร์โทรศัพท์ และรายละเอียดชิ้นงาน" }, { status: 400 });
+      }
+
+      const supabase = createAdminClient();
+
+      // Check if client exists
+      const { data: existingClient, error: clientFindError } = await supabase
+        .from("clients")
+        .select("id")
+        .eq("phone", phone)
+        .maybeSingle();
+
+      let clientId = existingClient?.id;
+
+      if (clientId) {
+        // Update client
+        const { error: clientUpdateError } = await supabase
+          .from("clients")
+          .update({
+            full_name: name,
+            tier: tier || "regular",
+            zodiac_sign: zodiac_sign || null,
+            element: element || null,
+            lucky_gems: payload.lucky_gems || [],
+            updated_at: new Date().toISOString()
+          })
+          .eq("id", clientId);
+
+        if (clientUpdateError) {
+          return NextResponse.json({ success: false, error: `Update client failed: ${clientUpdateError.message}` });
+        }
+      } else {
+        // Insert client
+        const { data: newClient, error: clientInsertError } = await supabase
+          .from("clients")
+          .insert({
+            full_name: name,
+            phone: phone,
+            tier: tier || "regular",
+            zodiac_sign: zodiac_sign || null,
+            element: element || null,
+            lucky_gems: payload.lucky_gems || []
+          })
+          .select("id")
+          .single();
+
+        if (clientInsertError || !newClient) {
+          return NextResponse.json({ success: false, error: `Insert client failed: ${clientInsertError?.message || "unknown"}` });
+        }
+        clientId = newClient.id;
+      }
+
+      // Insert consultation
+      const { data: newConsult, error: consultInsertError } = await supabase
+        .from("consultations")
+        .insert({
+          client_id: clientId,
+          type: "in-person",
+          summary: summary,
+          products: payload.products || [],
+          amount: amount || 0,
+          status: status || "inquiry",
+          created_at: new Date().toISOString(),
+          delivered_at: status === "delivered" ? new Date().toISOString() : null
+        })
+        .select("*")
+        .single();
+
+      if (consultInsertError || !newConsult) {
+        return NextResponse.json({ success: false, error: `Insert consultation failed: ${consultInsertError?.message || "unknown"}` });
+      }
+
+      return NextResponse.json({
+        success: true,
+        data: {
+          client_id: clientId,
+          consultation: newConsult
+        }
+      });
+    }
+
     return NextResponse.json({ success: false, error: "Invalid action" }, { status: 400 });
 
   } catch (err: any) {

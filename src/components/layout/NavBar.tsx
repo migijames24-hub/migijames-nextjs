@@ -3,10 +3,11 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 
 const NAV_ITEMS = [
-  { label: 'Collections', href: '#collections' },
-  { label: 'Bespoke',     href: '#bespoke' },
-  { label: 'Astro Match', href: '#astro-match' },
-  { label: 'Story',       href: '#story' },
+  { label: 'Collections', href: '/#collections' },
+  { label: 'Bespoke',     href: '/#bespoke' },
+  { label: 'Astro Match', href: '/#astro-match' },
+  { label: 'Story',       href: '/#story' },
+  { label: 'Track Order', href: '/tracker' },
 ]
 
 export default function NavBar() {
@@ -54,33 +55,33 @@ export default function NavBar() {
         <ul className="hidden md:flex items-center gap-8">
           {NAV_ITEMS.map(item => (
             <li key={item.label}>
-              <a
+              <Link
                 href={item.href}
                 className="font-sans text-[10px] tracking-[0.25em] uppercase font-bold
                            text-ink-500 hover:text-champagne-600 transition-colors duration-500"
               >
                 {item.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
 
         {/* CTA */}
         <div className="hidden md:flex items-center gap-6">
-          <a
-            href="#astro-match"
+          <Link
+            href="/#astro-match"
             className="font-sans text-[10px] tracking-[0.2em] uppercase font-bold
                        text-champagne-600 hover:text-champagne-700 transition-colors duration-500 font-thai"
           >
             วิเคราะห์พลังดวงดาว
-          </a>
-          <a
-            href="#booking"
+          </Link>
+          <Link
+            href="/#booking"
             className="px-5 py-2.5 bg-ink-800 text-cream-50 text-[9px] tracking-[0.2em] uppercase font-bold rounded-sm
                        hover:bg-champagne-600 hover:text-white transition-all duration-500 shadow-warm-sm"
           >
             Request Call
-          </a>
+          </Link>
         </div>
 
         {/* Mobile menu button */}
@@ -105,7 +106,7 @@ export default function NavBar() {
       {menuOpen && (
         <div className="md:hidden bg-cream-100/95 border-t border-champagne-200 px-6 py-6 space-y-4 shadow-warm-md">
           {NAV_ITEMS.map(item => (
-            <a
+            <Link
               key={item.label}
               href={item.href}
               onClick={() => setMenuOpen(false)}
@@ -113,24 +114,24 @@ export default function NavBar() {
                          hover:text-champagne-600 transition-colors duration-500"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
           <div className="pt-2 flex flex-col gap-3">
-            <a
-              href="#astro-match"
+            <Link
+              href="/#astro-match"
               onClick={() => setMenuOpen(false)}
               className="text-center font-sans text-sm tracking-[0.15em] uppercase font-bold text-champagne-600 py-2 font-thai"
             >
               วิเคราะห์พลังดวงดาว
-            </a>
-            <a
-              href="#booking"
+            </Link>
+            <Link
+              href="/#booking"
               onClick={() => setMenuOpen(false)}
               className="block px-4 py-3.5 bg-ink-800 text-cream-50 text-center text-sm tracking-[0.15em] uppercase font-bold rounded-sm
                          hover:bg-champagne-600 hover:text-white transition-all duration-500"
             >
               Request Call
-            </a>
+            </Link>
           </div>
         </div>
       )}

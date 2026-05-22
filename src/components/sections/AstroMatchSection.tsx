@@ -64,10 +64,19 @@ export default function AstroMatchSection() {
   const [loading, setLoading] = useState(false)
   const [showReport, setShowReport] = useState(false)
 
+  // States for saving report to database
+  const [saveName, setSaveName] = useState('')
+  const [savePhone, setSavePhone] = useState('')
+  const [saveLoading, setSaveLoading] = useState(false)
+  const [saveSuccess, setSaveSuccess] = useState(false)
+  const [saveError, setSaveError] = useState('')
+
   const handleAnalyze = () => {
     if (!birthdate) return
     setLoading(true)
     setShowReport(false)
+    setSaveSuccess(false)
+    setSaveError('')
     
     setTimeout(() => {
       const date = new Date(birthdate)
@@ -84,6 +93,36 @@ export default function AstroMatchSection() {
         }
       }, 100)
     }, 1500) // 1.5s for a more premium, authentic computational feel
+  }
+
+  const handleSaveReport = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!saveName || !savePhone || !birthdate) return
+    setSaveLoading(true)
+    setSaveError('')
+    setSaveSuccess(false)
+    try {
+      const res = await fetch('/api/astro-match', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          birthdate,
+          goal: focus,
+          name: saveName,
+          phone: savePhone,
+        }),
+      })
+      const data = await res.json()
+      if (data.success) {
+        setSaveSuccess(true)
+      } else {
+        setSaveError(data.error || 'เกิดข้อผิดพลาดในการบันทึกข้อมูลดวงชะตา')
+      }
+    } catch (err: any) {
+      setSaveError(err.message || 'เกิดข้อผิดพลาดในการเชื่อมต่อเซิร์ฟเวอร์')
+    } finally {
+      setSaveLoading(false)
+    }
   }
 
   return (
@@ -477,6 +516,93 @@ export default function AstroMatchSection() {
                     {result.sacred_practice.ritual} การทำสมาธิ หายใจลึกๆ และกล่าวขอบคุณชีวิตในทุกค่ำคืน จะช่วยรักษาประกายพลังแห่ง Diamond ให้บริสุทธิ์หมดจดเสมอ
                   </div>
                 </div>
+              </div>
+
+              {/* Save Aligned Report Form */}
+              <div className="max-w-2xl mx-auto border border-champagne-300 bg-gradient-to-br from-white to-[#FAF8F5] rounded-2xl shadow-warm-sm p-6 md:p-8 relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-24 h-24 bg-champagne-200/10 rounded-full blur-xl pointer-events-none" />
+                <div className="absolute -bottom-10 -left-10 w-28 h-28 bg-champagne-100/20 rounded-full blur-2xl pointer-events-none" />
+
+                <div className="text-center mb-6">
+                  <div className="text-[10px] tracking-[0.2em] font-semibold text-champagne-600 uppercase flex items-center justify-center gap-2 mb-1.5">
+                    ✦ Secure Your Divine Alignment ✦
+                  </div>
+                  <h4 className="font-serif text-lg font-bold text-ink-800">บันทึกแผนผังพลังงานดวงชะตานี้</h4>
+                  <p className="font-sans text-[11px] text-ink-500 mt-1 max-w-md mx-auto">
+                    บันทึกรายงานนี้เก็บไว้ในระบบ CRM ของ MigiJames เพื่อใช้ประดับชิ้นงานดีไซน์ หรือสำหรับใช้ดึงข้อมูลดวงดาวได้ทุกเมื่อผ่านระบบติดตามออเดอร์
+                  </p>
+                </div>
+
+                {saveSuccess ? (
+                  <div className="p-6 border border-emerald-200 bg-emerald-50/40 rounded-xl text-center space-y-3 animate-fade-in">
+                    <div className="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 mx-auto">
+                      <CheckCircle className="w-5 h-5" />
+                    </div>
+                    <div className="font-serif text-sm font-bold text-emerald-800">บันทึกวิถีดวงชะตาเข้าสู่ระบบสำเร็จ</div>
+                    <p className="font-sans text-xs text-emerald-700 leading-relaxed max-w-sm mx-auto">
+                      ข้อมูลดวงชะตาของ <strong>{saveName}</strong> ได้รับการบรรจุเข้าสู่ระบบของแบรนด์เรียบร้อยแล้ว แอดมินและดีไซเนอร์ MigiJames ได้รับสัญญาณแจ้งเตือน และพร้อมให้การดูแลคุณในขั้นตอนต่อไปค่ะ
+                    </p>
+                  </div>
+                ) : (
+                  <form onSubmit={handleSaveReport} className="space-y-4">
+                    <div className="grid md:grid-cols-2 gap-4">
+                      {/* Name input */}
+                      <div className="space-y-1.5">
+                        <label className="block font-sans text-xs font-semibold text-ink-700">ชื่อของคุณ</label>
+                        <input
+                          type="text"
+                          required
+                          placeholder="เช่น คุณณิชา"
+                          value={saveName}
+                          onChange={e => setSaveName(e.target.value)}
+                          className="w-full px-4 py-3 rounded-lg border border-champagne-200/80 bg-white/70 focus:border-champagne-400 focus:bg-white outline-none transition-all duration-300 font-sans text-sm h-11"
+                        />
+                      </div>
+                      
+                      {/* Phone input */}
+                      <div className="space-y-1.5">
+                        <label className="block font-sans text-xs font-semibold text-ink-700">เบอร์โทรศัพท์ของคุณ</label>
+                        <input
+                          type="tel"
+                          required
+                          placeholder="เช่น 0891234567"
+                          value={savePhone}
+                          onChange={e => setSavePhone(e.target.value)}
+                          className="w-full px-4 py-3 rounded-lg border border-champagne-200/80 bg-white/70 focus:border-champagne-400 focus:bg-white outline-none transition-all duration-300 font-sans text-sm h-11"
+                        />
+                      </div>
+                    </div>
+
+                    {saveError && (
+                      <p className="font-sans text-[11px] text-red-500 text-center bg-red-50 border border-red-100 rounded-lg py-2 px-3 animate-pulse">
+                        ⚠️ {saveError}
+                      </p>
+                    )}
+
+                    <div className="text-center pt-2">
+                      <button
+                        type="submit"
+                        disabled={saveLoading || !saveName || !savePhone}
+                        className="btn-primary min-w-[240px] py-3.5 shadow-warm-xs rounded-full font-semibold font-sans text-xs uppercase tracking-wider disabled:opacity-40 disabled:cursor-not-allowed group relative overflow-hidden"
+                      >
+                        <span className="relative z-10 flex items-center justify-center gap-1.5">
+                          {saveLoading ? (
+                            <>
+                              <Sparkles className="w-3.5 h-3.5 animate-spin text-white" />
+                              กำลังเชื่อมต่อวิหารพลังดาว...
+                            </>
+                          ) : (
+                            <>
+                              <Gem className="w-3.5 h-3.5 text-white" />
+                              บันทึกดวงชะตาร่วมกับ MigiJames ✦
+                            </>
+                          )}
+                        </span>
+                        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:animate-shine pointer-events-none" />
+                      </button>
+                    </div>
+                  </form>
+                )}
               </div>
 
               {/* Step 5: Gentle Invitation */}

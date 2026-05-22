@@ -42,9 +42,9 @@ async function getAstroReading(
   element: ZodiacElement,
   goal: string
 ): Promise<{ gems: string[]; message: string }> {
-
   const goalTh: Record<string, string> = {
     wealth: "ความมั่งคั่งและการเงิน",
+    money:  "การเงินและดึงดูดโชคลาภ",
     love:   "ความรักและความสัมพันธ์",
     health: "สุขภาพและพลังชีวิต",
     power:  "อำนาจและความสำเร็จ",
@@ -61,41 +61,54 @@ async function getAstroReading(
     fire: "ไฟ", earth: "ดิน", air: "ลม", water: "น้ำ",
   };
 
-  const prompt = `คุณคือ MigiJames ผู้เชี่ยวชาญด้านศาสตร์อัญมณีและพลังงาน
-  
+  try {
+    if (!process.env.ANTHROPIC_API_KEY) {
+      throw new Error("Missing ANTHROPIC_API_KEY env variable");
+    }
+
+    const prompt = `คุณคือ MigiJames ผู้เชี่ยวชาญด้านศาสตร์อัญมณีและพลังงาน
+    
 ลูกค้าราศี${signTh[sign]} ธาตุ${elementTh[element]} ต้องการเสริม${goalTh[goal] || goal}
 
-ตอบเป็น JSON เท่านั้น ห้ามมี markdown:
+ตอบเป็น JSON เท่านั้น ห้ามมี markdown และไม่มีตัวอักษรอื่นนอกเหนือจาก JSON:
 {
   "gems": ["อัญมณี1", "อัญมณี2", "อัญมณี3"],
   "message": "ข้อความพลังงานส่วนตัวสำหรับลูกค้า 2-3 ประโยค อบอุ่น จริงใจ ให้กำลังใจ"
 }`;
 
-  const res = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-api-key":    process.env.ANTHROPIC_API_KEY!,
-      "anthropic-version": "2023-06-01",
-    },
-    body: JSON.stringify({
-      model:      "claude-sonnet-4-20250514",
-      max_tokens: 500,
-      messages:   [{ role: "user", content: prompt }],
-    }),
-  });
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-api-key":    process.env.ANTHROPIC_API_KEY!,
+        "anthropic-version": "2023-06-01",
+      },
+      body: JSON.stringify({
+        model:      "claude-3-7-sonnet-20250219",
+        max_tokens: 500,
+        messages:   [{ role: "user", content: prompt }],
+      }),
+    });
 
-  if (!res.ok) throw new Error("Claude API error");
+    if (!res.ok) throw new Error(`Claude API error status: ${res.status}`);
 
-  const data = await res.json();
-  const text = data.content[0]?.text || "{}";
+    const data = await res.json();
+    const text = data.content[0]?.text || "{}";
 
-  try {
     return JSON.parse(text);
-  } catch {
+  } catch (err) {
+    console.warn("Claude API call failed, using high-vibe fallback:", err);
+    // Provide a beautiful custom high-vibe fallback reading based on sign and element
+    const fallbackGems: Record<ZodiacElement, string[]> = {
+      fire: ["เพชร (Diamond)", "ทับทิม (Ruby)", "โกเมน (Garnet)"],
+      earth: ["เพชร (Diamond)", "มรกต (Emerald)", "บุษราคัม (Yellow Sapphire)"],
+      air: ["เพชร (Diamond)", "ไพลิน (Blue Sapphire)", "อเมทิสต์ (Amethyst)"],
+      water: ["ไข่มุก (Pearl)", "อความารีน (Aquamarine)", "โอปอล (Opal)"]
+    };
+
     return {
-      gems:    ["เพชร", "ไพลิน", "มรกต"],
-      message: "อัญมณีแห่งพลังงานกำลังรอคุณอยู่ นัดปรึกษาเพื่อออกแบบชิ้นงานที่ใช่สำหรับคุณโดยเฉพาะค่ะ",
+      gems: fallbackGems[element] || ["เพชร (Diamond)", "ไพลิน (Blue Sapphire)", "มรกต (Emerald)"],
+      message: `กระแสพลังดวงดาวและธาตุ${elementTh[element]}ของชาวราศี${signTh[sign]}ในขณะนี้ สอดประสานกันอย่างสมบูรณ์แบบ อัญมณีแห่งชะตาลิขิตพร้อมร่วมเดินทางเพื่อปกป้องและเปิดรับความสว่างไสวในทุกๆ มิติของชีวิตค่ะ`,
     };
   }
 }

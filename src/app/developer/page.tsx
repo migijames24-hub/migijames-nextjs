@@ -23,6 +23,22 @@ export default function DeveloperSandbox() {
   const [r2Loading, setR2Loading] = useState(false);
   const [r2Result, setR2Result] = useState<TestResult | null>(null);
 
+  // ── 5. Bespoke CRM Sandbox ─────────────────────────────────────────────
+  const [crmLoading, setCrmLoading] = useState(false);
+  const [crmResult, setCrmResult] = useState<TestResult | null>(null);
+  const [crmForm, setCrmForm] = useState({
+    name: "",
+    phone: "",
+    tier: "regular",
+    zodiac_sign: "",
+    element: "",
+    lucky_gems: "",
+    summary: "",
+    products: "",
+    amount: 0,
+    status: "inquiry",
+  });
+
   // ── 1. Test Supabase Database ──────────────────────────────────────────
   const testSupabase = async () => {
     setSupabaseLoading(true);
@@ -101,6 +117,90 @@ export default function DeveloperSandbox() {
       setR2Result({ success: false, error: err.message });
     } finally {
       setR2Loading(false);
+    }
+  };
+
+  // ── 5. Bespoke Order CRM Builder ────────────────────────────────────────
+  const quickFillPreset = (preset: string) => {
+    if (preset === "master-fa") {
+      setCrmForm({
+        name: "เด่น มาสเตอร์ฟา",
+        phone: "089-999-9999",
+        tier: "vvip",
+        zodiac_sign: "มังกร",
+        element: "ไฟ",
+        lucky_gems: "ไพลิน, ทับทิม, ไหมทอง",
+        summary: "ออกแบบกำไลจักรพรรดิเบญจธาตุ เสริมบารมีและอำนาจการปกครอง",
+        products: "กำไลหินมงคล Custom, จี้หินเสริมดวง",
+        amount: 29900,
+        status: "in-progress",
+      });
+    } else if (preset === "vip-customer") {
+      setCrmForm({
+        name: "คุณกมลวรรณ รุ่งเรือง",
+        phone: "081-111-1111",
+        tier: "vip",
+        zodiac_sign: "กรกฎ",
+        element: "น้ำ",
+        lucky_gems: "อความารีน, ลาริมาร์, ไข่มุกแท้",
+        summary: "สร้อยข้อมือหินอความารีนพรีเมียม เสริมดวงสุขภาพและความสงบทางอารมณ์",
+        products: "สร้อยข้อมือ Aquamarine Premium 10mm",
+        amount: 12500,
+        status: "inquiry",
+      });
+    } else if (preset === "delivered-order") {
+      setCrmForm({
+        name: "คุณธนพัฒน์ ทรัพย์ทวี",
+        phone: "082-222-2222",
+        tier: "regular",
+        zodiac_sign: "พิจิก",
+        element: "ดิน",
+        lucky_gems: "ไทเกอร์อาย, นิลดำ",
+        summary: "แหวนหินตาเสือกรอบเงินแท้รมดำ เสริมการเจรจาต่อรองธุรกิจและการปกป้องคุ้มครอง",
+        products: "แหวนหินตาเสือเงินแท้",
+        amount: 5900,
+        status: "delivered",
+      });
+    }
+  };
+
+  const handleCrmSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setCrmLoading(true);
+    setCrmResult(null);
+    try {
+      const luckyGemsArray = crmForm.lucky_gems
+        ? crmForm.lucky_gems.split(",").map((g) => g.trim()).filter(Boolean)
+        : [];
+      const productsArray = crmForm.products
+        ? crmForm.products.split(",").map((p) => p.trim()).filter(Boolean)
+        : [];
+
+      const res = await fetch("/api/developer/test", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "create-mock-order",
+          payload: {
+            name: crmForm.name,
+            phone: crmForm.phone,
+            tier: crmForm.tier,
+            zodiac_sign: crmForm.zodiac_sign || null,
+            element: crmForm.element || null,
+            lucky_gems: luckyGemsArray,
+            summary: crmForm.summary,
+            products: productsArray,
+            amount: Number(crmForm.amount) || 0,
+            status: crmForm.status,
+          },
+        }),
+      });
+      const data = await res.json();
+      setCrmResult(data);
+    } catch (err: any) {
+      setCrmResult({ success: false, error: err.message });
+    } finally {
+      setCrmLoading(false);
     }
   };
 
@@ -350,6 +450,284 @@ export default function DeveloperSandbox() {
               </button>
             </div>
 
+          </div>
+        </section>
+
+        {/* ── Section 3: CRM Builder ────────────────────────────────────── */}
+        <section className="mt-16 mb-12">
+          <h2 className="font-serif text-2xl md:text-3xl text-ink-800 mb-6 border-l-2 border-champagne-400 pl-4">
+            3. เครื่องมือสร้างข้อมูลออเดอร์มงคลจำลอง (Supabase Bespoke Order CRM Builder)
+          </h2>
+          
+          <div className="bg-white border border-champagne-200 rounded-2xl p-6 md:p-8 shadow-sm">
+            <div className="flex flex-col lg:flex-row justify-between lg:items-center border-b border-champagne-100 pb-6 mb-6 gap-4">
+              <div>
+                <h3 className="font-serif text-xl font-medium text-ink-900">✨ บันทึกข้อมูลลูกค้า & สถานะ Bespoke Order</h3>
+                <p className="text-sm text-ink-600 font-light mt-1">
+                  สร้างหรืออัปเดตข้อมูลลูกค้าลงฐานข้อมูลจริง เพื่อทดสอบระบบ Bespoke Order Tracker ค้นหาด้วยเบอร์โทรศัพท์
+                </p>
+              </div>
+              
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs text-ink-500 font-medium">Quick Fill Presets:</span>
+                <button
+                  type="button"
+                  onClick={() => quickFillPreset("master-fa")}
+                  className="bg-cream-100 hover:bg-champagne-100 border border-champagne-200 text-ink-800 text-xs px-3 py-1.5 rounded-lg transition-colors"
+                >
+                  👑 VVIP Master Fa (089-999-9999)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => quickFillPreset("vip-customer")}
+                  className="bg-cream-100 hover:bg-champagne-100 border border-champagne-200 text-ink-800 text-xs px-3 py-1.5 rounded-lg transition-colors"
+                >
+                  ✨ VIP คุณกมลวรรณ (081-111-1111)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => quickFillPreset("delivered-order")}
+                  className="bg-cream-100 hover:bg-champagne-100 border border-champagne-200 text-ink-800 text-xs px-3 py-1.5 rounded-lg transition-colors"
+                >
+                  📦 Delivered คุณธนพัฒน์ (082-222-2222)
+                </button>
+              </div>
+            </div>
+
+            {crmResult && (
+              <div className="mb-6">
+                {crmResult.success ? (
+                  <div className="bg-green-50 border border-green-200 rounded-xl p-5 text-sm text-green-800">
+                    <div className="flex items-start gap-3">
+                      <div className="text-2xl">🎉</div>
+                      <div className="flex-1">
+                        <p className="font-semibold text-green-900 mb-1">บันทึกข้อมูลและสร้างออเดอร์จำลองสำเร็จ!</p>
+                        <p className="text-xs text-green-700 font-light mb-3">
+                          ข้อมูลได้รับการอัปเดตลงตาราง `clients` และ `consultations` เรียบร้อยแล้ว
+                        </p>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono bg-white/60 p-3 rounded-lg border border-green-100 mb-4">
+                          <div><strong>Client ID:</strong> {crmResult.data.client_id}</div>
+                          <div><strong>Consultation ID:</strong> {crmResult.data.consultation.id}</div>
+                          <div><strong>ลูกค้า:</strong> {crmForm.name}</div>
+                          <div><strong>เบอร์โทร:</strong> {crmForm.phone}</div>
+                          <div><strong>สถานะ:</strong> <span className="underline font-bold uppercase">{crmResult.data.consultation.status}</span></div>
+                          <div><strong>ยอดรวม:</strong> {crmResult.data.consultation.amount.toLocaleString()} บาท</div>
+                        </div>
+                        <div className="flex flex-wrap gap-3">
+                          <a
+                            href={`/tracker?q=${crmForm.phone}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center justify-center bg-green-700 hover:bg-green-800 text-white text-xs font-medium px-4 py-2.5 rounded-lg transition-colors shadow-sm"
+                          >
+                            🔍 เปิดดูบน Bespoke Tracker สำหรับออเดอร์นี้ →
+                          </a>
+                          <button
+                            type="button"
+                            onClick={() => setCrmResult(null)}
+                            className="bg-white hover:bg-cream-50 border border-green-200 text-green-800 text-xs font-medium px-4 py-2.5 rounded-lg transition-colors"
+                          >
+                            ปิดป้ายแจ้งเตือน
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="bg-red-50 border border-red-200 rounded-xl p-5 text-sm text-red-800">
+                    <div className="flex items-start gap-3">
+                      <div className="text-2xl">❌</div>
+                      <div>
+                        <p className="font-semibold text-red-900 mb-1">บันทึกข้อมูลล้มเหลว</p>
+                        <p className="text-xs font-mono">{crmResult.error || "เกิดข้อผิดพลาดในการเขียนข้อมูลลง Supabase"}</p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            <form onSubmit={handleCrmSubmit} className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                {/* ฝั่งซ้าย: ข้อมูลลูกค้า */}
+                <div className="space-y-4">
+                  <h4 className="font-serif text-base font-medium text-ink-800 border-b border-cream-200 pb-2">
+                    👤 ข้อมูลลูกค้า (Client Profile)
+                  </h4>
+                  
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-[10px] tracking-wider font-semibold uppercase text-ink-500 mb-1">
+                        ชื่อ-นามสกุลจริง <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        placeholder="กรอกชื่อลูกค้า"
+                        value={crmForm.name}
+                        onChange={(e) => setCrmForm({ ...crmForm, name: e.target.value })}
+                        className="input text-sm py-2.5 px-3 min-h-[44px]"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[10px] tracking-wider font-semibold uppercase text-ink-500 mb-1">
+                        เบอร์โทรศัพท์ <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        placeholder="เช่น 089-999-9999"
+                        value={crmForm.phone}
+                        onChange={(e) => setCrmForm({ ...crmForm, phone: e.target.value })}
+                        className="input text-sm py-2.5 px-3 min-h-[44px]"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-4">
+                    <div>
+                      <label className="block text-[10px] tracking-wider font-semibold uppercase text-ink-500 mb-1">
+                        ระดับลูกค้า (Tier)
+                      </label>
+                      <select
+                        value={crmForm.tier}
+                        onChange={(e) => setCrmForm({ ...crmForm, tier: e.target.value })}
+                        className="input text-sm py-2.5 px-2 min-h-[44px] bg-white cursor-pointer"
+                      >
+                        <option value="regular">Regular</option>
+                        <option value="vip">VIP ✨</option>
+                        <option value="vvip">VVIP 👑</option>
+                      </select>
+                    </div>
+                    
+                    <div>
+                      <label className="block text-[10px] tracking-wider font-semibold uppercase text-ink-500 mb-1">
+                        ราศีเกิด (Zodiac)
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="เช่น มังกร"
+                        value={crmForm.zodiac_sign}
+                        onChange={(e) => setCrmForm({ ...crmForm, zodiac_sign: e.target.value })}
+                        className="input text-sm py-2.5 px-3 min-h-[44px]"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[10px] tracking-wider font-semibold uppercase text-ink-500 mb-1">
+                        ธาตุเจ้าเรือน
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="เช่น ไฟ"
+                        value={crmForm.element}
+                        onChange={(e) => setCrmForm({ ...crmForm, element: e.target.value })}
+                        className="input text-sm py-2.5 px-3 min-h-[44px]"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] tracking-wider font-semibold uppercase text-ink-500 mb-1">
+                      อัญมณีนำโชคจำลอง (คั่นด้วยจุลภาค `,`)
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="ไพลิน, ทับทิม, ไหมทอง"
+                      value={crmForm.lucky_gems}
+                      onChange={(e) => setCrmForm({ ...crmForm, lucky_gems: e.target.value })}
+                      className="input text-sm py-2.5 px-3 min-h-[44px]"
+                    />
+                  </div>
+                </div>
+
+                {/* ฝั่งขวา: ข้อมูลชิ้นงาน & ออเดอร์ */}
+                <div className="space-y-4">
+                  <h4 className="font-serif text-base font-medium text-ink-800 border-b border-cream-200 pb-2">
+                    💎 รายละเอียดออเดอร์ (Bespoke Order Details)
+                  </h4>
+                  
+                  <div>
+                    <label className="block text-[10px] tracking-wider font-semibold uppercase text-ink-500 mb-1">
+                      สรุปรายละเอียดความต้องการ (Summary) <span className="text-red-500">*</span>
+                    </label>
+                    <textarea
+                      required
+                      rows={2}
+                      placeholder="อธิบายสรุปความต้องการดวง อัญมณีที่จัด และดีไซน์..."
+                      value={crmForm.summary}
+                      onChange={(e) => setCrmForm({ ...crmForm, summary: e.target.value })}
+                      className="input text-sm py-2.5 px-3 min-h-[70px] resize-none"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-[10px] tracking-wider font-semibold uppercase text-ink-500 mb-1">
+                        มูลค่าออเดอร์ (บาท)
+                      </label>
+                      <input
+                        type="number"
+                        placeholder="เช่น 15900"
+                        value={crmForm.amount || ""}
+                        onChange={(e) => setCrmForm({ ...crmForm, amount: Number(e.target.value) })}
+                        className="input text-sm py-2.5 px-3 min-h-[44px]"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[10px] tracking-wider font-semibold uppercase text-ink-500 mb-1">
+                        สถานะการจัดทำ (Status)
+                      </label>
+                      <select
+                        value={crmForm.status}
+                        onChange={(e) => setCrmForm({ ...crmForm, status: e.target.value })}
+                        className="input text-sm py-2.5 px-2 min-h-[44px] bg-white cursor-pointer"
+                      >
+                        <option value="inquiry">Step I: วิเคราะห์และวางดาวชะตา (Inquiry)</option>
+                        <option value="in-progress">Step II & III: จัดหาอัญมณี & ออกแบบตัวเรือน (In-Progress)</option>
+                        <option value="delivered">Step IV: ปลุกเสก & จัดส่งแล้ว (Delivered)</option>
+                        <option value="cancelled">ยกเลิกรายการ (Cancelled)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-[10px] tracking-wider font-semibold uppercase text-ink-500 mb-1">
+                      รายการสินค้าที่สั่งจัดทำ (คั่นด้วยจุลภาค `,`)
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="เช่น กำไลหินมงคล Custom, จี้หินเสริมดวง"
+                      value={crmForm.products}
+                      onChange={(e) => setCrmForm({ ...crmForm, products: e.target.value })}
+                      className="input text-sm py-2.5 px-3 min-h-[44px]"
+                    />
+                  </div>
+                </div>
+
+              </div>
+
+              <div className="border-t border-champagne-100 pt-6 flex justify-end">
+                <button
+                  type="submit"
+                  disabled={crmLoading}
+                  className="btn-primary w-full md:w-auto md:px-8 py-3.5 tracking-wider uppercase text-xs min-h-[44px] flex items-center justify-center gap-2"
+                >
+                  {crmLoading ? (
+                    <>
+                      <svg className="animate-spin -ml-1 mr-3 h-4.5 w-4.5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                      </svg>
+                      กำลังบันทึกลง Supabase...
+                    </>
+                  ) : (
+                    "บันทึกข้อมูลจำลอง Bespoke Order ลง Supabase 🚀"
+                  )}
+                </button>
+              </div>
+            </form>
           </div>
         </section>
 
