@@ -1,11 +1,23 @@
 import { Resend } from "resend";
 import type { ContactFormData, AstroMatchResult } from "@/types";
 
-const resend = new Resend(process.env.RESEND_API_KEY!);
+// Lazy initialization of Resend client to prevent crashes if RESEND_API_KEY is missing at import time
+let resendInstance: Resend | null = null;
+function getResend() {
+  if (!resendInstance) {
+    const apiKey = process.env.RESEND_API_KEY;
+    if (!apiKey) {
+      console.warn("RESEND_API_KEY environment variable is missing. Resend will not send emails.");
+      return null;
+    }
+    resendInstance = new Resend(apiKey);
+  }
+  return resendInstance;
+}
 
-const FROM    = process.env.RESEND_FROM_EMAIL!;
-const ADMIN   = process.env.RESEND_ADMIN_EMAIL!;
-const SITE    = process.env.NEXT_PUBLIC_SITE_URL!;
+const FROM    = process.env.RESEND_FROM_EMAIL || "migijames24@gmail.com";
+const ADMIN   = process.env.RESEND_ADMIN_EMAIL || "migijames24@gmail.com";
+const SITE    = process.env.NEXT_PUBLIC_SITE_URL || "https://migijames.com";
 
 // ── Shared styles ─────────────────────────────────────────────────────
 const baseStyle = `
@@ -30,6 +42,11 @@ const champagneBtn = `
 // ── 1. Contact confirmation → Customer ────────────────────────────────
 export async function sendContactConfirmation(data: ContactFormData) {
   if (!data.email) return null;
+  const resend = getResend();
+  if (!resend) {
+    console.warn("Skipping sendContactConfirmation: Resend client not initialized.");
+    return null;
+  }
   return resend.emails.send({
     from:    `MigiJames <${FROM}>`,
     to:      data.email,
@@ -69,6 +86,11 @@ export async function sendContactConfirmation(data: ContactFormData) {
 
 // ── 2. New contact alert → Admin ──────────────────────────────────────
 export async function sendAdminContactAlert(data: ContactFormData) {
+  const resend = getResend();
+  if (!resend) {
+    console.warn("Skipping sendAdminContactAlert: Resend client not initialized.");
+    return null;
+  }
   return resend.emails.send({
     from:    `MigiJames System <${FROM}>`,
     to:      ADMIN,
@@ -95,6 +117,11 @@ export async function sendAdminContactAlert(data: ContactFormData) {
 
 // ── 3. Astro match result → Customer ─────────────────────────────────
 export async function sendAstroMatchResult(email: string, name: string, result: AstroMatchResult) {
+  const resend = getResend();
+  if (!resend) {
+    console.warn("Skipping sendAstroMatchResult: Resend client not initialized.");
+    return null;
+  }
   return resend.emails.send({
     from:    `MigiJames <${FROM}>`,
     to:      email,

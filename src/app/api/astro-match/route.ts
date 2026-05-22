@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createAdminClient } from "@/lib/supabase";
+import { createAdminClient, mapGoalToEnergyGoal } from "@/lib/supabase";
 import { notifyAstroMatch } from "@/lib/line";
 import type { AstroMatchFormData, AstroMatchResult, ApiResponse, ZodiacSign, ZodiacElement } from "@/types";
 
@@ -128,10 +128,12 @@ export async function POST(req: NextRequest) {
     const { sign, element } = getZodiacSign(body.birthdate);
     const { gems, message } = await getAstroReading(sign, element, body.goal);
 
+    const energyGoal = mapGoalToEnergyGoal(body.goal);
+
     const result: AstroMatchResult = {
       zodiac_sign:        sign,
       element:            element,
-      goal:               body.goal,
+      goal:               energyGoal,
       recommended_gems:   gems,
       energy_message:     message,
       suggested_products: [],
@@ -139,17 +141,24 @@ export async function POST(req: NextRequest) {
     };
 
     // ── Save to Supabase ──────────────────────────────────────────────
-    const supabase = createAdminClient();
-    await supabase.from("astro_matches").insert({
-      birthdate:       body.birthdate,
-      zodiac_sign:     sign,
-      element,
-      goal:            body.goal,
-      recommended_gems: gems,
-      energy_message:  message,
-      name:            body.name ?? null,
-      phone:           body.phone ?? null,
-    });
+    try {
+      const supabase = createAdminClient();
+      const { error: dbError } = await supabase.from("astro_matches").insert({
+        birthdate:       body.birthdate,
+        zodiac_sign:     sign,
+        element,
+        goal:            energyGoal,
+        recommended_gems: gems,
+        energy_message:  message,
+        name:            body.name ?? null,
+        phone:           body.phone ?? null,
+      });
+      if (dbError) {
+        console.warn("Supabase astro_matches insert error (logged quietly):", dbError);
+      }
+    } catch (dbErr) {
+      console.warn("Supabase astro_matches insertion exception caught (graceful degradation):", dbErr);
+    }
 
     // ── LINE Notify admin ─────────────────────────────────────────────
     if (body.name && body.phone) {

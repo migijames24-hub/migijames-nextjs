@@ -38,3 +38,24 @@ export function createAdminClient() {
     { auth: { autoRefreshToken: false, persistSession: false } }
   );
 }
+
+// ── Goal to EnergyGoal enum mapper ────────────────────────────────────
+import type { EnergyGoal } from "@/types";
+
+export function mapGoalToEnergyGoal(goal?: string): EnergyGoal {
+  if (!goal) return "wealth";
+  const mapping: Record<string, EnergyGoal> = {
+    money: "wealth",
+    love: "love",
+    health: "health",
+    career: "wealth",
+    power: "power",
+    "inner-peace": "protection",
+    confidence: "power",
+    communication: "power",
+    spiritual: "protection",
+    wealth: "wealth",
+    protection: "protection",
+  };
+  return mapping[goal] || "wealth";
+}

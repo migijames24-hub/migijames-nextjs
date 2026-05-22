@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createAdminClient } from "@/lib/supabase";
+import { createAdminClient, mapGoalToEnergyGoal } from "@/lib/supabase";
 import { sendContactConfirmation, sendAdminContactAlert } from "@/lib/resend";
 import { notifyNewContact } from "@/lib/line";
 import type { ContactFormData, ApiResponse } from "@/types";
@@ -36,21 +36,26 @@ export async function POST(req: NextRequest) {
       : body.message;
 
     // ── Save to Supabase ──────────────────────────────────────────────
-    const supabase = createAdminClient();
-    const { error: dbError } = await supabase.from("contacts").insert({
-      name:      body.name,
-      email:     emailForDb,
-      phone:     body.phone,
-      message:   messageWithLineId,
-      goal:      body.goal ?? null,
-      birthdate: body.birthdate ?? null,
-      source:    "website",
-      status:    "new",
-    });
+    try {
+      const supabase = createAdminClient();
+      const energyGoal = body.goal ? mapGoalToEnergyGoal(body.goal) : null;
+      const { error: dbError } = await supabase.from("contacts").insert({
+        name:      body.name,
+        email:     emailForDb,
+        phone:     body.phone,
+        message:   messageWithLineId,
+        goal:      energyGoal,
+        birthdate: body.birthdate ?? null,
+        source:    "website",
+        status:    "new",
+      });
 
-    if (dbError) {
-      console.error("Supabase insert error:", dbError);
-      // Continue — don't block if DB has issue
+      if (dbError) {
+        console.error("Supabase contacts insert error (logged quietly):", dbError);
+        // Continue — don't block if DB has issue
+      }
+    } catch (dbErr) {
+      console.error("Supabase contacts insertion exception caught (graceful degradation):", dbErr);
     }
 
     // ── Send Email + LINE (parallel) ──────────────────────────────────
