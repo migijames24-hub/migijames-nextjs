@@ -10,12 +10,6 @@ interface CollectionPageProps {
   }
 }
 
-export function generateStaticParams() {
-  return COLLECTIONS.map((c) => ({
-    slug: c.slug,
-  }))
-}
-
 export default function CollectionPage({ params }: CollectionPageProps) {
   const collection = getCollection(params.slug)
 
