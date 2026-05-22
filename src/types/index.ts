@@ -14,7 +14,7 @@ export interface Collection {
   energy:      string;
   description: string;
   color:       string;
-  icon:        string;
+  icon:        any; // Changed to any to support React components from lucide-react
 }
 
 // ── Products ──────────────────────────────────────────────────────────
@@ -141,7 +141,7 @@ export interface ZodiacProfile {
 
 export interface RecommendedStone {
   name: string;
-  emoji: string;
+  emoji: any; // Changed to any to support React components from lucide-react
   benefit: string;
   reason: string;
   power_level: number;

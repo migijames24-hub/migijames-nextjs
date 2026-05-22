@@ -33,7 +33,9 @@ export default function CollectionsSection() {
               
               <div className="w-16 h-16 bg-white border border-champagne-200/80 rounded-full flex items-center justify-center mx-auto mb-6
                               group-hover:bg-champagne-50 group-hover:border-champagne-400 transition-all duration-500 shadow-sm">
-                <span className="text-2xl filter drop-shadow-sm group-hover:scale-110 transition-transform duration-500">{item.icon}</span>
+                <span className="filter drop-shadow-sm group-hover:scale-110 transition-transform duration-500">
+                  <item.icon className="w-7 h-7 text-champagne-600 group-hover:text-champagne-700 transition-colors" strokeWidth={1.5} />
+                </span>
               </div>
 
               <h3 className="font-prompt text-lg text-ink-800 font-bold mb-1 tracking-wide">

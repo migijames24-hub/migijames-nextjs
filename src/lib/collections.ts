@@ -1,4 +1,5 @@
 import type { Collection } from "@/types";
+import { Sparkles, Fingerprint, Gem, Waves, MoonStar } from "lucide-react";
 
 export const COLLECTIONS: Collection[] = [
   {
@@ -9,7 +10,7 @@ export const COLLECTIONS: Collection[] = [
     energy:      "จุดเริ่มต้นของการเปลี่ยนแปลง",
     description: "สัมผัสแรกที่นำพลังงานใหม่เข้าสู่ชีวิต ออกแบบมาเพื่อผู้ที่พร้อมเปิดรับการเปลี่ยนแปลง",
     color:       "#E8D5C4",
-    icon:        "🤍",
+    icon:        Sparkles,
   },
   {
     slug:        "me",
@@ -19,7 +20,7 @@ export const COLLECTIONS: Collection[] = [
     energy:      "ค้นพบตัวตนที่แท้จริง",
     description: "ชิ้นงานที่สะท้อนความเป็นตัวคุณอย่างแท้จริง ไม่มีชิ้นไหนในโลกที่เหมือนกัน",
     color:       "#DDD0C8",
-    icon:        "✨",
+    icon:        Fingerprint,
   },
   {
     slug:        "heart",
@@ -29,7 +30,7 @@ export const COLLECTIONS: Collection[] = [
     energy:      "พลังงานแห่งความมั่งคั่งและความรัก",
     description: "หัวใจที่เต็มเปี่ยมด้วยพลังงานไม่สิ้นสุด ออกแบบความมั่งคั่งผ่านอัญมณีและดวงชะตา",
     color:       "#D4C4B8",
-    icon:        "💎",
+    icon:        Gem,
   },
   {
     slug:        "open-your-soul",
@@ -39,7 +40,7 @@ export const COLLECTIONS: Collection[] = [
     energy:      "เปิดรับทุกความเป็นไปได้ของชีวิต",
     description: "เมื่อวิญญาณเปิด จักรวาลพร้อมส่งพลังงานที่คุณต้องการเข้ามาเต็มๆ",
     color:       "#C8CCB8",
-    icon:        "🌊",
+    icon:        Waves,
   },
   {
     slug:        "connect-your-wise",
@@ -49,7 +50,7 @@ export const COLLECTIONS: Collection[] = [
     energy:      "เชื่อมต่อกับปัญญาภายในที่ยิ่งใหญ่",
     description: "อัญมณีที่ช่วยเปิดช่องทางการสื่อสารระหว่างจิตใจและจักรวาล",
     color:       "#C4C0D0",
-    icon:        "🔮",
+    icon:        MoonStar,
   },
 ];
 

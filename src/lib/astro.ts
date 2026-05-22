@@ -129,24 +129,26 @@ export function getZodiacFromBirthdate(birthdate: Date): ZodiacProfile {
   return ZODIAC_DATA[9] // ราศีมกร default
 }
 
+import { Diamond, Heart, Droplets, Droplet, Sparkles, Star, Sun, Moon, CloudLightning, Circle } from 'lucide-react'
+
 // ── Gem Recommendations ──────────────────────────────────────
-const GEM_DETAILS: Record<string, { emoji: string; power: 1 | 2 | 3 }> = {
-  'เพชร':        { emoji: '💎', power: 3 },
-  'ทับทิม':      { emoji: '❤️', power: 3 },
-  'ไพลิน':       { emoji: '💙', power: 3 },
-  'มรกต':        { emoji: '💚', power: 3 },
-  'บุษราคัม':    { emoji: '💛', power: 2 },
-  'อเมทิสต์':   { emoji: '💜', power: 2 },
-  'มุก':         { emoji: '🤍', power: 2 },
-  'โรสควอตซ์':  { emoji: '🩷', power: 2 },
-  'ซิทริน':      { emoji: '🟡', power: 1 },
-  'การ์เนต':     { emoji: '🔴', power: 2 },
-  'ออนิกซ์ดำ':  { emoji: '⬛', power: 2 },
-  'อความารีน':  { emoji: '🩵', power: 2 },
-  'ลาพิสลาซูลี': { emoji: '🔵', power: 2 },
-  'มูนสโตน':    { emoji: '🌙', power: 1 },
-  'โอปอล':      { emoji: '🌈', power: 2 },
-  'เทอร์คอยส์': { emoji: '🩵', power: 1 },
+const GEM_DETAILS: Record<string, { emoji: any; power: 1 | 2 | 3 }> = {
+  'เพชร':        { emoji: Diamond, power: 3 },
+  'ทับทิม':      { emoji: Heart, power: 3 },
+  'ไพลิน':       { emoji: Droplet, power: 3 },
+  'มรกต':        { emoji: Sparkles, power: 3 },
+  'บุษราคัม':    { emoji: Sun, power: 2 },
+  'อเมทิสต์':   { emoji: Star, power: 2 },
+  'มุก':         { emoji: Circle, power: 2 },
+  'โรสควอตซ์':  { emoji: Heart, power: 2 },
+  'ซิทริน':      { emoji: Sun, power: 1 },
+  'การ์เนต':     { emoji: Circle, power: 2 },
+  'ออนิกซ์ดำ':  { emoji: CloudLightning, power: 2 },
+  'อความารีน':  { emoji: Droplets, power: 2 },
+  'ลาพิสลาซูลี': { emoji: Droplet, power: 2 },
+  'มูนสโตน':    { emoji: Moon, power: 1 },
+  'โอปอล':      { emoji: Sparkles, power: 2 },
+  'เทอร์คอยส์': { emoji: Droplet, power: 1 },
 }
 
 export function buildAstroMatchResult(

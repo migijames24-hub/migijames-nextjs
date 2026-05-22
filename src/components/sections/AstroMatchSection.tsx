@@ -5,11 +5,13 @@ import type { AstroMatchClientResult } from '@/types'
 
 type Purpose = 'money' | 'love' | 'health' | 'power'
 
-const PURPOSES: { value: Purpose; label: string; icon: string }[] = [
-  { value: 'money',  label: 'เสริมการเงิน',  icon: '💰' },
-  { value: 'love',   label: 'เสริมความรัก',  icon: '💖' },
-  { value: 'health', label: 'เสริมสุขภาพ',   icon: '🍀' },
-  { value: 'power',  label: 'เสริมอำนาจ',    icon: '👑' },
+import { Coins, Heart, Leaf, Crown } from 'lucide-react'
+
+const PURPOSES: { value: Purpose; label: string; icon: any }[] = [
+  { value: 'money',  label: 'เสริมการเงิน',  icon: Coins },
+  { value: 'love',   label: 'เสริมความรัก',  icon: Heart },
+  { value: 'health', label: 'เสริมสุขภาพ',   icon: Leaf },
+  { value: 'power',  label: 'เสริมอำนาจ',    icon: Crown },
 ]
 
 export default function AstroMatchSection() {
@@ -113,7 +115,7 @@ export default function AstroMatchSection() {
                       `}
                       suppressHydrationWarning={true}
                     >
-                      <span>{p.icon}</span>
+                      <p.icon className="w-4 h-4" strokeWidth={2} />
                       {p.label}
                     </button>
                   ))}
@@ -166,7 +168,9 @@ export default function AstroMatchSection() {
                       key={stone.name}
                       className="p-6 border border-champagne-200/50 bg-cream-50/70 rounded-xl text-center shadow-warm-sm hover:bg-cream-50 transition-colors"
                     >
-                      <div className="text-4xl mb-4 filter drop-shadow-sm">{stone.emoji}</div>
+                      <div className="mb-4 flex justify-center text-champagne-600 filter drop-shadow-sm">
+                        <stone.emoji className="w-10 h-10" strokeWidth={1.5} />
+                      </div>
                       <div className="font-serif text-lg text-ink-800 font-bold mb-2">
                         {stone.name}
                       </div>
