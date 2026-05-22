@@ -3,8 +3,6 @@ export default function StorySection() {
     <section
       id="story"
       aria-labelledby="story-heading"
-      itemScope
-      itemType="https://schema.org/AboutPage"
       className="bg-cream-100 py-28 md:py-36 px-6 relative overflow-hidden"
     >
       {/* Subtle organic background lights */}
@@ -52,7 +50,7 @@ export default function StorySection() {
 
             <div className="space-y-6 font-sans text-xs md:text-[13px] text-ink-600 leading-relaxed font-thai tracking-wider opacity-95">
               {/* AEO: Direct definition — answers "MigiJames คืออะไร" */}
-              <p itemProp="description">
+              <p>
                 <strong>MigiJames</strong> คือแบรนด์ <strong>อัญมณีสั่งทำเฉพาะบุคคล (Bespoke Sacred Jewelry)</strong> ในประเทศไทย
                 ที่เชี่ยวชาญการปรับความถี่พลังงานอัญมณีแท้ให้สอดรับดวงชะตาของคุณโดยเฉพาะ
                 ร้านจิวเวลรี่ทั่วไปวัดคุณค่าที่วัสดุและราคา — แต่เราเชื่อว่าเครื่องประดับที่แท้จริงคือ
