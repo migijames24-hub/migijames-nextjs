@@ -49,8 +49,8 @@ export default function NavBar() {
             <li key={item.label}>
               <a
                 href={item.href}
-                className="font-sans text-[11px] tracking-[0.2em] uppercase font-semibold
-                           text-ink-500 hover:text-ink-800 transition-colors duration-300"
+                className="font-sans text-[10px] tracking-[0.25em] uppercase font-bold
+                           text-ink-500 hover:text-champagne-600 transition-colors duration-500"
               >
                 {item.label}
               </a>
@@ -62,16 +62,17 @@ export default function NavBar() {
         <div className="hidden md:flex items-center gap-6">
           <a
             href="#astro-match"
-            className="font-sans text-[11px] tracking-[0.2em] uppercase font-bold
-                       text-champagne-600 hover:text-champagne-700 transition-colors duration-300"
+            className="font-sans text-[10px] tracking-[0.2em] uppercase font-bold
+                       text-champagne-600 hover:text-champagne-700 transition-colors duration-500 font-thai"
           >
-            🔮 วิเคราะห์ดวงฟรี
+            วิเคราะห์พลังดวงดาว
           </a>
           <a
             href="#booking"
-            className="btn-primary text-[10px] tracking-[0.15em] uppercase px-5 py-2.5 rounded shadow-champagne-sm"
+            className="px-5 py-2.5 bg-ink-800 text-cream-50 text-[9px] tracking-[0.2em] uppercase font-bold rounded-sm
+                       hover:bg-champagne-600 hover:text-white transition-all duration-500 shadow-warm-sm"
           >
-            นัดปรึกษา
+            Request Call
           </a>
         </div>
 
@@ -101,8 +102,8 @@ export default function NavBar() {
               key={item.label}
               href={item.href}
               onClick={() => setMenuOpen(false)}
-              className="block font-sans text-[11px] tracking-[0.25em] uppercase font-semibold text-ink-600
-                         hover:text-champagne-600 transition-colors duration-300"
+              className="block font-sans text-[10px] tracking-[0.25em] uppercase font-bold text-ink-600
+                         hover:text-champagne-600 transition-colors duration-500"
             >
               {item.label}
             </a>
@@ -111,16 +112,17 @@ export default function NavBar() {
             <a
               href="#astro-match"
               onClick={() => setMenuOpen(false)}
-              className="text-center font-sans text-[11px] tracking-[0.2em] uppercase font-bold text-champagne-600 py-2"
+              className="text-center font-sans text-[10px] tracking-[0.2em] uppercase font-bold text-champagne-600 py-2 font-thai"
             >
-              🔮 วิเคราะห์ดวงฟรี
+              วิเคราะห์พลังดวงดาว
             </a>
             <a
               href="#booking"
               onClick={() => setMenuOpen(false)}
-              className="block btn-primary text-center py-3 text-xs tracking-[0.15em] uppercase"
+              className="block px-4 py-3 bg-ink-800 text-cream-50 text-center text-[10px] tracking-[0.2em] uppercase font-bold rounded-sm
+                         hover:bg-champagne-600 hover:text-white transition-all duration-500"
             >
-              นัดปรึกษา
+              Request Call
             </a>
           </div>
         </div>

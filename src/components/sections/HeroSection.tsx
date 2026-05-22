@@ -23,18 +23,26 @@ export default function HeroSection() {
       id="hero"
       className="relative min-h-screen flex items-center justify-center overflow-hidden bg-cream-50"
     >
-      {/* ── Atmospheric backgrounds ── */}
-      <div className="absolute inset-0">
-        {/* Subtle linen/grain overlay */}
-        <div className="absolute inset-0 bg-[url('/images/texture.png')] opacity-[0.02] pointer-events-none" />
-        
-        {/* Deep warm radial gradients */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-5%,rgba(201,168,132,0.15),transparent)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_60%_at_20%_80%,rgba(232,217,197,0.25),transparent)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_40%_50%_at_80%_70%,rgba(201,168,132,0.12),transparent)]" />
+      {/* ── Editorial Image Background ── */}
+      <div className="absolute inset-0 z-0">
+        <img
+          src="/images/hero-luxury.png"
+          alt="MigiJames Luxury Custom Jewelry"
+          className="w-full h-full object-cover object-center opacity-85 scale-105 animate-[shimmer_20s_infinite_alternate] pointer-events-none transition-transform duration-[2000ms]"
+          style={{ filter: "contrast(95%) brightness(102%)" }}
+        />
+        {/* Soft elegant warm overlays for readability */}
+        <div className="absolute inset-0 bg-gradient-to-t from-cream-100/90 via-cream-50/40 to-cream-100/20" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(253,252,249,0.2),rgba(248,244,238,0.7))]" />
+      </div>
 
-        {/* Diamond wireframe - subtle background graphic */}
-        <div className="absolute inset-0 flex items-center justify-center opacity-[0.06]">
+      {/* ── Atmospheric particles & wireframe (Subtle) ── */}
+      <div className="absolute inset-0 z-10 pointer-events-none">
+        {/* Subtle linen/grain overlay */}
+        <div className="absolute inset-0 bg-[url('/images/texture.png')] opacity-[0.02]" />
+
+        {/* Diamond wireframe - luxury brand signature graphic */}
+        <div className="absolute inset-0 flex items-center justify-center opacity-[0.04]">
           <svg viewBox="0 0 500 500" className="w-[700px] h-[700px]">
             <polygon points="250,30 470,180 400,470 100,470 30,180"
               fill="none" stroke="#C9A884" strokeWidth="0.8" />
@@ -42,98 +50,89 @@ export default function HeroSection() {
               fill="none" stroke="#C9A884" strokeWidth="0.4" />
             <polygon points="250,30 30,180 250,250"
               fill="none" stroke="#C9A884" strokeWidth="0.4" />
-            <polygon points="250,250 470,180 400,470"
-              fill="none" stroke="#C9A884" strokeWidth="0.4" />
-            <polygon points="250,250 30,180 100,470"
-              fill="none" stroke="#C9A884" strokeWidth="0.4" />
-            <polygon points="250,250 400,470 100,470"
-              fill="none" stroke="#C9A884" strokeWidth="0.4" />
             <line x1="250" y1="30" x2="250" y2="470"
-              stroke="#C9A884" strokeWidth="0.3" />
-            <line x1="30" y1="180" x2="470" y2="180"
               stroke="#C9A884" strokeWidth="0.3" />
             <circle cx="250" cy="250" r="160"
               fill="none" stroke="#C9A884" strokeWidth="0.4" />
-            <circle cx="250" cy="250" r="80"
-              fill="none" stroke="#C9A884" strokeWidth="0.3" />
           </svg>
         </div>
-
-        {/* Diagonal pattern */}
-        <div
-          className="absolute inset-0 opacity-[0.015]"
-          style={{
-            backgroundImage: 'repeating-linear-gradient(45deg, #C9A884 0, #C9A884 1px, transparent 0, transparent 50%)',
-            backgroundSize: '28px 28px',
-          }}
-        />
       </div>
 
       {/* ── Floating gem particles ── */}
-      {PARTICLES.map((p, i) => (
-        <div
-          key={i}
-          className={`absolute w-1 h-1 bg-champagne-400 rounded-full ${p.opacity}`}
-          style={{
-            left: p.left,
-            bottom: '-20px',
-            animation: `fadeUp ${p.duration} linear infinite`,
-            animationDelay: p.delay,
-          }}
-        />
-      ))}
+      <div className="absolute inset-0 z-10 pointer-events-none">
+        {PARTICLES.map((p, i) => (
+          <div
+            key={i}
+            className={`absolute w-1 h-1 bg-champagne-400 rounded-full ${p.opacity}`}
+            style={{
+              left: p.left,
+              bottom: '-20px',
+              animation: `fadeUp ${p.duration} linear infinite`,
+              animationDelay: p.delay,
+            }}
+          />
+        ))}
+      </div>
 
-      {/* ── Hero Content ── */}
+      {/* ── Hero Content (Magazine Cover Style) ── */}
       <div
         className={`
-          relative z-10 text-center px-6 max-w-4xl mx-auto
-          transition-all duration-[1400ms] ease-out
-          ${loaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}
+          relative z-20 text-center px-6 max-w-4xl mx-auto
+          transition-all duration-[1600ms] ease-out
+          ${loaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}
         `}
       >
-        {/* Eyebrow */}
-        <div className="text-xs font-semibold tracking-widest uppercase text-champagne-600 flex items-center justify-center gap-4 mb-8">
-          <span className="w-10 h-px bg-champagne-300" />
-          Jewelry Story Telling · Since 2018
-          <span className="w-10 h-px bg-champagne-300" />
+        {/* Premium Brand Tag */}
+        <div className="text-[10px] font-bold tracking-[0.4em] uppercase text-champagne-600 flex items-center justify-center gap-4 mb-6">
+          <span className="w-12 h-px bg-champagne-300/60" />
+          THE SACRED ALCHEMY OF LIGHT
+          <span className="w-12 h-px bg-champagne-300/60" />
         </div>
 
-        {/* Main headline */}
-        <h1 className="font-serif text-display-xl font-bold text-ink-800 mb-6">
-          <em className="text-champagne-600 not-italic">Migi</em>James
+        {/* Main Brand Title */}
+        <h1 className="font-serif text-[clamp(3.5rem,8vw,7rem)] font-light text-ink-800 tracking-[0.08em] leading-none mb-6">
+          <span className="font-semibold text-champagne-500">Migi</span>James
         </h1>
 
-        {/* Subheadline */}
-        <p className="font-serif-italic text-2xl md:text-3xl text-ink-600 italic font-light mb-6 tracking-wide">
-          "เพชรที่เลือกคุณ — ไม่ใช่คุณเลือกเพชร"
+        {/* Poetic Subheadline */}
+        <p className="font-serif italic text-xl md:text-2xl text-ink-600 font-light mb-8 tracking-wider">
+          “เพชรที่เลือกคุณ — ไม่ใช่คุณเลือกเพชร”
         </p>
 
-        {/* Descriptor */}
-        <p className="font-sans text-sm md:text-base text-ink-500 max-w-md mx-auto mb-10 leading-relaxed font-thai">
-          เราไม่ได้ขายเครื่องประดับ แต่เราออกแบบพลังงานเฉพาะบุคคล<br />
-          ผ่านศาสตร์อัญมณีและพื้นดวงชะตาของคุณอย่างแท้จริง
+        {/* Quiet Luxury Short Descriptor */}
+        <p className="font-sans text-xs md:text-[13px] text-ink-500 max-w-lg mx-auto mb-12 leading-relaxed tracking-widest font-thai opacity-90">
+          เราไม่ได้รังสรรค์เพียงเครื่องประดับ แต่เราออกแบบช่องพลังงานเฉพาะบุคคล<br />
+          ผ่านศาสตร์อัญมณีล้ำค่าและแผนผังพลังดวงดาวของจิตวิญญาณคุณอย่างแท้จริง
         </p>
 
-        {/* CTAs */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a href="#astro" className="btn-primary min-w-[180px] shadow-champagne-md">
-            🔮 วิเคราะห์ดวงฟรี
+        {/* Elegant Minimalist CTAs */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+          <a
+            href="#astro-match"
+            className="px-8 py-3.5 bg-ink-800 text-cream-50 text-[10px] tracking-[0.25em] uppercase font-bold rounded-sm
+                     hover:bg-champagne-600 hover:text-white transition-all duration-500 shadow-warm-md hover:shadow-champagne-md min-w-[200px]"
+          >
+            Explore the Journey
           </a>
-          <a href="#collections" className="btn-outline min-w-[180px]">
-            ชม Collection
+          <a
+            href="#collections"
+            className="px-8 py-3.5 border border-ink-800/20 text-ink-800 text-[10px] tracking-[0.25em] uppercase font-bold rounded-sm
+                     hover:border-ink-800 hover:bg-ink-800 hover:text-cream-50 transition-all duration-500 min-w-[200px]"
+          >
+            View Collections
           </a>
         </div>
 
-        {/* Trust signals */}
-        <div className="flex items-center justify-center gap-12 mt-20">
+        {/* Subtle Trust Signals / Brand Pillars */}
+        <div className="flex items-center justify-center gap-16 mt-20 opacity-80">
           {[
-            { value: '500+', label: 'ชิ้นงาน Bespoke' },
-            { value: '7+',   label: 'ปีประสบการณ์' },
-            { value: '100%', label: 'เฉพาะบุคคล' },
+            { value: '500+', label: 'Bespoke Masterpieces' },
+            { value: '7+',   label: 'Years of Alchemy' },
+            { value: '100%', label: 'Aligned Resonance' },
           ].map((item, i) => (
             <div key={item.label} className="text-center">
-              <div className="font-serif text-2xl text-champagne-600 font-bold tracking-wider">{item.value}</div>
-              <div className="font-sans text-[9px] tracking-[0.25em] uppercase text-ink-400 font-semibold mt-2">
+              <div className="font-serif text-xl text-champagne-600 font-light tracking-widest">{item.value}</div>
+              <div className="font-sans text-[8px] tracking-[0.3em] uppercase text-ink-400 font-bold mt-1">
                 {item.label}
               </div>
             </div>
@@ -141,10 +140,10 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* ── Scroll indicator ── */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 opacity-40">
-        <span className="font-sans text-[8px] tracking-[0.4em] text-ink-400 uppercase font-semibold">Scroll</span>
-        <div className="w-px h-12 bg-gradient-to-b from-champagne-400 to-transparent" />
+      {/* ── Scroll Indicator (Subtle Line) ── */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 opacity-60 z-20">
+        <span className="font-sans text-[8px] tracking-[0.4em] text-ink-400 uppercase font-bold">Scroll</span>
+        <div className="w-px h-16 bg-gradient-to-b from-champagne-400 to-transparent animate-[shimmer_2s_infinite]" />
       </div>
     </section>
   )
