@@ -16,6 +16,7 @@
   --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
   --font-sans:  "DM Sans", Sarabun, system-ui, sans-serif;
   --font-thai:  "Sarabun", system-ui, sans-serif;
+  --font-prompt: "Prompt", "Sarabun", system-ui, sans-serif;
 }
 
 /* ── Base Resets ───────────────────────────────────────────────────── */
@@ -30,9 +31,10 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Thai text: switch to Sarabun */
+/* Body text: Sarabun */
 p, li, span, td { font-family: var(--font-thai); }
-h1, h2, h3, h4 { font-family: var(--font-serif); }
+/* Headings: Prompt */
+h1, h2, h3, h4 { font-family: var(--font-prompt); }
 
 /* ── Utility Layer ─────────────────────────────────────────────────── */
 @layer utilities {

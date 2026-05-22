@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans, Cormorant_Garamond, Sarabun } from "next/font/google";
+import { DM_Sans, Cormorant_Garamond, Sarabun, Prompt } from "next/font/google";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -20,6 +20,13 @@ const sarabun = Sarabun({
   subsets: ["thai", "latin"],
   weight: ["300", "400", "500", "600", "700"],
   variable: "--font-thai",
+  display: "swap",
+});
+
+const prompt = Prompt({
+  subsets: ["thai", "latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-prompt",
   display: "swap",
 });
 
@@ -53,7 +60,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="th" className={`${dmSans.variable} ${cormorant.variable} ${sarabun.variable}`}>
+    <html lang="th" className={`${dmSans.variable} ${cormorant.variable} ${sarabun.variable} ${prompt.variable}`}>
       <body className="bg-cream-100 text-ink-800 font-sans antialiased">
         {children}
       </body>
