@@ -1,4 +1,5 @@
 import { COLLECTIONS, HERO_PRODUCT } from "@/lib/collections";
+import Link from "next/link";
 
 export default function CollectionsSection() {
   return (
@@ -22,9 +23,10 @@ export default function CollectionsSection() {
         {/* Collections Grid (5 items) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 mb-28">
           {COLLECTIONS.map((item, idx) => (
-            <div
+            <Link
               key={item.slug}
-              className="bg-cream-50/70 border border-champagne-200/50 rounded-sm p-8 text-center cursor-pointer
+              href={`/collections/${item.slug}`}
+              className="bg-cream-50/70 border border-champagne-200/50 rounded-sm p-8 text-center cursor-pointer block
                          hover:-translate-y-2 hover:border-champagne-400/80 hover:bg-white
                          transition-all duration-500 shadow-warm-sm hover:shadow-champagne-md group relative overflow-hidden"
             >
@@ -53,10 +55,11 @@ export default function CollectionsSection() {
                 {item.description}
               </p>
 
-              <div className="mt-6 pt-4 border-t border-champagne-200/40 text-[9px] font-bold tracking-[0.2em] text-champagne-600 uppercase">
+              <div className="mt-6 pt-4 border-t border-champagne-200/40 text-[9px] font-bold tracking-[0.2em] text-champagne-600 uppercase flex items-center justify-center gap-2">
                 {item.energy}
+                <span className="text-champagne-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300">→</span>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
 
