@@ -42,7 +42,7 @@ export default function AstroMatchSection() {
               <span className="w-8 h-px bg-champagne-300" />
               Special Feature · Astro Matching
             </div>
-            <h2 className="font-serif text-display-md text-ink-800 font-bold leading-tight mb-6">
+            <h2 className="font-prompt text-display-md text-ink-800 font-bold leading-tight mb-6">
               ค้นพบอัญมณีที่ <em className="font-serif-italic text-champagne-600 not-italic">ถูกโฉลกดวงชะตา</em> ของคุณ
             </h2>
             <p className="font-sans text-sm text-ink-600 leading-relaxed max-w-lg">

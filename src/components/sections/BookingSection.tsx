@@ -50,7 +50,7 @@ export default function BookingSection() {
             Reservation & Consultation
             <span className="w-8 h-px bg-champagne-300" />
           </div>
-          <h2 className="font-serif text-display-md text-ink-800 font-bold mb-4">
+          <h2 className="font-prompt text-display-md text-ink-800 font-bold mb-4">
             เริ่มต้นการเดินทาง <em className="font-serif-italic text-champagne-600 not-italic">จัดสรรพลังงานชีวิต</em>
           </h2>
           <p className="font-sans text-sm text-ink-500 leading-relaxed">
@@ -62,7 +62,7 @@ export default function BookingSection() {
         {status === 'sent' ? (
           <div className="border border-champagne-300 bg-cream-50 rounded-2xl p-12 text-center shadow-champagne-sm animate-fade-in">
             <div className="text-5xl mb-6">✨</div>
-            <h3 className="font-serif text-2xl text-ink-800 font-bold mb-4">ทางเราได้รับข้อมูลของคุณแล้ว</h3>
+            <h3 className="font-prompt text-2xl text-ink-800 font-bold mb-4">ทางเราได้รับข้อมูลของคุณแล้ว</h3>
             <p className="font-sans text-sm text-ink-600 leading-relaxed max-w-sm mx-auto mb-8">
               ทีมผู้เชี่ยวชาญการถอดรหัสพลังงานดวงชะตาของ MigiJames จะดำเนินการตรวจสอบเบื้องต้น และโทรติดต่อกลับท่านโดยเร็วที่สุดเพื่อยืนยันวันและเวลาทำการปรึกษาค่ะ
             </p>

@@ -90,7 +90,7 @@ export default function HeroSection() {
         </div>
 
         {/* Main Brand Title */}
-        <h1 className="font-serif text-[clamp(3.5rem,8vw,7rem)] font-light text-ink-800 tracking-[0.08em] leading-none mb-6">
+        <h1 className="font-prompt text-[clamp(3.5rem,8vw,7rem)] font-light text-ink-800 tracking-[0.08em] leading-none mb-6">
           <span className="font-semibold text-champagne-500">Migi</span>James
         </h1>
 

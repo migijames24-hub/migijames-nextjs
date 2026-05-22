@@ -11,7 +11,7 @@ export default function CollectionsSection() {
             ENERGY-ALIGNED COLLECTIONS
             <span className="w-10 h-px bg-champagne-300" />
           </div>
-          <h2 className="font-serif text-[clamp(2rem,4vw,3.2rem)] font-light text-ink-800 tracking-wide mb-6">
+          <h2 className="font-prompt text-[clamp(2rem,4vw,3.2rem)] font-light text-ink-800 tracking-wide mb-6">
             5 คอลเลคชั่นพลังงาน <em className="font-serif-italic text-champagne-500 not-italic">อัญมณีลิขิตชะตา</em>
           </h2>
           <p className="font-sans text-xs md:text-[13px] text-ink-400 max-w-xl mx-auto leading-relaxed tracking-wider font-thai opacity-90">
@@ -36,7 +36,7 @@ export default function CollectionsSection() {
                 <span className="text-2xl filter drop-shadow-sm group-hover:scale-110 transition-transform duration-500">{item.icon}</span>
               </div>
 
-              <h3 className="font-serif text-lg text-ink-800 font-bold mb-1 tracking-wide">
+              <h3 className="font-prompt text-lg text-ink-800 font-bold mb-1 tracking-wide">
                 {item.name}
               </h3>
               <p className="font-sans text-[10px] text-champagne-600 font-bold tracking-[0.2em] uppercase mb-4">
@@ -87,7 +87,7 @@ export default function CollectionsSection() {
                 </span>
               </div>
 
-              <h3 className="font-serif text-2xl sm:text-3xl lg:text-4xl text-ink-800 font-light tracking-wide mb-6 leading-tight">
+              <h3 className="font-prompt text-2xl sm:text-3xl lg:text-4xl text-ink-800 font-light tracking-wide mb-6 leading-tight">
                 {HERO_PRODUCT.name}
               </h3>
 

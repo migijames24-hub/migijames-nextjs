@@ -40,9 +40,10 @@ module.exports = {
         error:   "#B5453A",
       },
       fontFamily: {
-        serif: ["Cormorant Garamond", "Playfair Display", "Georgia", "serif"],
-        sans:  ["DM Sans", "Sarabun", "system-ui", "sans-serif"],
-        thai:  ["Sarabun", "system-ui", "sans-serif"],
+        serif:  ["Cormorant Garamond", "Playfair Display", "Georgia", "serif"],
+        prompt: ["Prompt", "Sarabun", "system-ui", "sans-serif"],
+        sans:   ["DM Sans", "Sarabun", "system-ui", "sans-serif"],
+        thai:   ["Sarabun", "system-ui", "sans-serif"],
       },
       fontSize: {
         "display-xl": ["clamp(2.5rem, 6vw, 5rem)", { lineHeight: "1.1", letterSpacing: "-0.02em" }],

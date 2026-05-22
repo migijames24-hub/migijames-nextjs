@@ -36,7 +36,7 @@ export default function StorySection() {
               THE ESSENCE OF ALIGNMENT
             </div>
             
-            <h2 className="font-serif text-[clamp(2rem,4vw,3.2rem)] font-light text-ink-800 leading-[1.15] tracking-wide">
+            <h2 className="font-prompt text-[clamp(2rem,4vw,3.2rem)] font-light text-ink-800 leading-[1.15] tracking-wide">
               ทำไมมิจิเจมส์ จึงแผกต่างจาก <br />
               <em className="font-serif-italic text-champagne-500 not-italic">ทุกเรื่องราวที่คุณเคยพบ</em>
             </h2>
@@ -59,11 +59,11 @@ export default function StorySection() {
             {/* Subtle Brand Core Values */}
             <div className="grid grid-cols-2 gap-6 pt-6 border-t border-champagne-200/50">
               <div>
-                <h4 className="font-serif text-sm font-bold text-ink-800 tracking-wider mb-2">✦ Cosmic Resonance</h4>
+                <h4 className="font-prompt text-sm font-bold text-ink-800 tracking-wider mb-2">✦ Cosmic Resonance</h4>
                 <p className="font-sans text-[11px] text-ink-400 font-thai tracking-widest leading-relaxed">จัดเรียงพลังงานอัญมณีสอดรับคลื่นความถี่ดวงดาว</p>
               </div>
               <div>
-                <h4 className="font-serif text-sm font-bold text-ink-800 tracking-wider mb-2">✦ Pure Masterpiece</h4>
+                <h4 className="font-prompt text-sm font-bold text-ink-800 tracking-wider mb-2">✦ Pure Masterpiece</h4>
                 <p className="font-sans text-[11px] text-ink-400 font-thai tracking-widest leading-relaxed">มีเพียงหนึ่งเดียวในโลกสำหรับความจำเพาะจิตวิญญาณคุณ</p>
               </div>
             </div>

@@ -36,7 +36,7 @@ export default function BespokeSection() {
               <span className="w-8 h-px bg-champagne-300" />
               THE BESPOKE JOURNEY
             </div>
-            <h2 className="font-serif text-[clamp(2rem,4vw,3.2rem)] font-light text-ink-800 tracking-wide leading-tight">
+            <h2 className="font-prompt text-[clamp(2rem,4vw,3.2rem)] font-light text-ink-800 tracking-wide leading-tight">
               ศิลปะการรังสรรค์อัญมณี <br className="hidden sm:inline" />
               <em className="font-serif-italic text-champagne-500 not-italic">เฉพาะบุคคล (Bespoke Series)</em>
             </h2>
@@ -63,7 +63,7 @@ export default function BespokeSection() {
                   </div>
                 </div>
                 
-                <h3 className="font-serif text-lg text-ink-800 font-medium mb-4 group-hover:text-champagne-600 transition-colors duration-500 tracking-wide">
+                <h3 className="font-prompt text-lg text-ink-800 font-medium mb-4 group-hover:text-champagne-600 transition-colors duration-500 tracking-wide">
                   {step.title}
                 </h3>
                 

@@ -33,7 +33,7 @@ export default function TestimonialsSection() {
             Client Testimonials
             <span className="w-8 h-px bg-champagne-300" />
           </div>
-          <h2 className="font-serif text-display-md text-ink-800 font-bold mb-4">
+          <h2 className="font-prompt text-display-md text-ink-800 font-bold mb-4">
             เสียงสะท้อนความประทับใจจาก <em className="font-serif-italic text-champagne-600 not-italic">ลูกค้าจริง</em>
           </h2>
           <p className="font-sans text-sm text-ink-400 max-w-md mx-auto leading-relaxed">
