@@ -23,7 +23,7 @@ export default function AstroMatchSection() {
     setLoading(true)
     setTimeout(() => {
       const date = new Date(birthdate)
-      const res = buildAstroMatchResult(date, purpose)
+      const res: AstroMatchClientResult = buildAstroMatchResult(date, purpose)
       setResult(res)
       setLoading(false)
     }, 800)
