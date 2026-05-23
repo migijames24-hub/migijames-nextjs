@@ -3,7 +3,6 @@ import { createAdminClient, mapGoalToEnergyGoal } from "@/lib/supabase-admin";
 import { notifyAstroMatch } from "@/lib/line";
 import type { AstroMatchFormData, AstroMatchResult, ApiResponse, ZodiacSign, ZodiacElement } from "@/types";
 
-export const runtime = "edge";
 
 
 // ── Zodiac calculation ────────────────────────────────────────────────
