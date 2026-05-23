@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase-admin";
 import { sendContactConfirmation } from "@/lib/resend";
-import { notifyNewContact } from "@/lib/line";
+import { notifyNewContact, notifyAstroMatch } from "@/lib/line";
 import { getPresignedUploadUrl, buildKey } from "@/lib/r2";
 
 export const runtime = "edge";
@@ -39,14 +39,23 @@ export async function POST(req: NextRequest) {
     }
 
     if (action === "line") {
-      const res = await notifyNewContact({
-        name: "Developer Test Client",
+      const res1 = await notifyNewContact({
+        name: "Developer Test Client (Contact)",
         phone: "088-888-8888",
         email: "developer@migijames.com",
         goal: "wealth",
         message: "🔔 ข้อความทดสอบระบบจาก Developer Sandbox (Next.js Latest)",
       });
-      return NextResponse.json({ success: res });
+      const res2 = await notifyAstroMatch({
+        name: "Developer Test Client (Astro Match)",
+        phone: "088-888-8888",
+        birthdate: "1995-10-24",
+        zodiacSign: "พิจิก",
+        element: "น้ำ",
+        goal: "การเงินและดึงดูดโชคลาภ",
+        gems: ["โอปอล (Opal)", "ทับทิม (Ruby)", "เพชร (Diamond)"]
+      });
+      return NextResponse.json({ success: res1 || res2 });
     }
 
     if (action === "r2") {

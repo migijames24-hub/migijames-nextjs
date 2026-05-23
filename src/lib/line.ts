@@ -47,7 +47,7 @@ async function linePushMessage(userId: string, messages: object[]) {
 }
 
 // ── LINE Messaging API (ส่ง Multicast ให้แอดมินทุกคน) ──────────────────
-async function lineSendAdminFlex(adminIds: string[], flexContents: object): Promise<boolean> {
+async function lineSendAdminFlex(adminIds: string[], flexContents: object, altText: string = "🔔 มีการจองสิทธิ์นัดหมายใหม่เข้ามาค่ะ"): Promise<boolean> {
   if (!LINE_CHANNEL_TOKEN || LINE_CHANNEL_TOKEN === "your-line-channel-token" || adminIds.length === 0) {
     console.log("LINE Messaging API credentials or admin IDs missing. Skipping multicast.");
     return false;
@@ -64,7 +64,7 @@ async function lineSendAdminFlex(adminIds: string[], flexContents: object): Prom
         messages: [
           {
             type: "flex",
-            altText: "🔔 มีการจองสิทธิ์นัดหมายใหม่เข้ามาค่ะ",
+            altText: altText,
             contents: flexContents,
           }
         ]
@@ -112,8 +112,7 @@ export async function notifyNewContact(data: ContactFormData) {
             text: "💎 MIGIJAMES · NEW BOOKING",
             weight: "bold",
             color: "#C9A884",
-            size: "xs",
-            letterSpacing: "0.15em"
+            size: "xs"
           },
           {
             type: "text",
@@ -258,9 +257,148 @@ export async function notifyNewContact(data: ContactFormData) {
 }
 
 // ── Notify: Astro Match ทำ ────────────────────────────────────────────
-export async function notifyAstroMatch(name: string, phone: string, sign: string) {
-  const msg = `\n🔮 วิเคราะห์ดวงใหม่!\n👤 ${name} | 📞 ${phone}\n♈ ราศี: ${sign}`;
-  return lineNotify(msg);
+export async function notifyAstroMatch(data: {
+  name: string;
+  phone: string;
+  birthdate: string;
+  zodiacSign: string;
+  element: string;
+  goal: string;
+  gems: string[];
+}) {
+  // 1. ส่งการแจ้งเตือนแบบ LINE Notify ตัวหนังสือธรรมดาเป็นช่องทางหลัก/สำรอง
+  const msg = [
+    "\n🔮 MigiJames — วิเคราะห์ดวงชะตาใหม่!",
+    `👤 ชื่อ: ${data.name}`,
+    `📞 โทร: ${data.phone}`,
+    `📅 วันเกิด: ${data.birthdate}`,
+    `♈ ราศี: ${data.zodiacSign} | ธาตุ: ${data.element}`,
+    `🎯 เป้าหมาย: ${data.goal}`,
+    `💎 อัญมณีแนะนำ: ${data.gems.join(", ")}`,
+    `⏰ ${new Date().toLocaleString("th-TH")}`,
+  ].join("\n");
+
+  const notifyPromise = lineNotify(msg);
+
+  // 2. ส่งการแจ้งเตือนแบบ Premium Flex Message หาแอดมินทุกคนทาง LINE OA
+  const adminIds = LINE_ADMIN_ID
+    ? LINE_ADMIN_ID.split(",").map(id => id.trim()).filter(Boolean)
+    : [];
+
+  let flexPromise = Promise.resolve(false);
+  if (adminIds.length > 0) {
+    const flexBubble = {
+      type: "bubble",
+      hero: {
+        type: "box",
+        layout: "vertical",
+        backgroundColor: "#FAF8F5", // Spiritual sanctuary cream
+        paddingAll: "20px",
+        contents: [
+          {
+            type: "text",
+            text: "🔮 MIGIJAMES · ASTRO MATCH",
+            weight: "bold",
+            color: "#C9A884",
+            size: "xs"
+          },
+          {
+            type: "text",
+            text: "วิเคราะห์อัญมณีคู่คลื่นพลังชีวิต",
+            weight: "bold",
+            size: "md",
+            color: "#2C2420",
+            margin: "sm"
+          }
+        ]
+      },
+      body: {
+        type: "box",
+        layout: "vertical",
+        spacing: "md",
+        contents: [
+          {
+            type: "box",
+            layout: "vertical",
+            spacing: "sm",
+            contents: [
+              {
+                type: "box",
+                layout: "horizontal",
+                contents: [
+                  { type: "text", text: "👤 ชื่อลูกค้า", size: "sm", color: "#8C7B6B", flex: 3 },
+                  { type: "text", text: data.name, size: "sm", color: "#2C2420", weight: "bold", flex: 7, wrap: true }
+                ]
+              },
+              {
+                type: "box",
+                layout: "horizontal",
+                contents: [
+                  { type: "text", text: "📞 เบอร์โทร", size: "sm", color: "#8C7B6B", flex: 3 },
+                  { type: "text", text: data.phone, size: "sm", color: "#2C2420", flex: 7, wrap: true }
+                ]
+              },
+              {
+                type: "box",
+                layout: "horizontal",
+                contents: [
+                  { type: "text", text: "📅 วันเกิด", size: "sm", color: "#8C7B6B", flex: 3 },
+                  { type: "text", text: data.birthdate, size: "sm", color: "#2C2420", flex: 7, wrap: true }
+                ]
+              },
+              {
+                type: "box",
+                layout: "horizontal",
+                contents: [
+                  { type: "text", text: "♈ ราศี / ธาตุ", size: "sm", color: "#8C7B6B", flex: 3 },
+                  { type: "text", text: `ราศี${data.zodiacSign} · ธาตุ${data.element}`, size: "sm", color: "#2C2420", flex: 7, wrap: true }
+                ]
+              },
+              {
+                type: "box",
+                layout: "horizontal",
+                contents: [
+                  { type: "text", text: "🎯 เป้าหมาย", size: "sm", color: "#8C7B6B", flex: 3 },
+                  { type: "text", text: data.goal, size: "sm", color: "#2C2420", flex: 7, wrap: true }
+                ]
+              },
+              {
+                type: "box",
+                layout: "horizontal",
+                contents: [
+                  { type: "text", text: "💎 อัญมณี", size: "sm", color: "#8C7B6B", flex: 3 },
+                  { type: "text", text: data.gems.join(", "), size: "sm", color: "#9B7A57", weight: "bold", flex: 7, wrap: true }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      footer: {
+        type: "box",
+        layout: "horizontal",
+        spacing: "sm",
+        contents: [
+          {
+            type: "button",
+            style: "secondary",
+            color: "#F8F4EE",
+            height: "sm",
+            action: {
+              type: "uri",
+              label: "📞 โทรหาลูกค้า",
+              uri: `tel:${data.phone}`
+            }
+          }
+        ]
+      }
+    };
+
+    flexPromise = lineSendAdminFlex(adminIds, flexBubble, "🔮 มีการวิเคราะห์ดวงชะตาใหม่เข้ามาค่ะ");
+  }
+
+  const [notifySuccess, flexSuccess] = await Promise.all([notifyPromise, flexPromise]);
+  return notifySuccess || flexSuccess;
 }
 
 // ── Push: แจ้งสถานะงาน → ลูกค้า ─────────────────────────────────────

@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { notifyAstroMatch } from "@/lib/line";
 
 // Cloudflare Pages + @cloudflare/next-on-pages requires Edge Runtime
 export const runtime = "edge";
@@ -257,10 +258,38 @@ export async function POST(req: NextRequest) {
       console.warn("Supabase REST insertion caught (graceful degradation):", dbErr);
     }
 
-    // ── LINE Notify admin ─────────────────────────────────────────────
+    // ── Notify admin via LINE (LINE OA + LINE Notify) ──────────────────
     if (body.name && body.phone) {
-      const msg = `\n🔮 วิเคราะห์ดวงใหม่!\n👤 ${body.name} | 📞 ${body.phone}\n♈ ราศี: ${sign}`;
-      await lineNotify(msg).catch(() => {});
+      const goalTh: Record<string, string> = {
+        wealth: "ความมั่งคั่งและการเงิน",
+        money:  "การเงินและดึงดูดโชคลาภ",
+        love:   "ความรักและความสัมพันธ์",
+        health: "สุขภาพและพลังชีวิต",
+        power:  "อำนาจและความสำเร็จ",
+        protection: "ความคุ้มครองและความปลอดภัย",
+      };
+
+      const signTh: Record<string, string> = {
+        aries: "เมษ", taurus: "พฤษภ", gemini: "เมถุน", cancer: "กรกฎ",
+        leo: "สิงห์", virgo: "กันย์", libra: "ตุลย์", scorpio: "พิจิก",
+        sagittarius: "ธนู", capricorn: "มกร", aquarius: "กุมภ์", pisces: "มีน",
+      };
+
+      const elementTh: Record<string, string> = {
+        fire: "ไฟ", earth: "ดิน", air: "ลม", water: "น้ำ",
+      };
+
+      await notifyAstroMatch({
+        name: body.name,
+        phone: body.phone,
+        birthdate: body.birthdate,
+        zodiacSign: signTh[sign] || sign,
+        element: elementTh[element] || element,
+        goal: goalTh[energyGoal] || body.goal || "ไม่ระบุ",
+        gems: gems
+      }).catch((err) => {
+        console.error("Failed to notify Astro Match via LINE:", err);
+      });
     }
 
     return new Response(
