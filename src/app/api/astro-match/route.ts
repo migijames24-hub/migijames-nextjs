@@ -1,9 +1,47 @@
-import { NextRequest, NextResponse } from "next/server";
-import { createAdminClient, mapGoalToEnergyGoal } from "@/lib/supabase-admin";
-import { notifyAstroMatch } from "@/lib/line";
-import type { AstroMatchFormData, AstroMatchResult, ApiResponse, ZodiacSign, ZodiacElement } from "@/types";
+import { NextRequest } from "next/server";
 
 export const runtime = "edge";
+
+// ── Inlined Types & Interfaces ────────────────────────────────────────
+type ZodiacSign = "aries" | "taurus" | "gemini" | "cancer" | "leo" | "virgo" | "libra" | "scorpio" | "sagittarius" | "capricorn" | "aquarius" | "pisces";
+type ZodiacElement = "fire" | "earth" | "air" | "water";
+type EnergyGoal = "wealth" | "love" | "health" | "power" | "protection";
+
+interface AstroMatchFormData {
+  birthdate: string;
+  goal: string;
+  name?: string;
+  phone?: string;
+}
+
+interface AstroMatchResult {
+  zodiac_sign: ZodiacSign;
+  element: ZodiacElement;
+  goal: EnergyGoal;
+  recommended_gems: string[];
+  energy_message: string;
+  suggested_products: any[];
+  created_at: string;
+}
+
+// ── Inlined EnergyGoal Mapper ─────────────────────────────────────────
+function mapGoalToEnergyGoal(goal?: string): EnergyGoal {
+  if (!goal) return "wealth";
+  const mapping: Record<string, EnergyGoal> = {
+    money: "wealth",
+    love: "love",
+    health: "health",
+    career: "wealth",
+    power: "power",
+    "inner-peace": "protection",
+    confidence: "power",
+    communication: "power",
+    spiritual: "protection",
+    wealth: "wealth",
+    protection: "protection",
+  };
+  return mapping[goal] || "wealth";
+}
 
 // ── Zodiac calculation ────────────────────────────────────────────────
 function getZodiacSign(birthdate: string): { sign: ZodiacSign; element: ZodiacElement } {
@@ -35,7 +73,7 @@ function getZodiacSign(birthdate: string): { sign: ZodiacSign; element: ZodiacEl
   return { sign, element: elementMap[sign] };
 }
 
-// ── Call Gemini API for personalized reading ──────────────────────────
+// ── Call Google Gemini API for personalized reading ───────────────────
 async function getAstroReading(
   sign: ZodiacSign,
   element: ZodiacElement,
@@ -105,7 +143,6 @@ async function getAstroReading(
     return JSON.parse(text);
   } catch (err) {
     console.warn("Gemini API call failed, using high-vibe fallback:", err);
-    // Provide a beautiful custom high-vibe fallback reading based on sign and element
     const fallbackGems: Record<ZodiacElement, string[]> = {
       fire: ["เพชร (Diamond)", "ทับทิม (Ruby)", "โกเมน (Garnet)"],
       earth: ["เพชร (Diamond)", "มรกต (Emerald)", "บุษราคัม (Yellow Sapphire)"],
@@ -120,10 +157,31 @@ async function getAstroReading(
   }
 }
 
+// ── Inlined LINE Notify helper ────────────────────────────────────────
+async function lineNotify(message: string): Promise<boolean> {
+  const token = process.env.LINE_NOTIFY_TOKEN;
+  if (!token || token === "your-line-notify-token") {
+    return false;
+  }
+  try {
+    const res = await fetch("https://notify-api.line.me/api/notify", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: `message=${encodeURIComponent(message)}`,
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
 // ── Route handler ─────────────────────────────────────────────────────
 export async function POST(req: NextRequest) {
   try {
-    const body: AstroMatchFormData & { name?: string; phone?: string } = await req.json();
+    const body: AstroMatchFormData = await req.json();
 
     if (!body.birthdate || !body.goal) {
       return new Response(
@@ -150,29 +208,44 @@ export async function POST(req: NextRequest) {
       created_at:         new Date().toISOString(),
     };
 
-    // ── Save to Supabase ──────────────────────────────────────────────
+    // ── Save to Supabase via Native REST API (No SDK to prevent Edge crashes) ──
     try {
-      const supabase = createAdminClient();
-      const { error: dbError } = await supabase.from("astro_matches").insert({
-        birthdate:       body.birthdate,
-        zodiac_sign:     sign,
-        element,
-        goal:            energyGoal,
-        recommended_gems: gems,
-        energy_message:  message,
-        name:            body.name ?? null,
-        phone:           body.phone ?? null,
-      });
-      if (dbError) {
-        console.warn("Supabase astro_matches insert error (logged quietly):", dbError);
+      const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+      const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+      
+      if (supabaseUrl && serviceKey) {
+        const dbRes = await fetch(`${supabaseUrl}/rest/v1/astro_matches`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": serviceKey,
+            "Authorization": `Bearer ${serviceKey}`,
+          },
+          body: JSON.stringify({
+            birthdate:       body.birthdate,
+            zodiac_sign:     sign,
+            element,
+            goal:            energyGoal,
+            recommended_gems: gems,
+            energy_message:  message,
+            name:            body.name ?? null,
+            phone:           body.phone ?? null,
+          }),
+        });
+        if (!dbRes.ok) {
+          console.warn("Supabase REST insert returned status:", dbRes.status);
+        }
+      } else {
+        console.warn("Supabase credentials missing in Environment Variables");
       }
     } catch (dbErr) {
-      console.warn("Supabase astro_matches insertion exception caught (graceful degradation):", dbErr);
+      console.warn("Supabase REST insertion caught (graceful degradation):", dbErr);
     }
 
     // ── LINE Notify admin ─────────────────────────────────────────────
     if (body.name && body.phone) {
-      await notifyAstroMatch(body.name, body.phone, sign).catch(() => {});
+      const msg = `\n🔮 วิเคราะห์ดวงใหม่!\n👤 ${body.name} | 📞 ${body.phone}\n♈ ราศี: ${sign}`;
+      await lineNotify(msg).catch(() => {});
     }
 
     return new Response(
