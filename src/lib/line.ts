@@ -3,6 +3,7 @@ import type { ContactFormData, Client } from "@/types";
 const LINE_CHANNEL_TOKEN = process.env.LINE_CHANNEL_ACCESS_TOKEN;
 const LINE_ADMIN_ID      = process.env.LINE_ADMIN_USER_ID;
 const LINE_NOTIFY_TOKEN  = process.env.LINE_NOTIFY_TOKEN;
+const SITE               = (process.env.NEXT_PUBLIC_SITE_URL || "https://migijames.com").replace(/\/$/, "");
 
 // ── LINE Notify (ส่งหา Group/Token) ──────────────────────────────────
 async function lineNotify(message: string): Promise<boolean> {
@@ -438,7 +439,7 @@ export async function pushOrderStatus(
               type: "button",
               style: "primary",
               color: "#C9A884",
-              action: { type: "uri", label: "ดูรายละเอียด", uri: `${process.env.NEXT_PUBLIC_SITE_URL}/portal` },
+              action: { type: "uri", label: "ดูรายละเอียด", uri: `${SITE}/portal` },
             },
           ],
         },
@@ -492,7 +493,7 @@ export async function pushAstroResult(
               type: "button",
               style: "primary",
               color: "#C9A884",
-              action: { type: "uri", label: "นัดปรึกษา", uri: `${process.env.NEXT_PUBLIC_SITE_URL}/contact` },
+              action: { type: "uri", label: "นัดปรึกษา", uri: `${SITE}/contact` },
             },
           ],
         },

@@ -17,7 +17,7 @@ function getResend() {
 
 const FROM    = process.env.RESEND_FROM_EMAIL || "migijames24@gmail.com";
 const ADMIN   = process.env.RESEND_ADMIN_EMAIL || "migijames24@gmail.com";
-const SITE    = process.env.NEXT_PUBLIC_SITE_URL || "https://migijames.com";
+const SITE    = (process.env.NEXT_PUBLIC_SITE_URL || "https://migijames.com").replace(/\/$/, "");
 
 // ── Shared styles ─────────────────────────────────────────────────────
 const baseStyle = `
