@@ -3,10 +3,9 @@ pages_build_output_dir = ".vercel/output/static"
 compatibility_date = "2024-09-23"
 compatibility_flags = ["nodejs_compat"]
 
-# ── Plaintext variables (public, non-sensitive) ───────────────────────
-# Sensitive variables (API keys, tokens) are managed as Secrets
+# ── Plaintext variables ───────────────────────────────────────────────
+# NOTE: NEXT_PUBLIC_* and all sensitive vars are managed as Secrets
 # in Cloudflare Pages Dashboard → Settings → Variables and Secrets
+# Do NOT duplicate them here — causes "Binding name already in use" error
 [vars]
-NEXT_PUBLIC_SITE_URL = "https://migijames.com"
-NEXT_PUBLIC_APP_URL = "https://migijames.com"
 SITE_URL = "https://migijames.com"
