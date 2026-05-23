@@ -140,7 +140,7 @@ export default function AstroMatchSection() {
             <span className="w-6 h-px bg-champagne-300" />
           </div>
           <h2 className="font-prompt text-display-md text-ink-800 font-bold leading-tight mb-6">
-            Migi AI — <span className="font-serif-italic text-champagne-600 font-normal">Gemstone Destiny Advisor</span>
+            <span className="font-serif-italic text-champagne-600 font-normal">Gemstone Destiny Advisor</span>
           </h2>
           <p className="font-sans text-sm text-ink-600 leading-relaxed max-w-xl mx-auto">
             เข้าสู่วิหารแห่งพลังงานดิจิทัล ค้นพบอัญมณีและคู่คลื่นพลังชีวิตเพื่อถักทอดวงชะตาเฉพาะบุคคล 
