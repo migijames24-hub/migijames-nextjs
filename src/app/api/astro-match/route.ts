@@ -63,8 +63,9 @@ async function getAstroReading(
   };
 
   try {
-    if (!process.env.ANTHROPIC_API_KEY) {
-      throw new Error("Missing ANTHROPIC_API_KEY env variable");
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey) {
+      throw new Error("Missing GEMINI_API_KEY env variable");
     }
 
     const prompt = `คุณคือ MigiJames ผู้เชี่ยวชาญด้านศาสตร์อัญมณีและพลังงาน
@@ -77,28 +78,35 @@ async function getAstroReading(
   "message": "ข้อความพลังงานส่วนตัวสำหรับลูกค้า 2-3 ประโยค อบอุ่น จริงใจ ให้กำลังใจ"
 }`;
 
-    const res = await fetch("https://api.anthropic.com/v1/messages", {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "x-api-key":    process.env.ANTHROPIC_API_KEY!,
-        "anthropic-version": "2023-06-01",
       },
       body: JSON.stringify({
-        model:      "claude-3-7-sonnet-20250219",
-        max_tokens: 500,
-        messages:   [{ role: "user", content: prompt }],
+        contents: [
+          {
+            parts: [
+              {
+                text: prompt
+              }
+            ]
+          }
+        ],
+        generationConfig: {
+          responseMimeType: "application/json"
+        }
       }),
     });
 
-    if (!res.ok) throw new Error(`Claude API error status: ${res.status}`);
+    if (!res.ok) throw new Error(`Gemini API error status: ${res.status}`);
 
     const data = await res.json();
-    const text = data.content[0]?.text || "{}";
+    const text = data.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
 
     return JSON.parse(text);
   } catch (err) {
-    console.warn("Claude API call failed, using high-vibe fallback:", err);
+    console.warn("Gemini API call failed, using high-vibe fallback:", err);
     // Provide a beautiful custom high-vibe fallback reading based on sign and element
     const fallbackGems: Record<ZodiacElement, string[]> = {
       fire: ["เพชร (Diamond)", "ทับทิม (Ruby)", "โกเมน (Garnet)"],
