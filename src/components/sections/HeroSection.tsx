@@ -1,13 +1,13 @@
 'use client'
 import { useEffect, useState } from 'react'
 
-// Floating gem particles
-const PARTICLES = Array.from({ length: 24 }, (_, i) => ({
-  left: `${5 + (i * 7) % 90}%`,
-  delay: `${i * 0.5}s`,
-  duration: `${15 + (i % 6) * 4}s`,
-  size: i % 5 === 0 ? 'w-2 h-2' : 'w-1 h-1',
-  opacity: i % 4 === 0 ? 'opacity-30' : 'opacity-15',
+// Floating gem particles - stardust
+const PARTICLES = Array.from({ length: 28 }, (_, i) => ({
+  left: `${3 + (i * 9) % 94}%`,
+  delay: `${i * 0.3}s`,
+  duration: `${12 + (i % 5) * 3}s`,
+  size: i % 4 === 0 ? 'w-1.5 h-1.5' : 'w-1 h-1',
+  opacity: i % 3 === 0 ? 'opacity-40' : 'opacity-20',
 }))
 
 export default function HeroSection() {
@@ -28,12 +28,12 @@ export default function HeroSection() {
         <img
           src="/images/hero-luxury.png"
           alt="MigiJames Luxury Custom Jewelry"
-          className="w-full h-full object-cover object-center opacity-75 scale-105 animate-[shimmer_20s_infinite_alternate] pointer-events-none transition-transform duration-[2000ms]"
-          style={{ filter: "contrast(95%) brightness(102%)" }}
+          className="w-full h-full object-cover object-center opacity-70 scale-105 animate-[shimmer_20s_infinite_alternate] pointer-events-none transition-transform duration-[2000ms]"
+          style={{ filter: "contrast(93%) brightness(103%)" }}
         />
         {/* Soft elegant warm overlays for readability */}
-        <div className="absolute inset-0 bg-gradient-to-t from-cream-100/95 via-cream-50/50 to-cream-100/30" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(253,252,249,0.45),rgba(248,244,238,0.8))]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-cream-100/95 via-cream-50/60 to-cream-100/40" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(253,252,249,0.5),rgba(248,244,238,0.85))]" />
       </div>
 
       {/* ── Atmospheric particles & wireframe (Subtle) ── */}
@@ -41,33 +41,39 @@ export default function HeroSection() {
         {/* Subtle linen/grain overlay */}
         <div className="absolute inset-0 bg-[url('/images/texture.png')] opacity-[0.02]" />
 
-        {/* Diamond wireframe - luxury brand signature graphic */}
-        <div className="absolute inset-0 flex items-center justify-center opacity-[0.04]">
-          <svg viewBox="0 0 500 500" className="w-[700px] h-[700px]">
-            <polygon points="250,30 470,180 400,470 100,470 30,180"
-              fill="none" stroke="#C9A884" strokeWidth="0.8" />
-            <polygon points="250,30 470,180 250,250"
-              fill="none" stroke="#C9A884" strokeWidth="0.4" />
-            <polygon points="250,30 30,180 250,250"
-              fill="none" stroke="#C9A884" strokeWidth="0.4" />
-            <line x1="250" y1="30" x2="250" y2="470"
-              stroke="#C9A884" strokeWidth="0.3" />
-            <circle cx="250" cy="250" r="160"
-              fill="none" stroke="#C9A884" strokeWidth="0.4" />
-          </svg>
+        {/* Dynamic Orbital Rings and Diamond wireframe */}
+        <div className="absolute inset-0 flex items-center justify-center opacity-[0.05]">
+          <div className="relative w-[750px] h-[750px] flex items-center justify-center">
+            {/* Rotating Sacred Diamond Wireframe */}
+            <svg viewBox="0 0 500 500" className="w-full h-full animate-ring-rotate">
+              <polygon points="250,30 470,180 400,470 100,470 30,180"
+                fill="none" stroke="#C9A884" strokeWidth="0.8" />
+              <polygon points="250,30 470,180 250,250"
+                fill="none" stroke="#C9A884" strokeWidth="0.4" />
+              <polygon points="250,30 30,180 250,250"
+                fill="none" stroke="#C9A884" strokeWidth="0.4" />
+              <line x1="250" y1="30" x2="250" y2="470"
+                stroke="#C9A884" strokeWidth="0.3" />
+              <circle cx="250" cy="250" r="160"
+                fill="none" stroke="#C9A884" strokeWidth="0.4" />
+            </svg>
+            {/* Counter-rotating Orbitals */}
+            <div className="absolute inset-10 border border-dashed border-[#C9A884]/20 rounded-full animate-ring-rotate-rev" />
+            <div className="absolute inset-28 border border-[#C9A884]/15 rounded-full animate-ring-rotate" />
+          </div>
         </div>
       </div>
 
-      {/* ── Floating gem particles ── */}
+      {/* ── Floating stardust particles ── */}
       <div className="absolute inset-0 z-10 pointer-events-none">
         {PARTICLES.map((p, i) => (
           <div
             key={i}
-            className={`absolute w-1 h-1 bg-champagne-400 rounded-full ${p.opacity}`}
+            className={`absolute rounded-full bg-champagne-400/65 ${p.size} ${p.opacity} blur-[0.5px]`}
             style={{
               left: p.left,
               bottom: '-20px',
-              animation: `fadeUp ${p.duration} linear infinite`,
+              animation: `floatUp ${p.duration} linear infinite`,
               animationDelay: p.delay,
             }}
           />
@@ -82,6 +88,27 @@ export default function HeroSection() {
           ${loaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}
         `}
       >
+        {/* Animated Sacred Central Gem */}
+        <div className="flex justify-center mb-8">
+          <div className="relative w-36 h-36 flex items-center justify-center">
+            {/* Decorative orbit line */}
+            <div className="absolute inset-0 border border-dashed border-champagne-300/30 rounded-full animate-ring-rotate" />
+            <div className="absolute -inset-3 border border-champagne-400/10 rounded-full animate-ring-rotate-rev" />
+            
+            {/* Visual Gem */}
+            <svg viewBox="0 0 100 100" className="w-20 h-20 text-champagne-600 animate-glow relative z-10">
+              <polygon points="50,15 75,35 50,85 25,35" fill="rgba(248, 244, 238, 0.15)" stroke="currentColor" strokeWidth="0.8" />
+              <polygon points="50,15 62,35 50,85" fill="none" stroke="currentColor" strokeWidth="0.4" />
+              <polygon points="50,15 38,35 50,85" fill="none" stroke="currentColor" strokeWidth="0.4" />
+              <line x1="25" y1="35" x2="75" y2="35" stroke="currentColor" strokeWidth="0.6" />
+              <line x1="50" y1="15" x2="50" y2="85" stroke="currentColor" strokeWidth="0.3" />
+              {/* Soft light refraction */}
+              <polygon points="50,15 62,35 75,35" fill="rgba(201, 168, 132, 0.08)" />
+              <polygon points="50,15 38,35 25,35" fill="rgba(201, 168, 132, 0.08)" />
+            </svg>
+          </div>
+        </div>
+
         {/* Premium Brand Tag */}
         <div className="text-[10px] font-bold tracking-[0.4em] uppercase text-champagne-700 flex items-center justify-center gap-4 mb-6">
           <span className="w-12 h-px bg-champagne-300/60" />
@@ -90,8 +117,8 @@ export default function HeroSection() {
         </div>
 
         {/* Main Brand Title */}
-        <h1 className="font-prompt text-[clamp(3.5rem,8vw,7rem)] font-light text-ink-900 tracking-[0.08em] leading-none mb-6">
-          <span className="font-semibold text-champagne-700">Migi</span>James
+        <h1 className="font-serif text-[clamp(3.5rem,8vw,7.5rem)] font-light text-ink-900 tracking-[0.08em] leading-none mb-6">
+          <span className="font-medium text-champagne-700">Migi</span>James
         </h1>
 
         {/* Poetic Subheadline */}
@@ -100,7 +127,7 @@ export default function HeroSection() {
         </p>
 
         {/* Quiet Luxury Short Descriptor */}
-        <p className="font-sans text-[15px] md:text-[14px] text-ink-700 max-w-lg mx-auto mb-12 leading-relaxed tracking-wide font-thai font-medium">
+        <p className="font-sans text-[15px] md:text-[14px] text-ink-700 max-w-lg mx-auto mb-12 leading-relaxed tracking-wide font-medium">
           เราไม่ได้รังสรรค์เพียงเครื่องประดับ แต่เราออกแบบช่องพลังงานเฉพาะบุคคล<br />
           ผ่านศาสตร์อัญมณีล้ำค่าและแผนผังพลังดวงดาวของจิตวิญญาณคุณอย่างแท้จริง
         </p>
@@ -148,4 +175,3 @@ export default function HeroSection() {
     </section>
   )
 }
-

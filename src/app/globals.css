@@ -14,9 +14,16 @@
   --color-border-strong: rgba(201, 168, 132, 0.5);
 
   --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
-  --font-sans:  "DM Sans", Sarabun, system-ui, sans-serif;
-  --font-thai:  "Sarabun", system-ui, sans-serif;
-  --font-prompt: "Prompt", "Sarabun", system-ui, sans-serif;
+  --font-sans:  "Montserrat", "Sarabun", system-ui, sans-serif;
+  --font-thai:  "Montserrat", "Sarabun", system-ui, sans-serif;
+  --font-prompt: "Cormorant Garamond", "Prompt", "Sarabun", system-ui, sans-serif;
+
+  /* Collection Accent Colors */
+  --color-eclipse:       #a78bfa; /* Soft deep violet/amethyst */
+  --color-aurora:        #2dd4bf; /* Iridescent aurora mint/teal */
+  --color-soleil:        #fbbf24; /* Warm amber/golden yellow */
+  --color-vert:          #34d399; /* Emerald green */
+  --color-celeste:       #60a5fa; /* Cosmic celestial sapphire blue */
 }
 
 /* ── Base Resets ───────────────────────────────────────────────────── */
@@ -31,9 +38,9 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Body text: Sarabun */
-p, li, span, td { font-family: var(--font-thai); }
-/* Headings: Prompt */
+/* Body text: Montserrat with Sarabun fallback */
+p, li, span, td { font-family: var(--font-sans); }
+/* Headings: Cormorant Garamond with Prompt fallback */
 h1, h2, h3, h4 { font-family: var(--font-prompt); }
 
 /* ── Utility Layer ─────────────────────────────────────────────────── */
@@ -140,4 +147,48 @@ h1, h2, h3, h4 { font-family: var(--font-prompt); }
 @keyframes fadeIn {
   from { opacity: 0; }
   to   { opacity: 1; }
+}
+
+@keyframes ringRotation {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes ringRotationRev {
+  from { transform: rotate(360deg); }
+  to   { transform: rotate(0deg); }
+}
+
+@keyframes breathingGlow {
+  0%, 100% { filter: drop-shadow(0 0 15px currentColor) brightness(1); }
+  50% { filter: drop-shadow(0 0 35px currentColor) brightness(1.25); }
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(0.8); opacity: 0; }
+  10% { opacity: 0.8; }
+  90% { opacity: 0.8; }
+  100% { transform: translateY(-100px) scale(1.2); opacity: 0; }
+}
+
+@keyframes pulseWarm {
+  0%, 100% { transform: scale(1); opacity: 0.2; }
+  50% { transform: scale(1.05); opacity: 0.35; }
+}
+
+/* ── Animation Utilities ────────────────────────────────────────────── */
+.animate-ring-rotate {
+  animation: ringRotation 25s linear infinite;
+}
+
+.animate-ring-rotate-rev {
+  animation: ringRotationRev 20s linear infinite;
+}
+
+.animate-glow {
+  animation: breathingGlow 4s ease-in-out infinite;
+}
+
+.animate-pulse-warm {
+  animation: pulseWarm 8s ease-in-out infinite;
 }

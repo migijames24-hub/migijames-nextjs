@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { DM_Sans, Cormorant_Garamond, Sarabun, Prompt } from "next/font/google";
+import { Montserrat, Cormorant_Garamond, Sarabun, Prompt } from "next/font/google";
 import "./globals.css";
 
-const dmSans = DM_Sans({
+const montserrat = Montserrat({
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-sans",
   display: "swap",
 });
@@ -116,7 +117,7 @@ const faqSchema = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="th" className={`${dmSans.variable} ${cormorant.variable} ${sarabun.variable} ${prompt.variable}`}>
+    <html lang="th" className={`${montserrat.variable} ${cormorant.variable} ${sarabun.variable} ${prompt.variable}`}>
       <head>
         <script
           type="application/ld+json"
