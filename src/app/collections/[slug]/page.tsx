@@ -2,8 +2,6 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { COLLECTIONS, getCollection } from '@/lib/collections'
 
-// We make these pages 100% static (SSG) for Cloudflare Pages compatibility and instant loading speeds.
-export const dynamicParams = false;
 
 export async function generateStaticParams() {
   return COLLECTIONS.map((collection) => ({
