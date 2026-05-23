@@ -179,10 +179,15 @@ export async function POST(req: NextRequest) {
       data:    result,
     });
 
-  } catch (err) {
+  } catch (err: any) {
     console.error("Astro match error:", err);
-    return NextResponse.json<ApiResponse>(
-      { success: false, error: "เกิดข้อผิดพลาด กรุณาลองใหม่" },
+    return NextResponse.json<ApiResponse & { devError?: string; devStack?: string }>(
+      { 
+        success: false, 
+        error: "เกิดข้อผิดพลาด กรุณาลองใหม่",
+        devError: err?.message || String(err),
+        devStack: err?.stack || ""
+      },
       { status: 500 }
     );
   }
