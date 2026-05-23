@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 
-export const runtime = "edge";
+// ⚠️ Do NOT use edge runtime — Cloudflare Pages uses nodejs_compat via wrangler.toml
+// export const runtime = "edge";  // REMOVED — causes Worker crash on Cloudflare Pages
 export const dynamic = "force-dynamic";
 
 // ── Inlined Types & Interfaces ────────────────────────────────────────
@@ -138,10 +139,23 @@ async function getAstroReading(
 
     if (!res.ok) throw new Error(`Gemini API error status: ${res.status}`);
 
-    const data = await res.json();
-    const text = data.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+    const data = await res.json() as any;
+    let text: string = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
 
-    return JSON.parse(text);
+    // Strip markdown code fences if Gemini wraps JSON in ```json ... ```
+    text = text.trim().replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/i, "").trim();
+
+    let parsed: { gems?: string[]; message?: string } = {};
+    try {
+      parsed = JSON.parse(text);
+    } catch {
+      console.warn("Gemini returned non-JSON, using fallback");
+    }
+
+    if (parsed.gems && parsed.message) return parsed as { gems: string[]; message: string };
+    
+    // Parsed JSON missing required fields — fall through to fallback
+    throw new Error("Gemini response missing gems or message fields");
   } catch (err) {
     console.warn("Gemini API call failed, using high-vibe fallback:", err);
     const fallbackGems: Record<ZodiacElement, string[]> = {
