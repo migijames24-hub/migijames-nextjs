@@ -12,6 +12,15 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/collections",
+        destination: "/#collections",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

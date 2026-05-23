@@ -73,7 +73,7 @@ export async function sendContactConfirmation(data: ContactFormData) {
           ${data.message ? `<p style="margin: 4px 0 0; font-size: 14px;"><strong>ข้อความ:</strong> ${data.message}</p>` : ""}
         </div>
         <p style="text-align: center; margin: 28px 0;">
-          <a href="${SITE}/collections" style="${champagneBtn}">ชม Collections ทั้งหมด</a>
+          <a href="${SITE}/#collections" style="${champagneBtn}">ชม Collections ทั้งหมด</a>
         </p>
         <p style="font-size: 12px; color: #8C7B6B; text-align: center; border-top: 1px solid #E8D9C5; padding-top: 16px;">
           MigiJames · Jewelry Story Telling Since 2018<br>
