@@ -41,7 +41,7 @@ module.exports = {
       },
       fontFamily: {
         serif:  ["var(--font-serif)", "Cormorant Garamond", "Playfair Display", "Georgia", "serif"],
-        prompt: ["var(--font-prompt)", "Cormorant Garamond", "Prompt", "Sarabun", "system-ui", "sans-serif"],
+        prompt: ["var(--font-prompt)", "Prompt", "Sarabun", "system-ui", "sans-serif"],
         sans:   ["var(--font-sans)", "Montserrat", "Sarabun", "system-ui", "sans-serif"],
         thai:   ["var(--font-thai)", "Montserrat", "Sarabun", "system-ui", "sans-serif"],
       },

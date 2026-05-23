@@ -117,8 +117,8 @@ export default function HeroSection() {
         </div>
 
         {/* Main Brand Title */}
-        <h1 className="font-serif text-[clamp(3.5rem,8vw,7.5rem)] font-light text-ink-900 tracking-[0.08em] leading-none mb-6">
-          <span className="font-medium text-champagne-700">Migi</span>James
+        <h1 className="font-prompt text-[clamp(3.5rem,8vw,7.5rem)] font-light text-ink-900 tracking-[0.08em] leading-none mb-6">
+          <span className="font-semibold text-champagne-700">Migi</span>James
         </h1>
 
         {/* Poetic Subheadline */}

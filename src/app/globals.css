@@ -16,7 +16,7 @@
   --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
   --font-sans:  "Montserrat", "Sarabun", system-ui, sans-serif;
   --font-thai:  "Montserrat", "Sarabun", system-ui, sans-serif;
-  --font-prompt: "Cormorant Garamond", "Prompt", "Sarabun", system-ui, sans-serif;
+  --font-prompt: "Prompt", "Sarabun", system-ui, sans-serif;
 
   /* Collection Accent Colors */
   --color-eclipse:       #a78bfa; /* Soft deep violet/amethyst */
