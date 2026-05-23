@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 
-// ⚠️ Do NOT use edge runtime — Cloudflare Pages uses nodejs_compat via wrangler.toml
-// export const runtime = "edge";  // REMOVED — causes Worker crash on Cloudflare Pages
+// Cloudflare Pages + @cloudflare/next-on-pages requires Edge Runtime
+export const runtime = "edge";
 export const dynamic = "force-dynamic";
 
 // ── Inlined Types & Interfaces ────────────────────────────────────────
