@@ -4,118 +4,114 @@ import { HERO_PRODUCT } from "@/lib/collections";
 
 const LUXURY_COLLECTIONS = [
   {
-    id: 'eclipse',
-    name: 'ECLIPSE',
-    nameTh: 'คอลเลคชั่นเพชรดำ',
-    eyebrow: 'BLACK DIAMOND COLLECTION',
-    tagline: 'ความมืดที่มีพลัง',
-    description: 'เพชรดำหายากจากแหล่งลึกที่สุดของโลก ออกแบบสำหรับผู้ที่มีพลังงานเงียบขรึมแต่ทรงพลังลึกซึ้ง เหมาะสำหรับผู้ที่ต้องการความมั่นคง จิตใจที่สงบนิ่ง และการปกป้องพลังงานในระดับสูง เสริมราศีมังกร พิจิก และกุมภ์',
-    setting: 'Black Diamond · 18K White Gold · Platinum Setting',
-    price: 'เริ่มต้น ฿ 285,000',
-    accentColor: '#a78bfa', // violet-400
-    glowColor: 'rgba(167, 139, 250, 0.4)',
-    bgGradient: 'from-violet-950/20 via-stone-900/10 to-stone-950',
+    id: 'touch',
+    name: 'TOUCH',
+    nameTh: 'สัมผัส',
+    eyebrow: 'TOUCH COLLECTION',
+    tagline: 'The First Touch That Changes Everything',
+    description: 'สัมผัสแรกที่นำกระแสความถี่และพลังงานใหม่เข้าสู่ชีวิต ออกแบบมาเป็นพิเศษสำหรับผู้ที่พร้อมก้าวข้ามขีดจำกัดเดิม ดึงดูดพลังความรุ่งเรืองและการเปลี่ยนแปลงชีวิตอย่างราบรื่น',
+    setting: 'Custom Sparkle Diamond · 18K White Gold Setting',
+    price: 'เริ่มต้น ฿ 38,900',
+    accentColor: '#e8d5c4', // Warm champagne/peach gold
+    glowColor: 'rgba(232, 213, 196, 0.35)',
+    bgGradient: 'from-amber-950/15 via-stone-900/10 to-stone-950',
     gemSvg: (color: string) => (
       <svg viewBox="0 0 100 100" className="w-24 h-24 transition-all duration-700 animate-glow" style={{ color }}>
-        <polygon points="50,15 75,35 50,85 25,35" fill="rgba(167, 139, 250, 0.12)" stroke="currentColor" strokeWidth="0.8" />
-        <polygon points="50,15 62,35 50,85" fill="none" stroke="currentColor" strokeWidth="0.4" />
-        <polygon points="50,15 38,35 50,85" fill="none" stroke="currentColor" strokeWidth="0.4" />
-        <line x1="25" y1="35" x2="75" y2="35" stroke="currentColor" strokeWidth="0.6" />
+        <polygon points="50,12 65,30 50,90 35,30" fill="rgba(232, 213, 196, 0.12)" stroke="currentColor" strokeWidth="0.8" />
+        <polygon points="50,12 57,30 50,90" fill="none" stroke="currentColor" strokeWidth="0.4" />
+        <polygon points="50,12 43,30 50,90" fill="none" stroke="currentColor" strokeWidth="0.4" />
+        <line x1="35" y1="30" x2="65" y2="30" stroke="currentColor" strokeWidth="0.6" />
+        <line x1="50" y1="12" x2="50" y2="90" stroke="currentColor" strokeWidth="0.3" />
+        <circle cx="50" cy="50" r="1.5" fill="currentColor" className="animate-pulse" />
+        <circle cx="42" cy="25" r="0.8" fill="currentColor" />
+        <circle cx="58" cy="25" r="0.8" fill="currentColor" />
+      </svg>
+    )
+  },
+  {
+    id: 'me',
+    name: 'ME',
+    nameTh: 'ตัวตน',
+    eyebrow: 'ME COLLECTION',
+    tagline: 'The Truest Version of You',
+    description: 'ชิ้นงานที่สะท้อนตัวตนที่แท้จริงของคุณผ่านแผนผังพลังงานและตำแหน่งดาวดาวเฉพาะตัว รังสรรค์อย่างประณีตด้วยเป้าหมายเพื่อเชิดชูเอกลักษณ์เฉพาะตัวดวงวิญญาณของคุณเพียงชิ้นเดียวในโลก',
+    setting: 'Custom Identity Signature Gem · 18K Rose Gold Setting',
+    price: 'เริ่มต้น ฿ 42,900',
+    accentColor: '#ddd0c8', // Soft Rose Gold
+    glowColor: 'rgba(221, 208, 200, 0.35)',
+    bgGradient: 'from-orange-950/15 via-stone-900/10 to-stone-950',
+    gemSvg: (color: string) => (
+      <svg viewBox="0 0 100 100" className="w-24 h-24 transition-all duration-700 animate-glow" style={{ color }}>
+        <polygon points="50,15 78,35 50,85 22,35" fill="rgba(221, 208, 200, 0.12)" stroke="currentColor" strokeWidth="0.8" />
+        <polygon points="50,15 64,35 50,85" fill="none" stroke="currentColor" strokeWidth="0.4" />
+        <polygon points="50,15 36,35 50,85" fill="none" stroke="currentColor" strokeWidth="0.4" />
+        <line x1="22" y1="35" x2="78" y2="35" stroke="currentColor" strokeWidth="0.6" />
+        <circle cx="50" cy="50" r="15" fill="none" stroke="currentColor" strokeWidth="0.25" strokeDasharray="3,3" />
+      </svg>
+    )
+  },
+  {
+    id: 'heart',
+    name: 'HEART',
+    nameTh: 'หัวใจ',
+    eyebrow: 'HEART COLLECTION',
+    tagline: 'A Heart Full of Infinite Energy',
+    description: 'หัวใจที่เต็มเปี่ยมด้วยแรงดึงดูดพลังงานความรัก ความเมตตา และกระแสเงินตราความมั่งคั่งไม่สิ้นสุด รังสรรค์ความสำเร็จผ่านประสบการณ์และแผนที่การจัดวางกระแสดวงดาวรายบุคคล',
+    setting: 'Heart Infinity Wealth Premium Design · Platinum/18K Gold',
+    price: 'เริ่มต้น ฿ 38,900',
+    accentColor: '#d4c4b8', // Champagne Gold / Bronze
+    glowColor: 'rgba(212, 196, 184, 0.35)',
+    bgGradient: 'from-red-950/15 via-stone-900/10 to-stone-950',
+    gemSvg: (color: string) => (
+      <svg viewBox="0 0 100 100" className="w-24 h-24 transition-all duration-700 animate-glow" style={{ color }}>
+        <path d="M50,25 C55,10 75,10 75,30 C75,55 50,85 50,85 C50,85 25,55 25,30 C25,10 45,10 50,25 Z" fill="rgba(212, 196, 184, 0.12)" stroke="currentColor" strokeWidth="0.8" />
+        <line x1="50" y1="25" x2="50" y2="85" stroke="currentColor" strokeWidth="0.4" />
+        <line x1="25" y1="30" x2="75" y2="30" stroke="currentColor" strokeWidth="0.4" />
+        <line x1="50" y1="25" x2="33" y2="40" stroke="currentColor" strokeWidth="0.3" />
+        <line x1="50" y1="25" x2="67" y2="40" stroke="currentColor" strokeWidth="0.3" />
+      </svg>
+    )
+  },
+  {
+    id: 'open-your-soul',
+    name: 'OPEN YOUR SOUL',
+    nameTh: 'เปิดวิญญาณ',
+    eyebrow: 'OPEN YOUR SOUL COLLECTION',
+    tagline: 'Open to Every Possibility',
+    description: 'เมื่อจิตวิญญาณได้รับการเปิดออกเพื่อสอดประสานกับคลื่นพลังวิเศษของธรรมชาติ จักรวาลพร้อมรังสรรค์และเหนี่ยวนำทุกกระแสพลังบวก โอกาส และสิ่งที่คุณต้องการเข้ามาสู่ชีวิต',
+    setting: 'Soul Astral Waves Luxury Craftsmanship',
+    price: 'เริ่มต้น ฿ 48,900',
+    accentColor: '#c8ccb8', // Sage Green
+    glowColor: 'rgba(200, 204, 184, 0.35)',
+    bgGradient: 'from-emerald-950/15 via-stone-900/10 to-stone-950',
+    gemSvg: (color: string) => (
+      <svg viewBox="0 0 100 100" className="w-24 h-24 transition-all duration-700 animate-glow" style={{ color }}>
+        <polygon points="50,15 80,32 80,68 50,85 20,68 20,32" fill="rgba(200, 204, 184, 0.12)" stroke="currentColor" strokeWidth="0.8" />
+        <circle cx="50" cy="50" r="22" fill="none" stroke="currentColor" strokeWidth="0.4" />
+        <circle cx="50" cy="50" r="12" fill="none" stroke="currentColor" strokeWidth="0.25" strokeDasharray="2,2" />
         <line x1="50" y1="15" x2="50" y2="85" stroke="currentColor" strokeWidth="0.3" />
-        <polygon points="50,15 62,35 75,35" fill="rgba(167, 139, 250, 0.2)" />
-        <polygon points="50,15 38,35 25,35" fill="rgba(167, 139, 250, 0.2)" />
       </svg>
     )
   },
   {
-    id: 'aurora',
-    name: 'AURORA',
-    nameTh: 'คอลเลคชั่นโอปอลแสงเหนือ',
-    eyebrow: 'OPAL & RAINBOW COLLECTION',
-    tagline: 'มนตราแห่งแสงเหนือ',
-    description: 'โอปอลแท้ระดับพรีเมียม เหลื่อมพรายเรืองแสงธรรมชาติสีพาสเทลสะกดสายตา ช่วยปรับระเบียบจิตใจและอารมณ์ คืนความเบิกบานชีวา ขยายพลังงานจินตนาการ และดึงดูดโชคลาภโอกาสใหม่ๆ เข้ามาอย่างไม่ขาดสาย',
-    setting: 'Ethiopian Noble Opal · 18K Yellow Gold · Vintage Setting',
-    price: 'เริ่มต้น ฿ 185,000',
-    accentColor: '#2dd4bf', // teal-400
-    glowColor: 'rgba(45, 212, 191, 0.4)',
-    bgGradient: 'from-teal-950/20 via-stone-900/10 to-stone-950',
+    id: 'connect-your-wise',
+    name: 'CONNECT YOUR WISE',
+    nameTh: 'เชื่อมปัญญา',
+    eyebrow: 'CONNECT YOUR WISE COLLECTION',
+    tagline: 'Connect to Your Inner Wisdom',
+    description: 'อัญมณีพลังงานลึกที่ช่วยเปิดช่องการสื่อสารระหว่างจิตใจเบื้องลึกและปัญญาญาณจากจักรวาล เสริมสร้างสมาธิ ความสงบนิ่ง ความคิดสร้างสรรค์ และความแจ่มชัดในการกำหนดทิศทางชีวิต',
+    setting: 'Inner Wisdom Blue Sapphire Premium Craft',
+    price: 'เริ่มต้น ฿ 45,900',
+    accentColor: '#c4c0d0', // Cosmic Sapphire Blue
+    glowColor: 'rgba(196, 192, 208, 0.35)',
+    bgGradient: 'from-blue-950/15 via-stone-900/10 to-stone-950',
     gemSvg: (color: string) => (
       <svg viewBox="0 0 100 100" className="w-24 h-24 transition-all duration-700 animate-glow" style={{ color }}>
-        <polygon points="50,10 80,35 50,90 20,35" fill="rgba(45, 212, 191, 0.12)" stroke="currentColor" strokeWidth="0.8" />
-        <polygon points="50,10 65,35 50,90" fill="none" stroke="currentColor" strokeWidth="0.4" />
-        <polygon points="50,10 35,35 50,90" fill="none" stroke="currentColor" strokeWidth="0.4" />
-        <line x1="20" y1="35" x2="80" y2="35" stroke="currentColor" strokeWidth="0.6" />
-        <polygon points="50,10 65,35 80,35" fill="rgba(45, 212, 191, 0.2)" />
-        <polygon points="50,10 35,35 20,35" fill="rgba(45, 212, 191, 0.2)" />
-      </svg>
-    )
-  },
-  {
-    id: 'soleil',
-    name: 'SOLEIL',
-    nameTh: 'คอลเลคชั่นเพชรสีเหลือง',
-    eyebrow: 'YELLOW DIAMOND COLLECTION',
-    tagline: 'แสงอาทิตย์อันทรงพลัง',
-    description: 'เพชรสีเหลืองแฟนซีเจิดจรัส เปี่ยมด้วยแรงสั่นสะเทือนความอบอุ่น มั่งคั่ง ปลุกไฟพลังชีวิต ความมั่นใจ ความคิดสร้างสรรค์ และสัญชาตญาณความสำเร็จอันทรงเกียรติเฉกเช่นดวงตะวัน',
-    setting: 'Fancy Intense Yellow Diamond · 18K Gold Setting',
-    price: 'เริ่มต้น ฿ 225,000',
-    accentColor: '#fbbf24', // amber-400
-    glowColor: 'rgba(251, 191, 36, 0.4)',
-    bgGradient: 'from-amber-950/20 via-stone-900/10 to-stone-950',
-    gemSvg: (color: string) => (
-      <svg viewBox="0 0 100 100" className="w-24 h-24 transition-all duration-700 animate-glow" style={{ color }}>
-        <polygon points="50,20 80,38 70,75 30,75 20,38" fill="rgba(251, 191, 36, 0.12)" stroke="currentColor" strokeWidth="0.8" />
-        <polygon points="50,20 70,38 50,75" fill="none" stroke="currentColor" strokeWidth="0.4" />
-        <polygon points="50,20 30,38 50,75" fill="none" stroke="currentColor" strokeWidth="0.4" />
-        <line x1="20" y1="38" x2="80" y2="38" stroke="currentColor" strokeWidth="0.6" />
-        <polygon points="50,20 70,38 80,38" fill="rgba(251, 191, 36, 0.2)" />
-        <polygon points="50,20 30,38 20,38" fill="rgba(251, 191, 36, 0.2)" />
-      </svg>
-    )
-  },
-  {
-    id: 'vert',
-    name: 'VERT',
-    nameTh: 'คอลเลคชั่นมรกตเลอค่า',
-    eyebrow: 'EMERALD COLLECTION',
-    tagline: 'ความอุดมสมบูรณ์ที่สงบนิ่ง',
-    description: 'มรกตแท้สีเขียวลึกบริสุทธิ์ ตัวแทนแห่งการเยียวยาจิตวิญญาณ ปรับสมดุลธาตุ และเป็นแรงดึงดูดพลังงานความเจริญรุ่งเรือง ความอุดมสมบูรณ์ในชีวิตอย่างมั่นคง แข็งแกร่ง ยืนยง',
-    setting: 'Natural Colombian Emerald · Platinum & 18K Yellow Gold',
-    price: 'เริ่มต้น ฿ 195,000',
-    accentColor: '#34d399', // emerald-400
-    glowColor: 'rgba(52, 211, 153, 0.4)',
-    bgGradient: 'from-emerald-950/20 via-stone-900/10 to-stone-950',
-    gemSvg: (color: string) => (
-      <svg viewBox="0 0 100 100" className="w-24 h-24 transition-all duration-700 animate-glow" style={{ color }}>
-        <polygon points="50,15 80,30 80,70 50,85 20,70 20,30" fill="rgba(52, 211, 153, 0.12)" stroke="currentColor" strokeWidth="0.8" />
-        <line x1="20" y1="30" x2="80" y2="30" stroke="currentColor" strokeWidth="0.5" />
-        <line x1="20" y1="70" x2="80" y2="70" stroke="currentColor" strokeWidth="0.5" />
-        <line x1="50" y1="15" x2="50" y2="85" stroke="currentColor" strokeWidth="0.4" />
-        <polygon points="50,15 80,30 50,85" fill="none" stroke="currentColor" strokeWidth="0.4" />
-        <polygon points="50,15 20,30 50,85" fill="none" stroke="currentColor" strokeWidth="0.4" />
-      </svg>
-    )
-  },
-  {
-    id: 'celeste',
-    name: 'CELESTE',
-    nameTh: 'คอลเลคชั่นไพลินแห่งจักรวาล',
-    eyebrow: 'BLUE SAPPHIRE COLLECTION',
-    tagline: 'ปัญญาแห่งดวงดาวและจักรวาล',
-    description: 'ไพลินสีน้ำเงินรอยัลบลูเจิดจรัส ช่วยยกระดับความถี่คลื่นสมองและการรับรู้ เชื่อมปัญญาญาณภายใน นำพาความสุขสงบ ความแจ่มชัดในทิศทางชีวิต และเชื่อมต่อพลังจักรวาลอย่างไร้รอยต่อ',
-    setting: 'Royal Blue Sapphire · 18K White Gold · Diamond Setting',
-    price: 'เริ่มต้น ฿ 225,000',
-    accentColor: '#60a5fa', // blue-400
-    glowColor: 'rgba(96, 165, 250, 0.4)',
-    bgGradient: 'from-blue-950/20 via-stone-900/10 to-stone-950',
-    gemSvg: (color: string) => (
-      <svg viewBox="0 0 100 100" className="w-24 h-24 transition-all duration-700 animate-glow" style={{ color }}>
-        <polygon points="50,12 85,35 50,88 15,35" fill="rgba(96, 165, 250, 0.12)" stroke="currentColor" strokeWidth="0.8" />
+        <polygon points="50,12 85,35 50,88 15,35" fill="rgba(196, 192, 208, 0.12)" stroke="currentColor" strokeWidth="0.8" />
         <polygon points="50,12 68,35 50,88" fill="none" stroke="currentColor" strokeWidth="0.4" />
         <polygon points="50,12 32,35 50,88" fill="none" stroke="currentColor" strokeWidth="0.4" />
         <line x1="15" y1="35" x2="85" y2="35" stroke="currentColor" strokeWidth="0.6" />
-        <polygon points="50,12 68,35 85,35" fill="rgba(96, 165, 250, 0.2)" />
-        <polygon points="50,12 32,35 15,35" fill="rgba(96, 165, 250, 0.2)" />
+        <path d="M47,40 A8,8 0 0,0 53,56 A10,10 0 0,1 47,40 Z" fill="currentColor" opacity="0.3" />
       </svg>
     )
   }
@@ -129,7 +125,7 @@ const LOCAL_PARTICLES = Array.from({ length: 16 }, (_, i) => ({
 }));
 
 export default function CollectionsSection() {
-  const [activeTab, setActiveTab] = useState("eclipse");
+  const [activeTab, setActiveTab] = useState("touch");
   const [animating, setAnimating] = useState(false);
 
   const current = LUXURY_COLLECTIONS.find((c) => c.id === activeTab) || LUXURY_COLLECTIONS[0];
@@ -153,8 +149,8 @@ export default function CollectionsSection() {
             ENERGY-ALIGNED COLLECTIONS
             <span className="w-10 h-px bg-champagne-300" />
           </div>
-          <h2 className="font-serif text-[clamp(2rem,4.5vw,3.5rem)] font-light text-ink-800 tracking-wide mb-6">
-            ผลงาน<em className="font-serif italic text-champagne-600 not-italic">สั่งทำพิเศษ</em>
+          <h2 className="font-serif text-[clamp(2.2rem,4.5vw,3.8rem)] font-light text-ink-800 tracking-wide mb-6">
+            5 คอลเลคชั่นพลังงาน <em className="font-serif italic text-champagne-600 not-italic">อัญมณีลิขิตชะตา</em>
           </h2>
           <p className="font-sans text-[15px] md:text-[14px] text-ink-600 max-w-xl mx-auto leading-relaxed tracking-wide font-medium">
             คัดสรรความถี่ของคลื่นพลังธรรมชาติที่ตรงกับดวงชะตาและตัวตนของคุณอย่างลุ่มลึก เพื่อเหนี่ยวนำพลังงานสมดุล ความมั่งคั่ง และกระแสชีวิตที่รุ่งโรจน์เข้ามาอย่างสมบูรณ์แบบ
@@ -308,10 +304,10 @@ export default function CollectionsSection() {
               </div>
 
               {/* Dynamic CTAs */}
-              <div className="flex flex-col sm:flex-row gap-4 max-w-lg">
+              <div className="flex flex-col sm:flex-row gap-4 max-w-xl">
                 <a
                   href="#astro-match"
-                  className="px-6 py-4 text-[10px] tracking-[0.2em] uppercase font-bold text-center rounded-sm transition-all duration-500 text-black font-sans"
+                  className="px-6 py-4 text-[10px] tracking-[0.2em] uppercase font-bold text-center rounded-sm transition-all duration-500 text-black font-sans flex-1"
                   style={{ 
                     backgroundColor: current.accentColor,
                     boxShadow: `0 4px 15px ${current.glowColor}`
@@ -325,16 +321,23 @@ export default function CollectionsSection() {
                     e.currentTarget.style.boxShadow = `0 4px 15px ${current.glowColor}`;
                   }}
                 >
-                  วิเคราะห์ราศีดวงชะตา
+                  วิเคราะห์ดวงคู่ธาตุ
+                </a>
+                <a
+                  href={`/collections/${current.id}`}
+                  className="px-6 py-4 border text-[10px] tracking-[0.2em] uppercase font-bold text-center rounded-sm transition-all duration-500 text-stone-300 hover:text-white hover:bg-stone-900/60 font-sans flex-1"
+                  style={{ borderColor: `${current.accentColor}40` }}
+                >
+                  ชมรายละเอียดผลงาน
                 </a>
                 <a
                   href="https://line.me/ti/p/migijames"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 py-4 border text-[10px] tracking-[0.25em] uppercase font-bold text-center rounded-sm transition-all duration-500 text-stone-300 hover:text-white hover:bg-stone-900/60 font-sans"
-                  style={{ borderColor: `${current.accentColor}35` }}
+                  className="px-6 py-4 border text-[10px] tracking-[0.2em] uppercase font-bold text-center rounded-sm transition-all duration-500 text-stone-400 hover:text-white hover:bg-stone-900/60 font-sans flex-1"
+                  style={{ borderColor: "rgba(255,255,255,0.12)" }}
                 >
-                  สอบถามเพิ่มเติม
+                  สอบถามแอดมิน
                 </a>
               </div>
 
