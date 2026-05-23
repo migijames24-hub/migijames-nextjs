@@ -416,10 +416,10 @@ export default function CollectionsSection() {
               </div>
 
               {/* Dynamic CTAs */}
-              <div className="flex flex-col sm:flex-row gap-4 max-w-xl select-none">
+              <div className="flex flex-col sm:flex-row gap-4 max-w-xl select-none w-full">
                 <a
                   href="#astro-match"
-                  className="px-6 py-4 text-[10px] tracking-[0.25em] uppercase font-bold text-center rounded-sm transition-all duration-500 text-cream-50 font-sans flex-1 bg-ink-800 active:scale-[0.98] active:duration-75 active:opacity-90"
+                  className="inline-flex items-center justify-center px-6 py-4 text-[10px] tracking-[0.25em] uppercase font-bold text-center rounded-sm transition-all duration-500 text-cream-50 font-sans flex-1 bg-ink-800 active:scale-[0.98] active:duration-75 active:opacity-90"
                   style={{ 
                     boxShadow: `0 4px 15px rgba(44,36,32,0.15)`
                   }}
@@ -438,7 +438,7 @@ export default function CollectionsSection() {
                 </a>
                 <a
                   href={`/collections/${current.id}`}
-                  className="px-6 py-4 border text-[10px] tracking-[0.25em] uppercase font-bold text-center rounded-sm transition-all duration-500 text-ink-800 hover:text-white hover:bg-ink-800 font-sans flex-1 active:scale-[0.98] active:duration-75 active:opacity-90"
+                  className="inline-flex items-center justify-center px-6 py-4 border text-[10px] tracking-[0.25em] uppercase font-bold text-center rounded-sm transition-all duration-500 text-ink-800 hover:text-white hover:bg-ink-800 font-sans flex-1 active:scale-[0.98] active:duration-75 active:opacity-90"
                   style={{ borderColor: `${current.accentColor}60` }}
                 >
                   ชมรายละเอียดผลงาน
@@ -447,7 +447,7 @@ export default function CollectionsSection() {
                   href="https://line.me/ti/p/migijames"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 py-4 border text-[10px] tracking-[0.25em] uppercase font-bold text-center rounded-sm transition-all duration-500 text-ink-550 hover:text-ink-800 hover:bg-cream-100 font-sans flex-1 border-champagne-300/60 active:scale-[0.98] active:duration-75 active:opacity-90"
+                  className="inline-flex items-center justify-center px-6 py-4 border text-[10px] tracking-[0.25em] uppercase font-bold text-center rounded-sm transition-all duration-500 text-ink-550 hover:text-ink-800 hover:bg-cream-100 font-sans flex-1 border-champagne-300/60 active:scale-[0.98] active:duration-75 active:opacity-90"
                 >
                   สอบถามแอดมิน
                 </a>
@@ -527,14 +527,14 @@ export default function CollectionsSection() {
               <div className="flex flex-col sm:flex-row gap-4">
                 <a
                   href="#booking"
-                  className="px-6 py-4 bg-ink-800 text-cream-50 text-[10px] tracking-[0.25em] uppercase font-bold text-center rounded-sm
+                  className="inline-flex items-center justify-center px-6 py-4 bg-ink-800 text-cream-50 text-[10px] tracking-[0.25em] uppercase font-bold text-center rounded-sm
                            hover:bg-champagne-600 hover:text-white transition-all duration-500 shadow-warm-sm flex-1 font-sans"
                 >
                   Bespoke Order
                 </a>
                 <a
                   href="#astro-match"
-                  className="px-6 py-4 border border-ink-800/20 text-ink-800 text-[10px] tracking-[0.25em] uppercase font-bold text-center rounded-sm
+                  className="inline-flex items-center justify-center px-6 py-4 border border-ink-800/20 text-ink-800 text-[10px] tracking-[0.25em] uppercase font-bold text-center rounded-sm
                            hover:border-ink-800 hover:bg-ink-800 hover:text-cream-50 transition-all duration-500 flex-1 font-sans"
                 >
                   Analyze Compatibility

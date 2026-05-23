@@ -265,12 +265,12 @@ export default function AstroMatchSection() {
             </div>
 
             {/* Submit Action */}
-            <div className="text-center pt-4">
+            <div className="text-center pt-4 flex justify-center">
               <button
                 onClick={handleAnalyze}
                 disabled={!birthdate || loading}
                 className={`
-                  btn-primary min-w-[320px] py-4 shadow-warm-sm rounded-full tracking-wider font-semibold font-sans text-sm relative group overflow-hidden
+                  btn-primary w-full max-w-[360px] sm:w-auto sm:min-w-[320px] py-4 shadow-warm-sm rounded-full tracking-wider font-semibold font-sans text-sm relative group overflow-hidden
                   disabled:opacity-40 disabled:cursor-not-allowed
                   ${loading ? 'animate-pulse' : ''}
                 `}
@@ -579,11 +579,11 @@ export default function AstroMatchSection() {
                       </p>
                     )}
 
-                    <div className="text-center pt-2">
+                    <div className="text-center pt-2 flex justify-center">
                       <button
                         type="submit"
                         disabled={saveLoading || !saveName || !savePhone}
-                        className="btn-primary min-w-[240px] py-3.5 shadow-warm-xs rounded-full font-semibold font-sans text-xs uppercase tracking-wider disabled:opacity-40 disabled:cursor-not-allowed group relative overflow-hidden"
+                        className="btn-primary w-full max-w-[280px] sm:w-auto sm:min-w-[240px] py-3.5 shadow-warm-xs rounded-full font-semibold font-sans text-xs uppercase tracking-wider disabled:opacity-40 disabled:cursor-not-allowed group relative overflow-hidden"
                       >
                         <span className="relative z-10 flex items-center justify-center gap-1.5">
                           {saveLoading ? (
@@ -626,12 +626,14 @@ export default function AstroMatchSection() {
                     เชิญนัดหมายพบนักออกแบบพลังงานและ Migi James ในรูปแบบเวิร์กชอป 1:1 แบบส่วนตัว เพื่อถอดรหัสดวงดาวเชิงลึกและเลือกเม็ดเพชรและอัญมณีที่ดีที่สุดให้สอดรับกับคุณ
                   </p>
 
-                  <a 
-                    href="#booking" 
-                    className="btn-primary inline-flex items-center justify-center min-w-[220px] py-3.5 shadow-warm-sm rounded-full font-semibold font-sans text-xs uppercase tracking-wider"
-                  >
-                    Begin Your Aligned Design 📲
-                  </a>
+                  <div className="flex justify-center w-full">
+                    <a 
+                      href="#booking" 
+                      className="btn-primary inline-flex items-center justify-center w-full max-w-[260px] sm:w-auto sm:min-w-[220px] py-3.5 shadow-warm-sm rounded-full font-semibold font-sans text-xs uppercase tracking-wider"
+                    >
+                      Begin Your Aligned Design 📲
+                    </a>
+                  </div>
                 </div>
               </div>
 

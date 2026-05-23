@@ -76,11 +76,11 @@ export default function BespokeSection() {
         </div>
 
         {/* CTA Button (Quiet Luxury style) */}
-        <div className="text-center mt-20 animate-fade-up">
+        <div className="text-center mt-20 animate-fade-up flex justify-center">
           <a
             href="#booking"
-            className="px-10 py-4 bg-ink-800 text-cream-50 text-[10px] tracking-[0.25em] uppercase font-bold rounded-sm
-                     hover:bg-champagne-600 hover:text-white transition-all duration-500 shadow-warm-md hover:shadow-champagne-md min-w-[280px] inline-block"
+            className="inline-flex items-center justify-center px-10 py-4 bg-ink-800 text-cream-50 text-[10px] tracking-[0.25em] uppercase font-bold rounded-sm
+                     hover:bg-champagne-600 hover:text-white transition-all duration-500 shadow-warm-md hover:shadow-champagne-md w-full max-w-[320px] sm:w-auto sm:min-w-[280px]"
           >
             Request a Consultation
           </a>

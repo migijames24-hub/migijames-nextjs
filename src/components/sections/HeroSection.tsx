@@ -136,15 +136,15 @@ export default function HeroSection() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
           <a
             href="#astro-match"
-            className="px-8 py-3.5 bg-ink-800 text-cream-50 text-[10px] tracking-[0.25em] uppercase font-bold rounded-sm
-                     hover:bg-champagne-600 hover:text-white transition-all duration-500 shadow-warm-md hover:shadow-champagne-md min-w-[200px]"
+            className="inline-flex items-center justify-center px-8 py-3.5 bg-ink-800 text-cream-50 text-[10px] tracking-[0.25em] uppercase font-bold rounded-sm
+                     hover:bg-champagne-600 hover:text-white transition-all duration-500 shadow-warm-md hover:shadow-champagne-md w-full max-w-[240px] sm:w-auto sm:min-w-[200px]"
           >
             Explore the Journey
           </a>
           <a
             href="#collections"
-            className="px-8 py-3.5 border border-ink-800/30 text-ink-800 text-[10px] tracking-[0.25em] uppercase font-bold rounded-sm
-                     hover:border-ink-800 hover:bg-ink-800 hover:text-cream-50 transition-all duration-500 min-w-[200px]"
+            className="inline-flex items-center justify-center px-8 py-3.5 border border-ink-800/30 text-ink-800 text-[10px] tracking-[0.25em] uppercase font-bold rounded-sm
+                     hover:border-ink-800 hover:bg-ink-800 hover:text-cream-50 transition-all duration-500 w-full max-w-[240px] sm:w-auto sm:min-w-[200px]"
           >
             View Collections
           </a>
