@@ -73,7 +73,7 @@ const organizationSchema = {
   foundingDate: "2017",
   areaServed: { "@type": "Country", name: "Thailand" },
   serviceType: ["Bespoke Jewelry", "Gemstone Energy Alignment", "Cosmic Astrology Jewelry"],
-  sameAs: ["https://line.me/ti/p/migijames"],
+  sameAs: ["https://lin.ee/vvWYFY2"],
 };
 
 const faqSchema = {

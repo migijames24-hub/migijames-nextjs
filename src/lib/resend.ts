@@ -77,7 +77,7 @@ export async function sendContactConfirmation(data: ContactFormData) {
         </p>
         <p style="font-size: 12px; color: #8C7B6B; text-align: center; border-top: 1px solid #E8D9C5; padding-top: 16px;">
           MigiJames · Jewelry Story Telling Since 2018<br>
-          <a href="https://line.me/ti/p/~migijames" style="color: #C9A884;">LINE: @migijames</a>
+          <a href="https://lin.ee/vvWYFY2" style="color: #C9A884;">LINE: @migijames</a>
         </p>
       </div>
     `,

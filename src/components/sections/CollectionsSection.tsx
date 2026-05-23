@@ -444,7 +444,7 @@ export default function CollectionsSection() {
                   ชมรายละเอียดผลงาน
                 </a>
                 <a
-                  href="https://line.me/ti/p/migijames"
+                  href="https://lin.ee/vvWYFY2"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center px-6 py-4 border text-[10px] tracking-[0.25em] uppercase font-bold text-center rounded-sm transition-all duration-500 text-ink-550 hover:text-ink-800 hover:bg-cream-100 font-sans flex-1 border-champagne-300/60 active:scale-[0.98] active:duration-75 active:opacity-90"
