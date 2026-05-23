@@ -4,6 +4,8 @@ import { sendContactConfirmation, sendAdminContactAlert } from "@/lib/resend";
 import { notifyNewContact } from "@/lib/line";
 import type { ContactFormData, ApiResponse } from "@/types";
 
+export const runtime = "edge";
+
 
 
 export async function POST(req: NextRequest) {
