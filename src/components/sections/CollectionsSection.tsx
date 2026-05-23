@@ -160,40 +160,147 @@ export default function CollectionsSection() {
         {/* ── IMMERSIVE SACRED GALLERY (Light Warm Luxury Sanctuary) ── */}
         <div className="bg-[#FAF8F5] border border-champagne-300/40 rounded-sm overflow-hidden shadow-warm-md hover:shadow-champagne-md transition-shadow duration-500 mb-32">
           
-          {/* Tab Navigation */}
-          <div className="border-b border-champagne-200/50 px-6 sm:px-12 flex overflow-x-auto scrollbar-none items-center justify-center gap-2 sm:gap-6 py-5 bg-cream-100">
-            {LUXURY_COLLECTIONS.map((tab) => {
-              const isActive = tab.id === activeTab;
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => handleTabChange(tab.id)}
-                  className={`px-5 py-2.5 text-[11.5px] font-bold tracking-[0.25em] uppercase rounded-sm transition-all duration-500 relative flex-shrink-0
-                    ${isActive 
-                      ? "text-ink-900" 
-                      : "text-ink-400 hover:text-ink-700"
-                    }`}
-                  style={{
-                    color: isActive ? tab.accentColor : undefined
-                  }}
-                >
-                  {tab.nameTh}
-                  {isActive && (
+          {/* Tab Navigation (Responsive: Gorgeous Tactile 5-Orb Grid for Mobile, Classic Tab Bar for Desktop) */}
+          <div className="border-b border-champagne-200/50 bg-[#FAF8F5]">
+            
+            {/* Desktop Navigation View */}
+            <div className="hidden md:flex items-center justify-center gap-6 py-6 px-12">
+              {LUXURY_COLLECTIONS.map((tab) => {
+                const isActive = tab.id === activeTab;
+                return (
+                  <button
+                    key={tab.id}
+                    onClick={() => handleTabChange(tab.id)}
+                    className={`px-6 py-3 text-[12px] font-bold tracking-[0.25em] uppercase rounded-sm transition-all duration-500 relative flex-shrink-0 cursor-pointer
+                      ${isActive 
+                        ? "text-ink-900 font-semibold" 
+                        : "text-ink-400 hover:text-ink-700"
+                      }`}
+                    style={{
+                      color: isActive ? tab.accentColor : undefined
+                    }}
+                  >
+                    {tab.nameTh}
+                    {isActive && (
+                      <span 
+                        className="absolute bottom-0 left-0 right-0 h-[3px] rounded-full transition-all duration-500"
+                        style={{ 
+                          backgroundColor: tab.accentColor,
+                          boxShadow: `0 0 10px ${tab.accentColor}, 0 0 20px ${tab.accentColor}`
+                        }}
+                      />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Mobile & Tablet Interactive Aura Navigation (All 5 visible, zero scroll, maximum tactile resonance) */}
+            <div className="md:hidden grid grid-cols-5 gap-1 px-2 py-5 bg-gradient-to-b from-[#FCFAF7] to-[#FAF8F5] relative select-none">
+              {LUXURY_COLLECTIONS.map((tab) => {
+                const isActive = tab.id === activeTab;
+                return (
+                  <button
+                    key={tab.id}
+                    onClick={() => handleTabChange(tab.id)}
+                    className="flex flex-col items-center justify-center focus:outline-none relative group touch-manipulation cursor-pointer"
+                  >
+                    {/* Sensory Feedback Orb Wrapper */}
+                    <div className="relative flex items-center justify-center mb-2.5">
+                      
+                      {/* Active Outer Pulsing Halo */}
+                      {isActive && (
+                        <>
+                          <div 
+                            className="absolute -inset-2 rounded-full opacity-[0.22] animate-ping duration-[1800ms] pointer-events-none"
+                            style={{ 
+                              border: `2px solid ${tab.accentColor}`,
+                              boxShadow: `0 0 15px ${tab.accentColor}`
+                            }}
+                          />
+                          <div 
+                            className="absolute -inset-1 rounded-full opacity-[0.35] animate-pulse duration-[3000ms] pointer-events-none"
+                            style={{ 
+                              border: `1.5px solid ${tab.accentColor}50`,
+                              boxShadow: `0 0 10px ${tab.accentColor}`
+                            }}
+                          />
+                        </>
+                      )}
+
+                      {/* Central Luxury Sphere */}
+                      <div 
+                        className={`w-14 h-14 rounded-full flex items-center justify-center transition-all duration-500 relative z-10
+                          ${isActive 
+                            ? "scale-110 shadow-lg shadow-champagne-300/30" 
+                            : "scale-100 hover:scale-105 border border-champagne-300/20"
+                          }
+                          active:scale-90 active:duration-100 active:ease-out
+                        `}
+                        style={{
+                          backgroundColor: isActive ? 'white' : 'rgba(250, 248, 245, 0.5)',
+                          borderColor: isActive ? tab.accentColor : 'rgba(201, 168, 132, 0.15)',
+                          borderWidth: isActive ? '2px' : '1px',
+                          boxShadow: isActive 
+                            ? `0 10px 25px ${tab.glowColor}, inset 0 0 12px ${tab.accentColor}18` 
+                            : 'none'
+                        }}
+                      >
+                        {/* Micro Gem SVG Icon */}
+                        <div 
+                          className={`transition-all duration-700 flex items-center justify-center
+                            ${isActive ? 'rotate-180 scale-105' : 'scale-90 opacity-60'}
+                          `}
+                          style={{ color: isActive ? tab.accentColor : '#6E6259' }}
+                        >
+                          <div className="scale-[0.26] origin-center w-6 h-6 flex items-center justify-center">
+                            {tab.gemSvg(isActive ? tab.accentColor : '#6E6259')}
+                          </div>
+                        </div>
+
+                        {/* Interactive Sparkles / Floating Dots inside Orb when active */}
+                        {isActive && (
+                          <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-full">
+                            <span className="absolute w-[3px] h-[3px] rounded-full bg-white opacity-85 top-3 left-4 animate-ping" />
+                            <span className="absolute w-1 h-1 rounded-full opacity-60 bottom-3 right-4" style={{ backgroundColor: tab.accentColor }} />
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Highly Legible Category Label */}
                     <span 
-                      className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full transition-all duration-500"
+                      className={`text-[10px] font-prompt tracking-wider transition-all duration-500 font-medium
+                        ${isActive 
+                          ? "opacity-100 scale-105 font-bold" 
+                          : "text-ink-400 opacity-75 font-light"
+                        }`}
+                      style={{
+                        color: isActive ? tab.accentColor : undefined,
+                        textShadow: isActive ? `0 0 10px ${tab.accentColor}25` : 'none'
+                      }}
+                    >
+                      {tab.nameTh}
+                    </span>
+
+                    {/* Active Accent Dot */}
+                    <span 
+                      className={`w-1 h-1 rounded-full mt-1.5 transition-all duration-500 ease-out
+                        ${isActive ? "scale-100 opacity-100" : "scale-0 opacity-0"}`}
                       style={{ 
                         backgroundColor: tab.accentColor,
-                        boxShadow: `0 0 8px ${tab.accentColor}`
+                        boxShadow: `0 0 6px ${tab.accentColor}`
                       }}
                     />
-                  )}
-                </button>
-              );
-            })}
+                  </button>
+                );
+              })}
+            </div>
+            
           </div>
 
           {/* Interactive Collection Showcase Panel */}
-          <div className={`grid lg:grid-cols-12 gap-0 items-stretch transition-opacity duration-300 bg-gradient-to-br ${current.bgGradient}`}>
+          <div className={`grid lg:grid-cols-12 gap-0 items-stretch transition-all duration-500 bg-gradient-to-br ${current.bgGradient} ${animating ? "opacity-0 blur-[2px]" : "opacity-100 blur-0"}`}>
             
             {/* Left Column: Rotating Sacred Gem Showcase */}
             <div className="lg:col-span-5 flex items-center justify-center p-12 sm:p-16 lg:p-20 relative overflow-hidden border-b lg:border-b-0 lg:border-r border-champagne-200/50 min-h-[380px] bg-[#FAF8F5]">
@@ -253,7 +360,7 @@ export default function CollectionsSection() {
             </div>
 
             {/* Right Column: Editorial Copy Spread */}
-            <div className="lg:col-span-7 flex flex-col justify-center p-8 sm:p-12 lg:p-16 text-ink-800 min-h-[460px]">
+            <div className="lg:col-span-7 flex flex-col justify-center p-6 xs:p-8 sm:p-12 lg:p-16 text-ink-800 min-h-[460px]">
               
               {/* Category Subhead */}
               <div className="mb-4">
@@ -309,10 +416,10 @@ export default function CollectionsSection() {
               </div>
 
               {/* Dynamic CTAs */}
-              <div className="flex flex-col sm:flex-row gap-4 max-w-xl">
+              <div className="flex flex-col sm:flex-row gap-4 max-w-xl select-none">
                 <a
                   href="#astro-match"
-                  className="px-6 py-4 text-[10px] tracking-[0.2em] uppercase font-bold text-center rounded-sm transition-all duration-500 text-cream-50 font-sans flex-1 bg-ink-800"
+                  className="px-6 py-4 text-[10px] tracking-[0.25em] uppercase font-bold text-center rounded-sm transition-all duration-500 text-cream-50 font-sans flex-1 bg-ink-800 active:scale-[0.98] active:duration-75 active:opacity-90"
                   style={{ 
                     boxShadow: `0 4px 15px rgba(44,36,32,0.15)`
                   }}
@@ -331,7 +438,7 @@ export default function CollectionsSection() {
                 </a>
                 <a
                   href={`/collections/${current.id}`}
-                  className="px-6 py-4 border text-[10px] tracking-[0.2em] uppercase font-bold text-center rounded-sm transition-all duration-500 text-ink-800 hover:text-white hover:bg-ink-800 font-sans flex-1"
+                  className="px-6 py-4 border text-[10px] tracking-[0.25em] uppercase font-bold text-center rounded-sm transition-all duration-500 text-ink-800 hover:text-white hover:bg-ink-800 font-sans flex-1 active:scale-[0.98] active:duration-75 active:opacity-90"
                   style={{ borderColor: `${current.accentColor}60` }}
                 >
                   ชมรายละเอียดผลงาน
@@ -340,7 +447,7 @@ export default function CollectionsSection() {
                   href="https://line.me/ti/p/migijames"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 py-4 border text-[10px] tracking-[0.2em] uppercase font-bold text-center rounded-sm transition-all duration-500 text-ink-550 hover:text-ink-800 hover:bg-cream-100 font-sans flex-1 border-champagne-300/60"
+                  className="px-6 py-4 border text-[10px] tracking-[0.25em] uppercase font-bold text-center rounded-sm transition-all duration-500 text-ink-550 hover:text-ink-800 hover:bg-cream-100 font-sans flex-1 border-champagne-300/60 active:scale-[0.98] active:duration-75 active:opacity-90"
                 >
                   สอบถามแอดมิน
                 </a>
