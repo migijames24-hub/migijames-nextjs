@@ -39,7 +39,7 @@ export default function HeroSection() {
       {/* ── Atmospheric particles & wireframe (Subtle) ── */}
       <div className="absolute inset-0 z-10 pointer-events-none">
         {/* Subtle linen/grain overlay */}
-        <div className="absolute inset-0 bg-[url('/images/texture.png')] opacity-[0.02]" />
+        <div className="absolute inset-0 opacity-[0.015] pointer-events-none" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")` }} />
 
         {/* Dynamic Orbital Rings and Diamond wireframe */}
         <div className="absolute inset-0 flex items-center justify-center opacity-[0.05]">
