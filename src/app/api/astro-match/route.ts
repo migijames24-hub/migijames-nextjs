@@ -5,8 +5,6 @@ import type { AstroMatchFormData, AstroMatchResult, ApiResponse, ZodiacSign, Zod
 
 export const runtime = "edge";
 
-
-
 // ── Zodiac calculation ────────────────────────────────────────────────
 function getZodiacSign(birthdate: string): { sign: ZodiacSign; element: ZodiacElement } {
   const date   = new Date(birthdate);
@@ -37,7 +35,7 @@ function getZodiacSign(birthdate: string): { sign: ZodiacSign; element: ZodiacEl
   return { sign, element: elementMap[sign] };
 }
 
-// ── Call Claude API for personalized reading ──────────────────────────
+// ── Call Gemini API for personalized reading ──────────────────────────
 async function getAstroReading(
   sign: ZodiacSign,
   element: ZodiacElement,
@@ -128,9 +126,12 @@ export async function POST(req: NextRequest) {
     const body: AstroMatchFormData & { name?: string; phone?: string } = await req.json();
 
     if (!body.birthdate || !body.goal) {
-      return NextResponse.json<ApiResponse>(
-        { success: false, error: "กรุณากรอกวันเกิดและเป้าหมาย" },
-        { status: 400 }
+      return new Response(
+        JSON.stringify({ success: false, error: "กรุณากรอกวันเกิดและเป้าหมาย" }),
+        {
+          status: 400,
+          headers: { "Content-Type": "application/json" },
+        }
       );
     }
 
@@ -174,21 +175,30 @@ export async function POST(req: NextRequest) {
       await notifyAstroMatch(body.name, body.phone, sign).catch(() => {});
     }
 
-    return NextResponse.json<ApiResponse<AstroMatchResult>>({
-      success: true,
-      data:    result,
-    });
+    return new Response(
+      JSON.stringify({
+        success: true,
+        data:    result,
+      }),
+      {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      }
+    );
 
   } catch (err: any) {
     console.error("Astro match error:", err);
-    return NextResponse.json<ApiResponse & { devError?: string; devStack?: string }>(
-      { 
+    return new Response(
+      JSON.stringify({ 
         success: false, 
         error: "เกิดข้อผิดพลาด กรุณาลองใหม่",
         devError: err?.message || String(err),
         devStack: err?.stack || ""
-      },
-      { status: 500 }
+      }),
+      {
+        status: 500,
+        headers: { "Content-Type": "application/json" },
+      }
     );
   }
 }
