@@ -12,12 +12,12 @@ const LUXURY_COLLECTIONS = [
     description: 'สัมผัสแรกที่นำกระแสความถี่และพลังงานใหม่เข้าสู่ชีวิต ออกแบบมาเป็นพิเศษสำหรับผู้ที่พร้อมก้าวข้ามขีดจำกัดเดิม ดึงดูดพลังความรุ่งเรืองและการเปลี่ยนแปลงชีวิตอย่างราบรื่น',
     setting: 'Custom Sparkle Diamond · 18K White Gold Setting',
     price: 'เริ่มต้น ฿ 38,900',
-    accentColor: '#e8d5c4', // Warm champagne/peach gold
-    glowColor: 'rgba(232, 213, 196, 0.35)',
-    bgGradient: 'from-amber-950/15 via-stone-900/10 to-stone-950',
+    accentColor: '#C9A884', // Warm champagne/peach gold
+    glowColor: 'rgba(201, 168, 132, 0.25)',
+    bgGradient: 'from-cream-100 via-cream-50 to-cream-100',
     gemSvg: (color: string) => (
       <svg viewBox="0 0 100 100" className="w-24 h-24 transition-all duration-700 animate-glow" style={{ color }}>
-        <polygon points="50,12 65,30 50,90 35,30" fill="rgba(232, 213, 196, 0.12)" stroke="currentColor" strokeWidth="0.8" />
+        <polygon points="50,12 65,30 50,90 35,30" fill="rgba(201, 168, 132, 0.08)" stroke="currentColor" strokeWidth="0.8" />
         <polygon points="50,12 57,30 50,90" fill="none" stroke="currentColor" strokeWidth="0.4" />
         <polygon points="50,12 43,30 50,90" fill="none" stroke="currentColor" strokeWidth="0.4" />
         <line x1="35" y1="30" x2="65" y2="30" stroke="currentColor" strokeWidth="0.6" />
@@ -37,12 +37,12 @@ const LUXURY_COLLECTIONS = [
     description: 'ชิ้นงานที่สะท้อนตัวตนที่แท้จริงของคุณผ่านแผนผังพลังงานและตำแหน่งดาวดาวเฉพาะตัว รังสรรค์อย่างประณีตด้วยเป้าหมายเพื่อเชิดชูเอกลักษณ์เฉพาะตัวดวงวิญญาณของคุณเพียงชิ้นเดียวในโลก',
     setting: 'Custom Identity Signature Gem · 18K Rose Gold Setting',
     price: 'เริ่มต้น ฿ 42,900',
-    accentColor: '#ddd0c8', // Soft Rose Gold
-    glowColor: 'rgba(221, 208, 200, 0.35)',
-    bgGradient: 'from-orange-950/15 via-stone-900/10 to-stone-950',
+    accentColor: '#c39b82', // Rich Rose Gold
+    glowColor: 'rgba(195, 155, 130, 0.25)',
+    bgGradient: 'from-cream-100 via-cream-50 to-cream-100',
     gemSvg: (color: string) => (
       <svg viewBox="0 0 100 100" className="w-24 h-24 transition-all duration-700 animate-glow" style={{ color }}>
-        <polygon points="50,15 78,35 50,85 22,35" fill="rgba(221, 208, 200, 0.12)" stroke="currentColor" strokeWidth="0.8" />
+        <polygon points="50,15 78,35 50,85 22,35" fill="rgba(195, 155, 130, 0.08)" stroke="currentColor" strokeWidth="0.8" />
         <polygon points="50,15 64,35 50,85" fill="none" stroke="currentColor" strokeWidth="0.4" />
         <polygon points="50,15 36,35 50,85" fill="none" stroke="currentColor" strokeWidth="0.4" />
         <line x1="22" y1="35" x2="78" y2="35" stroke="currentColor" strokeWidth="0.6" />
@@ -59,12 +59,12 @@ const LUXURY_COLLECTIONS = [
     description: 'หัวใจที่เต็มเปี่ยมด้วยแรงดึงดูดพลังงานความรัก ความเมตตา และกระแสเงินตราความมั่งคั่งไม่สิ้นสุด รังสรรค์ความสำเร็จผ่านประสบการณ์และแผนที่การจัดวางกระแสดวงดาวรายบุคคล',
     setting: 'Heart Infinity Wealth Premium Design · Platinum/18K Gold',
     price: 'เริ่มต้น ฿ 38,900',
-    accentColor: '#d4c4b8', // Champagne Gold / Bronze
-    glowColor: 'rgba(212, 196, 184, 0.35)',
-    bgGradient: 'from-red-950/15 via-stone-900/10 to-stone-950',
+    accentColor: '#d98a8a', // Soft ruby rose
+    glowColor: 'rgba(217, 138, 138, 0.25)',
+    bgGradient: 'from-cream-100 via-cream-50 to-cream-100',
     gemSvg: (color: string) => (
       <svg viewBox="0 0 100 100" className="w-24 h-24 transition-all duration-700 animate-glow" style={{ color }}>
-        <path d="M50,25 C55,10 75,10 75,30 C75,55 50,85 50,85 C50,85 25,55 25,30 C25,10 45,10 50,25 Z" fill="rgba(212, 196, 184, 0.12)" stroke="currentColor" strokeWidth="0.8" />
+        <path d="M50,25 C55,10 75,10 75,30 C75,55 50,85 50,85 C50,85 25,55 25,30 C25,10 45,10 50,25 Z" fill="rgba(217, 138, 138, 0.08)" stroke="currentColor" strokeWidth="0.8" />
         <line x1="50" y1="25" x2="50" y2="85" stroke="currentColor" strokeWidth="0.4" />
         <line x1="25" y1="30" x2="75" y2="30" stroke="currentColor" strokeWidth="0.4" />
         <line x1="50" y1="25" x2="33" y2="40" stroke="currentColor" strokeWidth="0.3" />
@@ -81,12 +81,12 @@ const LUXURY_COLLECTIONS = [
     description: 'เมื่อจิตวิญญาณได้รับการเปิดออกเพื่อสอดประสานกับคลื่นพลังวิเศษของธรรมชาติ จักรวาลพร้อมรังสรรค์และเหนี่ยวนำทุกกระแสพลังบวก โอกาส และสิ่งที่คุณต้องการเข้ามาสู่ชีวิต',
     setting: 'Soul Astral Waves Luxury Craftsmanship',
     price: 'เริ่มต้น ฿ 48,900',
-    accentColor: '#c8ccb8', // Sage Green
-    glowColor: 'rgba(200, 204, 184, 0.35)',
-    bgGradient: 'from-emerald-950/15 via-stone-900/10 to-stone-950',
+    accentColor: '#8fa89b', // Soft sage green
+    glowColor: 'rgba(143, 168, 155, 0.25)',
+    bgGradient: 'from-cream-100 via-cream-50 to-cream-100',
     gemSvg: (color: string) => (
       <svg viewBox="0 0 100 100" className="w-24 h-24 transition-all duration-700 animate-glow" style={{ color }}>
-        <polygon points="50,15 80,32 80,68 50,85 20,68 20,32" fill="rgba(200, 204, 184, 0.12)" stroke="currentColor" strokeWidth="0.8" />
+        <polygon points="50,15 80,32 80,68 50,85 20,68 20,32" fill="rgba(143, 168, 155, 0.08)" stroke="currentColor" strokeWidth="0.8" />
         <circle cx="50" cy="50" r="22" fill="none" stroke="currentColor" strokeWidth="0.4" />
         <circle cx="50" cy="50" r="12" fill="none" stroke="currentColor" strokeWidth="0.25" strokeDasharray="2,2" />
         <line x1="50" y1="15" x2="50" y2="85" stroke="currentColor" strokeWidth="0.3" />
@@ -102,12 +102,12 @@ const LUXURY_COLLECTIONS = [
     description: 'อัญมณีพลังงานลึกที่ช่วยเปิดช่องการสื่อสารระหว่างจิตใจเบื้องลึกและปัญญาญาณจากจักรวาล เสริมสร้างสมาธิ ความสงบนิ่ง ความคิดสร้างสรรค์ และความแจ่มชัดในการกำหนดทิศทางชีวิต',
     setting: 'Inner Wisdom Blue Sapphire Premium Craft',
     price: 'เริ่มต้น ฿ 45,900',
-    accentColor: '#c4c0d0', // Cosmic Sapphire Blue
-    glowColor: 'rgba(196, 192, 208, 0.35)',
-    bgGradient: 'from-blue-950/15 via-stone-900/10 to-stone-950',
+    accentColor: '#8ca0ba', // Soft cosmic blue
+    glowColor: 'rgba(140, 160, 186, 0.25)',
+    bgGradient: 'from-cream-100 via-cream-50 to-cream-100',
     gemSvg: (color: string) => (
       <svg viewBox="0 0 100 100" className="w-24 h-24 transition-all duration-700 animate-glow" style={{ color }}>
-        <polygon points="50,12 85,35 50,88 15,35" fill="rgba(196, 192, 208, 0.12)" stroke="currentColor" strokeWidth="0.8" />
+        <polygon points="50,12 85,35 50,88 15,35" fill="rgba(140, 160, 186, 0.08)" stroke="currentColor" strokeWidth="0.8" />
         <polygon points="50,12 68,35 50,88" fill="none" stroke="currentColor" strokeWidth="0.4" />
         <polygon points="50,12 32,35 50,88" fill="none" stroke="currentColor" strokeWidth="0.4" />
         <line x1="15" y1="35" x2="85" y2="35" stroke="currentColor" strokeWidth="0.6" />
@@ -157,33 +157,33 @@ export default function CollectionsSection() {
           </p>
         </div>
 
-        {/* ── IMMERSIVE SACRED GALLERY (Dark Mode Sanctuary Spread) ── */}
-        <div className="bg-[#131110] border border-stone-800 rounded-sm overflow-hidden shadow-[0_24px_50px_-12px_rgba(0,0,0,0.7)] mb-32 transition-all duration-500">
+        {/* ── IMMERSIVE SACRED GALLERY (Light Warm Luxury Sanctuary) ── */}
+        <div className="bg-[#FAF8F5] border border-champagne-300/40 rounded-sm overflow-hidden shadow-warm-md hover:shadow-champagne-md transition-shadow duration-500 mb-32">
           
           {/* Tab Navigation */}
-          <div className="border-b border-stone-800/80 px-6 sm:px-12 flex overflow-x-auto scrollbar-none items-center justify-center gap-2 sm:gap-6 py-5 bg-[#0e0d0c]">
+          <div className="border-b border-champagne-200/50 px-6 sm:px-12 flex overflow-x-auto scrollbar-none items-center justify-center gap-2 sm:gap-6 py-5 bg-cream-100">
             {LUXURY_COLLECTIONS.map((tab) => {
               const isActive = tab.id === activeTab;
               return (
                 <button
                   key={tab.id}
                   onClick={() => handleTabChange(tab.id)}
-                  className={`px-5 py-2.5 text-[11px] font-bold tracking-[0.25em] uppercase rounded-sm transition-all duration-500 relative flex-shrink-0
+                  className={`px-5 py-2.5 text-[11.5px] font-bold tracking-[0.25em] uppercase rounded-sm transition-all duration-500 relative flex-shrink-0
                     ${isActive 
-                      ? "text-white" 
-                      : "text-stone-500 hover:text-stone-300"
+                      ? "text-ink-900" 
+                      : "text-ink-400 hover:text-ink-700"
                     }`}
                   style={{
                     color: isActive ? tab.accentColor : undefined
                   }}
                 >
-                  {tab.name}
+                  {tab.nameTh}
                   {isActive && (
                     <span 
                       className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full transition-all duration-500"
                       style={{ 
                         backgroundColor: tab.accentColor,
-                        boxShadow: `0 0 10px ${tab.accentColor}`
+                        boxShadow: `0 0 8px ${tab.accentColor}`
                       }}
                     />
                   )}
@@ -196,7 +196,7 @@ export default function CollectionsSection() {
           <div className={`grid lg:grid-cols-12 gap-0 items-stretch transition-opacity duration-300 bg-gradient-to-br ${current.bgGradient}`}>
             
             {/* Left Column: Rotating Sacred Gem Showcase */}
-            <div className="lg:col-span-5 flex items-center justify-center p-12 sm:p-16 lg:p-20 relative overflow-hidden border-b lg:border-b-0 lg:border-r border-stone-850 min-h-[380px] bg-[#0c0a0a]">
+            <div className="lg:col-span-5 flex items-center justify-center p-12 sm:p-16 lg:p-20 relative overflow-hidden border-b lg:border-b-0 lg:border-r border-champagne-200/50 min-h-[380px] bg-[#FAF8F5]">
               
               {/* Dynamic Particle Field */}
               <div className="absolute inset-0 z-0 pointer-events-none">
@@ -207,8 +207,8 @@ export default function CollectionsSection() {
                     style={{
                       left: pt.left,
                       bottom: "5%",
-                      width: pt.size === 'w-1.5 h-1.5' ? '4px' : '2px',
-                      height: pt.size === 'w-1.5 h-1.5' ? '4px' : '2px',
+                      width: pt.size === 'w-1.5 h-1.5' ? '4.5px' : '2.5px',
+                      height: pt.size === 'w-1.5 h-1.5' ? '4.5px' : '2.5px',
                       backgroundColor: current.accentColor,
                       boxShadow: `0 0 8px ${current.accentColor}`,
                       animation: `floatUp ${pt.duration} linear infinite`,
@@ -220,24 +220,24 @@ export default function CollectionsSection() {
 
               {/* Decorative Luxury Starry Ring */}
               <div 
-                className="absolute w-72 h-72 rounded-full border border-dashed opacity-10 animate-ring-rotate pointer-events-none"
+                className="absolute w-72 h-72 rounded-full border border-dashed opacity-25 animate-ring-rotate pointer-events-none"
                 style={{ borderColor: current.accentColor }}
               />
               <div 
-                className="absolute w-80 h-80 rounded-full border opacity-5 animate-ring-rotate-rev pointer-events-none"
+                className="absolute w-80 h-80 rounded-full border opacity-15 animate-ring-rotate-rev pointer-events-none"
                 style={{ borderColor: current.accentColor }}
               />
 
               {/* Central Geometric Circular Showcase Card */}
               <div 
-                className="relative z-10 w-64 h-64 rounded-full flex items-center justify-center bg-[#131110] border transition-all duration-[800ms]"
+                className="relative z-10 w-64 h-64 rounded-full flex items-center justify-center bg-white border transition-all duration-[800ms]"
                 style={{ 
-                  borderColor: `${current.accentColor}25`,
-                  boxShadow: `inset 0 0 25px rgba(0,0,0,0.8), 0 0 35px ${current.glowColor}`
+                  borderColor: `${current.accentColor}35`,
+                  boxShadow: `inset 0 0 25px rgba(201,168,132,0.06), 0 12px 40px ${current.glowColor}`
                 }}
               >
                 {/* SVG Diamond Wireframe Overlay inside Card */}
-                <div className="absolute inset-6 opacity-[0.15]">
+                <div className="absolute inset-6 opacity-[0.25]">
                   <svg viewBox="0 0 100 100" className="w-full h-full animate-ring-rotate" style={{ color: current.accentColor }}>
                     <polygon points="50,5 95,38 80,95 20,95 5,38" fill="none" stroke="currentColor" strokeWidth="0.4" />
                     <line x1="50" y1="5" x2="50" y2="95" stroke="currentColor" strokeWidth="0.2" />
@@ -253,12 +253,12 @@ export default function CollectionsSection() {
             </div>
 
             {/* Right Column: Editorial Copy Spread */}
-            <div className="lg:col-span-7 flex flex-col justify-center p-8 sm:p-12 lg:p-16 text-stone-100 min-h-[460px]">
+            <div className="lg:col-span-7 flex flex-col justify-center p-8 sm:p-12 lg:p-16 text-ink-800 min-h-[460px]">
               
               {/* Category Subhead */}
               <div className="mb-4">
                 <span 
-                  className="text-[9px] font-bold tracking-[0.3em] uppercase px-3 py-1.5 rounded-sm bg-stone-900 border border-stone-800 transition-colors duration-500"
+                  className="text-[9.5px] font-bold tracking-[0.3em] uppercase px-3 py-1.5 rounded-sm bg-white border border-champagne-200/50 transition-colors duration-500 font-sans"
                   style={{ color: current.accentColor }}
                 >
                   {current.eyebrow}
@@ -266,7 +266,7 @@ export default function CollectionsSection() {
               </div>
 
               {/* Serif Title */}
-              <h3 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-light tracking-wide mb-2 leading-none">
+              <h3 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-light tracking-wide mb-2 leading-none text-ink-900">
                 {current.name}
               </h3>
 
@@ -275,30 +275,35 @@ export default function CollectionsSection() {
                 className="font-sans text-xs font-bold tracking-[0.2em] uppercase mb-6 transition-all duration-500"
                 style={{ color: current.accentColor }}
               >
-                {current.tagline}
+                {current.nameTh}
               </p>
 
+              {/* Tagline */}
+              <div className="font-serif text-lg italic text-champagne-650 font-medium mb-4 tracking-wide">
+                "{current.tagline}"
+              </div>
+
               {/* Description */}
-              <p className="font-sans text-[14px] leading-relaxed text-stone-400 mb-8 max-w-xl font-medium tracking-wide">
+              <p className="font-sans text-[14px] leading-relaxed text-ink-700 mb-8 max-w-xl font-medium tracking-wide">
                 {current.description}
               </p>
 
               {/* Craft Setting details */}
-              <div className="border-t border-stone-850 pt-6 mb-8">
-                <div className="text-[9px] font-bold tracking-[0.2em] uppercase text-stone-500 mb-2">
+              <div className="border-t border-champagne-200 pt-6 mb-8">
+                <div className="text-[9px] font-bold tracking-[0.2em] uppercase text-ink-400 mb-2 font-sans">
                   Materials & Craftsmanship
                 </div>
-                <div className="font-sans text-[13px] text-stone-300 font-medium">
+                <div className="font-sans text-[13px] text-ink-800 font-semibold">
                   {current.setting}
                 </div>
               </div>
 
               {/* Price Tag */}
               <div className="mb-8">
-                <div className="text-[9px] font-bold tracking-[0.2em] uppercase text-stone-500 mb-1">
+                <div className="text-[9px] font-bold tracking-[0.2em] uppercase text-ink-400 mb-1 font-sans">
                   Investment Value
                 </div>
-                <div className="font-serif text-2xl font-light tracking-widest text-stone-100">
+                <div className="font-serif text-2xl font-light tracking-widest text-ink-900">
                   {current.price}
                 </div>
               </div>
@@ -307,26 +312,27 @@ export default function CollectionsSection() {
               <div className="flex flex-col sm:flex-row gap-4 max-w-xl">
                 <a
                   href="#astro-match"
-                  className="px-6 py-4 text-[10px] tracking-[0.2em] uppercase font-bold text-center rounded-sm transition-all duration-500 text-black font-sans flex-1"
+                  className="px-6 py-4 text-[10px] tracking-[0.2em] uppercase font-bold text-center rounded-sm transition-all duration-500 text-cream-50 font-sans flex-1 bg-ink-800"
                   style={{ 
-                    backgroundColor: current.accentColor,
-                    boxShadow: `0 4px 15px ${current.glowColor}`
+                    boxShadow: `0 4px 15px rgba(44,36,32,0.15)`
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.filter = "brightness(1.1)";
+                    e.currentTarget.style.backgroundColor = current.accentColor;
+                    e.currentTarget.style.color = "#000";
                     e.currentTarget.style.boxShadow = `0 6px 20px ${current.glowColor}`;
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.filter = "none";
-                    e.currentTarget.style.boxShadow = `0 4px 15px ${current.glowColor}`;
+                    e.currentTarget.style.backgroundColor = "#2C2420";
+                    e.currentTarget.style.color = "#FAF8F5";
+                    e.currentTarget.style.boxShadow = `0 4px 15px rgba(44,36,32,0.15)`;
                   }}
                 >
                   วิเคราะห์ดวงคู่ธาตุ
                 </a>
                 <a
                   href={`/collections/${current.id}`}
-                  className="px-6 py-4 border text-[10px] tracking-[0.2em] uppercase font-bold text-center rounded-sm transition-all duration-500 text-stone-300 hover:text-white hover:bg-stone-900/60 font-sans flex-1"
-                  style={{ borderColor: `${current.accentColor}40` }}
+                  className="px-6 py-4 border text-[10px] tracking-[0.2em] uppercase font-bold text-center rounded-sm transition-all duration-500 text-ink-800 hover:text-white hover:bg-ink-800 font-sans flex-1"
+                  style={{ borderColor: `${current.accentColor}60` }}
                 >
                   ชมรายละเอียดผลงาน
                 </a>
@@ -334,8 +340,7 @@ export default function CollectionsSection() {
                   href="https://line.me/ti/p/migijames"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 py-4 border text-[10px] tracking-[0.2em] uppercase font-bold text-center rounded-sm transition-all duration-500 text-stone-400 hover:text-white hover:bg-stone-900/60 font-sans flex-1"
-                  style={{ borderColor: "rgba(255,255,255,0.12)" }}
+                  className="px-6 py-4 border text-[10px] tracking-[0.2em] uppercase font-bold text-center rounded-sm transition-all duration-500 text-ink-550 hover:text-ink-800 hover:bg-cream-100 font-sans flex-1 border-champagne-300/60"
                 >
                   สอบถามแอดมิน
                 </a>
