@@ -6,6 +6,7 @@ const NAV_ITEMS = [
   { label: 'Collections', href: '/#collections' },
   { label: 'Bespoke',     href: '/#bespoke' },
   { label: 'Astro Match', href: '/#astro-match' },
+  { label: 'Reviews',     href: '/reviews' },
   { label: 'Story',       href: '/#story' },
   { label: 'Track Order', href: '/tracker' },
 ]

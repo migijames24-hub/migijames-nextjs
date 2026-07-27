@@ -36,6 +36,7 @@ export default function FooterSection() {
                 { label: 'Collections', href: '/#collections' },
                 { label: 'Bespoke',     href: '/#bespoke' },
                 { label: 'Astro Match', href: '/#astro-match' },
+                { label: 'Reviews',     href: '/reviews' },
                 { label: 'Our Story',   href: '/#story' },
                 { label: 'Booking',     href: '/#booking' },
                 { label: 'Track Order', href: '/tracker' },
