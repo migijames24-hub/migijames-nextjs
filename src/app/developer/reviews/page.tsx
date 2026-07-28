@@ -33,7 +33,31 @@ export default function AdminReviewsDashboard() {
     recommended_product_id: "",
     recommended_sale_page: "",
     recommended_ads_campaign: "",
-    seo_score: 95
+    seo_score: 95,
+
+    // New Fields
+    ai_headline: "",
+    ai_summary: "",
+    keyResultsInput: "", // comma separated
+    original_screenshot_url: "",
+    status: "draft", // draft | published
+    is_featured: false,
+    is_verified: true,
+    seo_title: "",
+    seo_description: "",
+    slug: "",
+    json_ld: "{}",
+    faq_schema: "[]",
+
+    // ai_extraction items
+    money_amount: "",
+    timeline: "",
+    location: "",
+    business_type: "",
+    product_mention: "",
+    prayer_mention: "",
+    result_type: "",
+    highlightsInput: "" // comma separated
   });
   
   const [mediaList, setMediaList] = useState<{ url: string; media_type: "image" | "video"; sort_order: number }[]>([]);
@@ -42,6 +66,7 @@ export default function AdminReviewsDashboard() {
   
   // UI States
   const [uploading, setUploading] = useState(false);
+  const [uploadingScreenshot, setUploadingScreenshot] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [classifying, setClassifying] = useState(false);
   const [statusMessage, setStatusMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
@@ -54,7 +79,7 @@ export default function AdminReviewsDashboard() {
   const loadData = async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/reviews?limit=100");
+      const res = await fetch("/api/reviews?limit=100&status=all");
       const data = await res.json();
       if (data.success) {
         setReviews(data.data);
@@ -100,9 +125,11 @@ export default function AdminReviewsDashboard() {
 
   // Handle Input Changes
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    const { name, value } = e.target;
+    const { name, value, type } = e.target;
+    const val = type === "checkbox" ? (e.target as HTMLInputElement).checked : value;
+    
     setForm(prev => {
-      const updated = { ...prev, [name]: value };
+      const updated = { ...prev, [name]: val };
       
       // Auto mapping to appropriate sale page if subcategory changes
       if (name === "sub_category") {
@@ -147,8 +174,28 @@ export default function AdminReviewsDashboard() {
           recommended_sale_page: ai.recommended_sale_page || prev.recommended_sale_page,
           recommended_ads_campaign: ai.recommended_ads_campaign || prev.recommended_ads_campaign,
           seo_score: ai.seo_score || prev.seo_score,
+
+          // New fields
+          ai_headline: ai.ai_headline || prev.ai_headline,
+          ai_summary: ai.ai_summary || prev.ai_summary,
+          keyResultsInput: ai.key_results ? ai.key_results.join(", ") : prev.keyResultsInput,
+          seo_title: ai.seo_title || prev.seo_title,
+          seo_description: ai.seo_description || prev.seo_description,
+          slug: ai.slug || prev.slug,
+          json_ld: ai.json_ld ? JSON.stringify(ai.json_ld, null, 2) : prev.json_ld,
+          faq_schema: ai.faq_schema ? JSON.stringify(ai.faq_schema, null, 2) : prev.faq_schema,
+
+          // Extraction fields
+          money_amount: ai.ai_extraction?.money_amount || prev.money_amount,
+          timeline: ai.ai_extraction?.timeline || prev.timeline,
+          location: ai.ai_extraction?.location || prev.location,
+          business_type: ai.ai_extraction?.business_type || prev.business_type,
+          product_mention: ai.ai_extraction?.product_mention || prev.product_mention,
+          prayer_mention: ai.ai_extraction?.prayer_mention || prev.prayer_mention,
+          result_type: ai.ai_extraction?.result_type || prev.result_type,
+          highlightsInput: ai.ai_extraction?.highlights ? ai.ai_extraction.highlights.join(", ") : prev.highlightsInput
         }));
-        setStatusMessage({ type: "success", text: "✦ AI วิเคราะห์และจำแนกหมวดหมู่รีวิวสำเร็จ!" });
+        setStatusMessage({ type: "success", text: "✦ AI วิเคราะห์ สรุปบทสนทนา ดึงคีย์เวิร์ด และสร้าง SEO ให้โดยอัตโนมัติสำเร็จแล้ว!" });
       } else {
         setStatusMessage({ type: "error", text: data.error || "เกิดข้อผิดพลาดในการวิเคราะห์ด้วย AI" });
       }
@@ -216,6 +263,52 @@ export default function AdminReviewsDashboard() {
     setMediaList(prev => prev.filter((_, i) => i !== idx));
   };
 
+  // Upload Single Messenger Screenshot directly
+  const handleScreenshotUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
+
+    setUploadingScreenshot(true);
+    setStatusMessage(null);
+    try {
+      const file = files[0];
+      
+      // 1. Request presigned upload URL
+      const uploadUrlRes = await fetch(`/api/reviews/upload-url?filename=${encodeURIComponent("screenshot_" + Date.now() + "_" + file.name)}&contentType=${encodeURIComponent(file.type)}`);
+      const uploadUrlData = await uploadUrlRes.json();
+
+      if (!uploadUrlData.success) {
+        throw new Error(uploadUrlData.error || "Failed to generate upload URL");
+      }
+
+      const { uploadUrl, publicUrl } = uploadUrlData.data;
+
+      // 2. Direct upload to R2 via PUT
+      const uploadRes = await fetch(uploadUrl, {
+        method: "PUT",
+        headers: {
+          "Content-Type": file.type,
+        },
+        body: file,
+      });
+
+      if (!uploadRes.ok) {
+        throw new Error("Failed uploading screenshot to storage");
+      }
+
+      setForm(prev => ({
+        ...prev,
+        original_screenshot_url: publicUrl
+      }));
+      setStatusMessage({ type: "success", text: "อัปโหลดภาพหลักฐานแชท Messenger/LINE สำเร็จเรียบร้อย!" });
+    } catch (err: any) {
+      console.error(err);
+      setStatusMessage({ type: "error", text: `อัปโหลดหลักฐานล้มเหลว: ${err.message}` });
+    } finally {
+      setUploadingScreenshot(false);
+    }
+  };
+
   // Save / Update Review
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -225,6 +318,29 @@ export default function AdminReviewsDashboard() {
     const tagsArray = form.tagsInput
       ? form.tagsInput.split(",").map(t => t.trim()).filter(Boolean)
       : [];
+
+    const keyResultsArray = form.keyResultsInput
+      ? form.keyResultsInput.split(",").map(t => t.trim()).filter(Boolean)
+      : [];
+
+    const highlightsArray = form.highlightsInput
+      ? form.highlightsInput.split(",").map(t => t.trim()).filter(Boolean)
+      : [];
+
+    // Parse JSON safely
+    let parsedJsonLd = {};
+    try {
+      parsedJsonLd = JSON.parse(form.json_ld);
+    } catch (err) {
+      console.warn("Invalid JSON-LD, using empty object:", err);
+    }
+
+    let parsedFaq = [];
+    try {
+      parsedFaq = JSON.parse(form.faq_schema);
+    } catch (err) {
+      console.warn("Invalid FAQ schema, using empty array:", err);
+    }
 
     const reviewPayload = {
       id: editingId,
@@ -243,6 +359,33 @@ export default function AdminReviewsDashboard() {
       recommended_sale_page: form.recommended_sale_page || null,
       recommended_ads_campaign: form.recommended_ads_campaign || null,
       seo_score: Number(form.seo_score),
+
+      // New fields
+      ai_headline: form.ai_headline || null,
+      ai_summary: form.ai_summary || null,
+      key_results: keyResultsArray,
+      original_screenshot_url: form.original_screenshot_url || null,
+      status: form.status,
+      is_featured: form.is_featured,
+      is_verified: form.is_verified,
+      seo_title: form.seo_title || null,
+      seo_description: form.seo_description || null,
+      slug: form.slug || null,
+      json_ld: parsedJsonLd,
+      faq_schema: parsedFaq,
+
+      // Nested ai_extraction
+      ai_extraction: {
+        money_amount: form.money_amount || null,
+        timeline: form.timeline || null,
+        location: form.location || null,
+        business_type: form.business_type || null,
+        product_mention: form.product_mention || null,
+        prayer_mention: form.prayer_mention || null,
+        result_type: form.result_type || null,
+        highlights: highlightsArray
+      },
+
       media: mediaList,
       productIds: linkedProductIds
     };
@@ -295,7 +438,31 @@ export default function AdminReviewsDashboard() {
       recommended_product_id: review.recommended_product_id || "",
       recommended_sale_page: review.recommended_sale_page || "",
       recommended_ads_campaign: review.recommended_ads_campaign || "",
-      seo_score: review.seo_score || 95
+      seo_score: review.seo_score || 95,
+
+      // New fields
+      ai_headline: review.ai_headline || "",
+      ai_summary: review.ai_summary || "",
+      keyResultsInput: review.key_results ? review.key_results.join(", ") : "",
+      original_screenshot_url: review.original_screenshot_url || "",
+      status: review.status || "draft",
+      is_featured: review.is_featured || false,
+      is_verified: review.is_verified !== undefined ? review.is_verified : true,
+      seo_title: review.seo_title || "",
+      seo_description: review.seo_description || "",
+      slug: review.slug || "",
+      json_ld: review.json_ld ? JSON.stringify(review.json_ld, null, 2) : "{}",
+      faq_schema: review.faq_schema ? JSON.stringify(review.faq_schema, null, 2) : "[]",
+
+      // extraction mapping
+      money_amount: review.ai_extraction?.money_amount || "",
+      timeline: review.ai_extraction?.timeline || "",
+      location: review.ai_extraction?.location || "",
+      business_type: review.ai_extraction?.business_type || "",
+      product_mention: review.ai_extraction?.product_mention || "",
+      prayer_mention: review.ai_extraction?.prayer_mention || "",
+      result_type: review.ai_extraction?.result_type || "",
+      highlightsInput: review.ai_extraction?.highlights ? review.ai_extraction.highlights.join(", ") : ""
     });
     setMediaList(review.media || []);
     setLinkedProductIds(review.products ? review.products.map((p: any) => p.id) : []);
@@ -339,7 +506,31 @@ export default function AdminReviewsDashboard() {
       recommended_product_id: "",
       recommended_sale_page: "",
       recommended_ads_campaign: "",
-      seo_score: 95
+      seo_score: 95,
+
+      // New fields
+      ai_headline: "",
+      ai_summary: "",
+      keyResultsInput: "",
+      original_screenshot_url: "",
+      status: "draft",
+      is_featured: false,
+      is_verified: true,
+      seo_title: "",
+      seo_description: "",
+      slug: "",
+      json_ld: "{}",
+      faq_schema: "[]",
+
+      // extraction mapping
+      money_amount: "",
+      timeline: "",
+      location: "",
+      business_type: "",
+      product_mention: "",
+      prayer_mention: "",
+      result_type: "",
+      highlightsInput: ""
     });
     setMediaList([]);
     setLinkedProductIds([]);
@@ -650,343 +841,765 @@ export default function AdminReviewsDashboard() {
           </div>
         )}
 
-        {/* Tab content 3: Form */}
+        {/* Tab content 3: Form with Split Live Preview */}
         {activeTab === "form" && (
-          <div className="bg-white border border-slate-200 rounded-xl shadow-sm p-6 md:p-8 animate-fade-in max-w-4xl mx-auto">
-            <h2 className="text-base font-bold uppercase text-slate-700 tracking-wider mb-6 border-b pb-4">
-              {editingId ? "แก้ไขบันทึกรีวิว" : "สร้างและลงทะเบียนรีวิวใหม่"}
-            </h2>
-
-            <form onSubmit={handleSubmit} className="space-y-6">
+          <div className="max-w-[1600px] mx-auto animate-fade-in">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               
-              {/* Row 1: Client Metadata */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-bold text-slate-600">ชื่อลูกค้า *</label>
-                  <input
-                    type="text"
-                    required
-                    name="client_name"
-                    value={form.client_name}
-                    onChange={handleInputChange}
-                    placeholder="เช่น คุณธนกร ส."
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 focus:border-slate-400 focus:outline-none text-xs"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-bold text-slate-600">ราศี (Zodiac Sign)</label>
-                  <select
-                    name="client_zodiac"
-                    value={form.client_zodiac}
-                    onChange={handleInputChange}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 focus:border-slate-400 focus:outline-none text-xs"
-                  >
-                    <option value="">เลือกราศี...</option>
-                    {Object.keys(ZODIAC_TH).map(sign => (
-                      <option key={sign} value={sign}>ราศี{ZODIAC_TH[sign]}</option>
-                    ))}
-                  </select>
-                </div>
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-bold text-slate-600">ธาตุเสริมดวงชะตา (Element)</label>
-                  <select
-                    name="client_element"
-                    value={form.client_element}
-                    onChange={handleInputChange}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 focus:border-slate-400 focus:outline-none text-xs"
-                  >
-                    <option value="">เลือกธาตุ...</option>
-                    {Object.keys(ELEMENT_TH).map(el => (
-                      <option key={el} value={el}>ธาตุ{ELEMENT_TH[el]}</option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              {/* Row 2: Title and Rating */}
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-                <div className="md:col-span-3 space-y-1.5">
-                  <label className="block text-xs font-bold text-slate-600">หัวข้อข่าว / หัวข้อรีวิว *</label>
-                  <input
-                    type="text"
-                    required
-                    name="title"
-                    value={form.title}
-                    onChange={handleInputChange}
-                    placeholder="เช่น ยังไม่ทันได้ของแต่การงานพุ่งทันที"
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 focus:border-slate-400 focus:outline-none text-xs"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-bold text-slate-600">คะแนนรีวิว *</label>
-                  <select
-                    name="rating"
-                    value={form.rating}
-                    onChange={handleInputChange}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 focus:border-slate-400 focus:outline-none text-xs"
-                  >
-                    <option value="5">5 ดาว (ดีเยี่ยม)</option>
-                    <option value="4">4 ดาว (ดีมาก)</option>
-                    <option value="3">3 ดาว (ปานกลาง)</option>
-                  </select>
-                </div>
-              </div>
-
-              {/* Content Textarea & AI auto classify */}
-              <div className="space-y-1.5">
-                <div className="flex justify-between items-center">
-                  <label className="block text-xs font-bold text-slate-600">เนื้อหารีวิวทั้งหมด *</label>
-                  <button
-                    type="button"
-                    onClick={runAiClassification}
-                    disabled={classifying || !form.content}
-                    className="px-3.5 py-1.5 bg-slate-800 text-cream-50 text-[10px] font-bold uppercase tracking-wider rounded-full hover:bg-slate-700 transition-colors flex items-center gap-1 shadow-warm-xs disabled:opacity-50"
-                  >
-                    {classifying ? (
-                      <>
-                        <Sparkles className="w-3 animate-spin" />
-                        AI กำลังจัดหมวดหมู่...
-                      </>
-                    ) : (
-                      <>
-                        <Sparkles className="w-3" />
-                        AI Auto-Classify ✦
-                      </>
-                    )}
-                  </button>
-                </div>
-                <textarea
-                  required
-                  rows={6}
-                  name="content"
-                  value={form.content}
-                  onChange={handleInputChange}
-                  placeholder="กรอกเนื้อหารีวิวที่ลูกค้าเล่าหรือแชทไลน์ของลูกค้า..."
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 focus:border-slate-400 focus:outline-none text-xs font-sans leading-relaxed"
-                />
-              </div>
-
-              {/* Advanced Taxonomy Metadata (Populated by AI or Manual) */}
-              <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 space-y-6">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
-                  <ShieldAlert className="w-4 h-4 text-slate-500" />
-                  การประเมินและการจัดกลุ่มโดย AI & SEO Taxonomy (MRIS Engine)
-                </h3>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  {/* SubCategory slug selector */}
-                  <div className="space-y-1.5">
-                    <label className="block text-xs font-bold text-slate-500">หมวดหมู่ย่อย (Sub Category Slug)</label>
+              {/* LEFT COLUMN: Form Inputs (col-span-7) */}
+              <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl shadow-sm p-6 md:p-8 space-y-6">
+                <div className="flex justify-between items-center border-b pb-4">
+                  <h2 className="text-base font-bold uppercase text-slate-700 tracking-wider">
+                    {editingId ? "แก้ไขบันทึกรีวิว" : "สร้างและลงทะเบียนรีวิวใหม่"}
+                  </h2>
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs text-slate-500 font-semibold">สถานะเผยแพร่:</span>
                     <select
-                      name="sub_category"
-                      value={form.sub_category}
+                      name="status"
+                      value={form.status}
                       onChange={handleInputChange}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white focus:border-slate-400 focus:outline-none text-xs font-semibold"
+                      className="px-2.5 py-1 rounded border border-slate-200 text-xs font-bold bg-slate-50"
                     >
-                      {REVIEW_SUBCATEGORIES.map(s => (
-                        <option key={s.slug} value={s.slug}>{s.name} ({s.slug})</option>
-                      ))}
+                      <option value="draft">Draft (ร่างคำนำ)</option>
+                      <option value="published">Published (เผยแพร่สาธารณะ)</option>
                     </select>
                   </div>
-
-                  {/* Category slug */}
-                  <div className="space-y-1.5">
-                    <label className="block text-xs font-bold text-slate-500">หมวดหมู่หลัก (Primary Category)</label>
-                    <input
-                      type="text"
-                      readOnly
-                      name="primary_category"
-                      value={form.primary_category}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-slate-100 text-slate-500 text-xs font-bold"
-                    />
-                  </div>
-
-                  {/* SEO score */}
-                  <div className="space-y-1.5">
-                    <label className="block text-xs font-bold text-slate-500">SEO Score (คะแนนความสมบูรณ์คำค้น)</label>
-                    <input
-                      type="number"
-                      name="seo_score"
-                      value={form.seo_score}
-                      onChange={handleInputChange}
-                      min="0"
-                      max="100"
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white focus:border-slate-400 focus:outline-none text-xs font-bold"
-                    />
-                  </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {/* Recommended Sale Page */}
-                  <div className="space-y-1.5">
-                    <label className="block text-xs font-bold text-slate-500">แนะนำ Sale Page ปลายทาง</label>
-                    <input
-                      type="text"
-                      name="recommended_sale_page"
-                      value={form.recommended_sale_page}
-                      onChange={handleInputChange}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white focus:border-slate-400 focus:outline-none text-xs font-semibold text-blue-750"
-                    />
-                  </div>
-
-                  {/* Recommended Ads Campaign */}
-                  <div className="space-y-1.5">
-                    <label className="block text-xs font-bold text-slate-500">แนะนำ Ads Audience Campaign</label>
-                    <input
-                      type="text"
-                      name="recommended_ads_campaign"
-                      value={form.recommended_ads_campaign}
-                      onChange={handleInputChange}
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white focus:border-slate-400 focus:outline-none text-xs font-semibold"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  {/* Tags input */}
-                  <div className="space-y-1.5 md:col-span-2">
-                    <label className="block text-xs font-bold text-slate-500">Tags (คั่นด้วยเครื่องหมายจุลภาค ,)</label>
-                    <input
-                      type="text"
-                      name="tagsInput"
-                      value={form.tagsInput}
-                      onChange={handleInputChange}
-                      placeholder="เช่น ได้เงินแสน, เรื่องงาน, แหวนมงคล"
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white focus:border-slate-400 focus:outline-none text-xs"
-                    />
-                  </div>
-
-                  {/* Sentiment Emotion */}
-                  <div className="space-y-1.5">
-                    <label className="block text-xs font-bold text-slate-500">Emotion (อารมณ์ความรู้สึก)</label>
-                    <input
-                      type="text"
-                      name="emotion"
-                      value={form.emotion}
-                      onChange={handleInputChange}
-                      placeholder="เช่น Surprise / Joy"
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white focus:border-slate-400 focus:outline-none text-xs font-bold"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* Linked products checkboxes */}
-              <div className="space-y-3">
-                <label className="block text-xs font-bold text-slate-650">เชื่อมโยงรีวิวนี้กับสินค้าในแบรนด์</label>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                  {products.map(p => (
-                    <button
-                      key={p.id}
-                      type="button"
-                      onClick={() => toggleLinkedProduct(p.id)}
-                      className={`p-3 rounded-lg border text-left text-xs transition-all flex items-center justify-between ${
-                        linkedProductIds.includes(p.id)
-                          ? "border-slate-800 bg-slate-50 font-bold"
-                          : "border-slate-200 hover:border-slate-350"
-                      }`}
-                    >
-                      <div>
-                        <div>{p.name_th}</div>
-                        <div className="text-[10px] text-slate-450 font-normal">{p.name}</div>
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  
+                  {/* Section A: Customer Info */}
+                  <div className="space-y-4">
+                    <h3 className="text-xs font-bold uppercase text-slate-500 tracking-wider">A. ข้อมูลลูกค้าและคะแนน</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      <div className="space-y-1.5">
+                        <label className="block text-xs font-bold text-slate-600">ชื่อลูกค้า/นามแฝง *</label>
+                        <input
+                          type="text"
+                          required
+                          name="client_name"
+                          value={form.client_name}
+                          onChange={handleInputChange}
+                          placeholder="เช่น คุณธนกร ส."
+                          className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs"
+                        />
                       </div>
-                      {linkedProductIds.includes(p.id) && (
-                        <CheckCircle className="w-4 h-4 text-slate-800 flex-shrink-0" />
-                      )}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Multi-media File Upload section */}
-              <div className="space-y-3">
-                <label className="block text-xs font-bold text-slate-650">รูปภาพและวิดีโอประกอบรีวิว</label>
-                
-                {/* Upload drag drop box */}
-                <div className="border-2 border-dashed border-slate-200 rounded-xl p-6 hover:border-slate-400 transition-colors bg-slate-50 text-center relative">
-                  <input
-                    type="file"
-                    multiple
-                    accept="image/*,video/*"
-                    onChange={handleMediaUpload}
-                    disabled={uploading}
-                    className="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
-                  />
-                  <div className="space-y-2">
-                    <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-650 mx-auto">
-                      <Upload className="w-5 h-5" />
+                      <div className="space-y-1.5">
+                        <label className="block text-xs font-bold text-slate-600">ราศี (Zodiac Sign)</label>
+                        <select
+                          name="client_zodiac"
+                          value={form.client_zodiac}
+                          onChange={handleInputChange}
+                          className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs"
+                        >
+                          <option value="">เลือกราศี...</option>
+                          {Object.keys(ZODIAC_TH).map(sign => (
+                            <option key={sign} value={sign}>ราศี{ZODIAC_TH[sign]}</option>
+                          ))}
+                        </select>
+                      </div>
+                      <div className="space-y-1.5">
+                        <label className="block text-xs font-bold text-slate-600">ธาตุเสริมดวงชะตา (Element)</label>
+                        <select
+                          name="client_element"
+                          value={form.client_element}
+                          onChange={handleInputChange}
+                          className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs"
+                        >
+                          <option value="">เลือกธาตุ...</option>
+                          {Object.keys(ELEMENT_TH).map(el => (
+                            <option key={el} value={el}>ธาตุ{ELEMENT_TH[el]}</option>
+                          ))}
+                        </select>
+                      </div>
                     </div>
-                    <div className="text-xs font-bold text-slate-750">คลิกเพื่อเลือกไฟล์ หรือ ลากวางที่นี่</div>
-                    <div className="text-[10px] text-slate-400">รูปภาพ PNG, JPG หรือ วิดีโอ MP4 อัปโหลดตรงเข้า Cloudflare R2</div>
-                  </div>
-                </div>
 
-                {/* Uploading loading spinner */}
-                {uploading && (
-                  <div className="flex items-center justify-center gap-2 text-xs text-slate-500 font-serif italic py-2">
-                    <Sparkles className="w-4 h-4 animate-spin text-slate-400" />
-                    กำลังอัปโหลดไฟล์สื่อประทับไปยัง R2...
+                    <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                      <div className="md:col-span-3 space-y-1.5">
+                        <label className="block text-xs font-bold text-slate-600">หัวข้อแอดมินกรอกสั้นๆ (ใช้ภายในระบบ) *</label>
+                        <input
+                          type="text"
+                          required
+                          name="title"
+                          value={form.title}
+                          onChange={handleInputChange}
+                          placeholder="เช่น ยังไม่ทันได้ของแต่การงานพุ่งทันที"
+                          className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs"
+                        />
+                      </div>
+                      <div className="space-y-1.5">
+                        <label className="block text-xs font-bold text-slate-600">คะแนนประทับใจ *</label>
+                        <select
+                          name="rating"
+                          value={form.rating}
+                          onChange={handleInputChange}
+                          className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-bold"
+                        >
+                          <option value="5">5 ดาว (ดีเยี่ยม)</option>
+                          <option value="4">4 ดาว (ดีมาก)</option>
+                          <option value="3">3 ดาว (ปานกลาง)</option>
+                        </select>
+                      </div>
+                    </div>
                   </div>
-                )}
 
-                {/* Uploaded media previews */}
-                {mediaList.length > 0 && (
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-3">
-                    {mediaList.map((med, idx) => (
-                      <div key={idx} className="relative aspect-video rounded-lg overflow-hidden border border-slate-200 bg-black group">
-                        {med.media_type === "video" ? (
-                          <video src={med.url} className="w-full h-full object-cover" muted />
-                        ) : (
-                          <img src={med.url} alt="Uploaded attachment" className="w-full h-full object-cover" />
-                        )}
+                  {/* Section B: Original Conversation Upload */}
+                  <div className="space-y-4 pt-4 border-t border-slate-100">
+                    <h3 className="text-xs font-bold uppercase text-slate-500 tracking-wider">B. แชทและหลักฐานการสนทนาต้นฉบับ</h3>
+                    
+                    <div className="space-y-2">
+                      <div className="flex justify-between items-center">
+                        <label className="block text-xs font-bold text-slate-600">เนื้อหารีวิวต้นฉบับ (ข้อความคุยแชท) *</label>
                         <button
                           type="button"
-                          onClick={() => removeMedia(idx)}
-                          className="absolute top-1.5 right-1.5 p-1 bg-red-650 text-white rounded-full opacity-80 hover:opacity-100 transition-all hover:scale-105"
-                          title="ลบรูปนี้"
+                          onClick={runAiClassification}
+                          disabled={classifying || !form.content}
+                          className="px-3 py-1 bg-slate-900 text-cream-50 text-[10px] font-bold uppercase tracking-wider rounded-full hover:bg-slate-800 transition-colors flex items-center gap-1 shadow-warm-xs disabled:opacity-50"
                         >
-                          <Trash className="w-3.5 h-3.5" />
+                          {classifying ? (
+                            <>
+                              <Sparkles className="w-3 animate-spin" />
+                              AI กำลังจัดหมวดหมู่และสกัดคำ...
+                            </>
+                          ) : (
+                            <>
+                              <Sparkles className="w-3" />
+                              เรียกใช้ AI Auto-Extract & Classify ✦
+                            </>
+                          )}
                         </button>
-                        <span className="absolute bottom-1 right-1 bg-black/60 text-white text-[9px] px-1.5 py-0.5 rounded-sm">
-                          Index {idx}
+                      </div>
+                      <textarea
+                        required
+                        rows={5}
+                        name="content"
+                        value={form.content}
+                        onChange={handleInputChange}
+                        placeholder="วางบทสนทนาแชท หรือข้อความเล่าเรื่องของลูกค้าที่แคปเจอร์มาเพื่อแปลงเป็นรีวิวการ์ด..."
+                        className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-sans leading-relaxed"
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {/* Messenger/LINE Main Screenshot Upload */}
+                      <div className="space-y-2">
+                        <label className="block text-xs font-bold text-slate-600">ภาพแชทหลักฐาน (Messenger/LINE Screenshot)</label>
+                        <div className="border border-dashed border-slate-200 rounded-lg p-4 bg-slate-50 hover:bg-slate-100 transition-colors relative flex flex-col items-center justify-center min-h-[110px]">
+                          <input
+                            type="file"
+                            accept="image/*"
+                            onChange={handleScreenshotUpload}
+                            disabled={uploadingScreenshot}
+                            className="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
+                          />
+                          <div className="text-center space-y-1.5">
+                            <Upload className="w-4 h-4 text-slate-500 mx-auto" />
+                            <div className="text-[11px] font-bold text-slate-700">อัปโหลดหลักฐานรูปแชทหลัก</div>
+                            <div className="text-[9px] text-slate-400">รูปภาพแคปหน้าจอที่จะถูกแสดงแบบพับพิกัด</div>
+                          </div>
+                        </div>
+                        {uploadingScreenshot && (
+                          <div className="text-[10px] text-slate-500 italic flex items-center gap-1">
+                            <Sparkles className="w-3 h-3 animate-spin text-slate-400" />
+                            กำลังส่งภาพขึ้นเก็บ R2 Cloudflare...
+                          </div>
+                        )}
+                        {form.original_screenshot_url && (
+                          <div className="flex items-center gap-2 border border-slate-200 p-2 rounded bg-slate-50 mt-1">
+                            <img src={form.original_screenshot_url} className="w-12 h-12 object-cover rounded border" alt="Evidence chat" />
+                            <div className="flex-1 min-w-0">
+                              <div className="text-[9px] text-slate-400 truncate">Screenshot อัปโหลดสำเร็จ</div>
+                              <div className="text-[10px] text-emerald-600 font-semibold truncate">{form.original_screenshot_url}</div>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => setForm(prev => ({ ...prev, original_screenshot_url: "" }))}
+                              className="text-xs text-red-500 hover:text-red-700 font-bold px-1.5"
+                            >
+                              ลบ
+                            </button>
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Additional Media Upload */}
+                      <div className="space-y-2">
+                        <label className="block text-xs font-bold text-slate-600">รูปถ่ายประกอบอื่นๆ (ถ้ามี)</label>
+                        <div className="border border-dashed border-slate-200 rounded-lg p-4 bg-slate-50 hover:bg-slate-100 transition-colors relative flex flex-col items-center justify-center min-h-[110px]">
+                          <input
+                            type="file"
+                            multiple
+                            accept="image/*,video/*"
+                            onChange={handleMediaUpload}
+                            disabled={uploading}
+                            className="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
+                          />
+                          <div className="text-center space-y-1.5">
+                            <Upload className="w-4 h-4 text-slate-500 mx-auto" />
+                            <div className="text-[11px] font-bold text-slate-700">อัปโหลดแกลเลอรีรูปสินค้าจริง</div>
+                            <div className="text-[9px] text-slate-400">รูปถ่ายส่งของ หรือภาพแหวนที่ลูกค้าสวมใส่</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Previews of mediaList */}
+                    {mediaList.length > 0 && (
+                      <div className="grid grid-cols-4 gap-2 pt-2">
+                        {mediaList.map((med, idx) => (
+                          <div key={idx} className="relative aspect-video rounded border bg-black group overflow-hidden">
+                            {med.media_type === "video" ? (
+                              <video src={med.url} className="w-full h-full object-cover" muted />
+                            ) : (
+                              <img src={med.url} alt="Gallery item" className="w-full h-full object-cover" />
+                            )}
+                            <button
+                              type="button"
+                              onClick={() => removeMedia(idx)}
+                              className="absolute top-1 right-1 p-0.5 bg-red-500 text-white rounded-full hover:bg-red-650 opacity-80 hover:opacity-100 transition-all"
+                            >
+                              <Trash className="w-3 h-3" />
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Section C: AI Generated Text & Extractions */}
+                  <div className="space-y-4 pt-4 border-t border-slate-100">
+                    <div className="flex justify-between items-center">
+                      <h3 className="text-xs font-bold uppercase text-slate-500 tracking-wider">C. ผลลัพธ์และข้อความการ์ดที่ AI สร้าง</h3>
+                      <span className="text-[9px] bg-slate-100 px-2 py-0.5 rounded text-slate-650 font-bold uppercase">Taxonomy v2.0</span>
+                    </div>
+
+                    <div className="space-y-3">
+                      <div className="space-y-1.5">
+                        <label className="block text-xs font-bold text-slate-600">AI Generated Headline (พาดหัวการ์ดสะกดจิต) *</label>
+                        <input
+                          type="text"
+                          required
+                          name="ai_headline"
+                          value={form.ai_headline}
+                          onChange={handleInputChange}
+                          placeholder="เช่น ปิดการขายที่ดินภายใน 5 วัน กำไร 2 แสนบาท"
+                          className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-900"
+                        />
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <div className="flex justify-between items-center">
+                          <label className="block text-xs font-bold text-slate-600">AI Summary (สรุปรีวิวย่อ - สูงสุด 70 คำ) *</label>
+                          <span className={`text-[10px] font-semibold ${
+                            (form.ai_summary || "").split(/\s+/).length > 70 ? "text-red-500" : "text-slate-400"
+                          }`}>
+                            ประมาณ {(form.ai_summary || "").length} อักษร / {(form.ai_summary || "").split(/\s+/).filter(Boolean).length} คำ
+                          </span>
+                        </div>
+                        <textarea
+                          required
+                          rows={3}
+                          name="ai_summary"
+                          value={form.ai_summary}
+                          onChange={handleInputChange}
+                          placeholder="เขียนสรุปใจความกระชับไม่เกิน 70 คำ..."
+                          className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs leading-relaxed"
+                        />
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label className="block text-xs font-bold text-slate-600">Key Results Tags (ผลสำเร็จหลัก คั่นด้วยจุลภาค ,) *</label>
+                        <input
+                          type="text"
+                          required
+                          name="keyResultsInput"
+                          value={form.keyResultsInput}
+                          onChange={handleInputChange}
+                          placeholder="เช่น ✓ ขายที่ดินสำเร็จ, ✓ กำไร 200,000 บาท, ✓ ได้เงินแสน"
+                          className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="bg-slate-50 p-4 rounded-lg border border-slate-150 grid grid-cols-1 md:grid-cols-3 gap-4">
+                      <div className="space-y-1.5">
+                        <label className="block text-[10px] font-bold text-slate-500 uppercase">เงินที่ได้รับ (Amount)</label>
+                        <input
+                          type="text"
+                          name="money_amount"
+                          value={form.money_amount}
+                          onChange={handleInputChange}
+                          placeholder="เช่น 200,000 บาท"
+                          className="w-full px-2.5 py-1.5 rounded border border-slate-200 text-xs bg-white"
+                        />
+                      </div>
+                      <div className="space-y-1.5">
+                        <label className="block text-[10px] font-bold text-slate-500 uppercase">ระยะเวลา (Timeline)</label>
+                        <input
+                          type="text"
+                          name="timeline"
+                          value={form.timeline}
+                          onChange={handleInputChange}
+                          placeholder="เช่น 5 วัน"
+                          className="w-full px-2.5 py-1.5 rounded border border-slate-200 text-xs bg-white"
+                        />
+                      </div>
+                      <div className="space-y-1.5">
+                        <label className="block text-[10px] font-bold text-slate-500 uppercase">สถานที่ (Location)</label>
+                        <input
+                          type="text"
+                          name="location"
+                          value={form.location}
+                          onChange={handleInputChange}
+                          placeholder="เช่น เชียงใหม่"
+                          className="w-full px-2.5 py-1.5 rounded border border-slate-200 text-xs bg-white"
+                        />
+                      </div>
+                      <div className="space-y-1.5">
+                        <label className="block text-[10px] font-bold text-slate-500 uppercase">ประเภทธุรกิจ (Business Type)</label>
+                        <input
+                          type="text"
+                          name="business_type"
+                          value={form.business_type}
+                          onChange={handleInputChange}
+                          placeholder="เช่น ค้าขายที่ดิน"
+                          className="w-full px-2.5 py-1.5 rounded border border-slate-200 text-xs bg-white"
+                        />
+                      </div>
+                      <div className="space-y-1.5">
+                        <label className="block text-[10px] font-bold text-slate-500 uppercase">สินค้าที่กล่าวถึง (Product Mention)</label>
+                        <input
+                          type="text"
+                          name="product_mention"
+                          value={form.product_mention}
+                          onChange={handleInputChange}
+                          placeholder="เช่น แหวนพญานาค"
+                          className="w-full px-2.5 py-1.5 rounded border border-slate-200 text-xs bg-white"
+                        />
+                      </div>
+                      <div className="space-y-1.5">
+                        <label className="block text-[10px] font-bold text-slate-500 uppercase">สิ่งศักดิ์สิทธิ์ที่อ้างอิง (Prayer)</label>
+                        <input
+                          type="text"
+                          name="prayer_mention"
+                          value={form.prayer_mention}
+                          onChange={handleInputChange}
+                          placeholder="เช่น พญาศรีสัตตฯ"
+                          className="w-full px-2.5 py-1.5 rounded border border-slate-200 text-xs bg-white"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      <div className="space-y-1.5">
+                        <label className="block text-xs font-bold text-slate-600">หมวดหมู่ย่อย (Sub Category Slug)</label>
+                        <select
+                          name="sub_category"
+                          value={form.sub_category}
+                          onChange={handleInputChange}
+                          className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-semibold"
+                        >
+                          {REVIEW_SUBCATEGORIES.map(s => (
+                            <option key={s.slug} value={s.slug}>{s.name} ({s.slug})</option>
+                          ))}
+                        </select>
+                      </div>
+                      <div className="space-y-1.5">
+                        <label className="block text-xs font-bold text-slate-600">หมวดหมู่หลัก (Primary Category)</label>
+                        <input
+                          type="text"
+                          readOnly
+                          name="primary_category"
+                          value={form.primary_category}
+                          className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-100 text-slate-500 text-xs font-bold"
+                        />
+                      </div>
+                      <div className="space-y-1.5">
+                        <label className="block text-xs font-bold text-slate-600">แคมเปญโฆษณา (Recommended Ads)</label>
+                        <input
+                          type="text"
+                          name="recommended_ads_campaign"
+                          value={form.recommended_ads_campaign}
+                          onChange={handleInputChange}
+                          className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-1.5">
+                        <label className="block text-xs font-bold text-slate-650">ลิงก์แนะนำสินค้า (Recommended Sale Page)</label>
+                        <input
+                          type="text"
+                          name="recommended_sale_page"
+                          value={form.recommended_sale_page}
+                          onChange={handleInputChange}
+                          className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-blue-700"
+                        />
+                      </div>
+                      <div className="space-y-1.5">
+                        <label className="block text-xs font-bold text-slate-650">ผลสำเร็จแบบย่อย (Highlights - คั่นด้วยจุลภาค)</label>
+                        <input
+                          type="text"
+                          name="highlightsInput"
+                          value={form.highlightsInput}
+                          onChange={handleInputChange}
+                          placeholder="เช่น 200000, 5วัน, ขายที่ดิน"
+                          className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Section D: SEO & Meta settings */}
+                  <div className="space-y-4 pt-4 border-t border-slate-100">
+                    <h3 className="text-xs font-bold uppercase text-slate-500 tracking-wider">D. การตั้งค่า SEO & Search Snippet</h3>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      <div className="space-y-1.5 md:col-span-2">
+                        <label className="block text-xs font-bold text-slate-600">SEO URL Slug (มิตรต่อ URL) *</label>
+                        <input
+                          type="text"
+                          required
+                          name="slug"
+                          value={form.slug}
+                          onChange={handleInputChange}
+                          placeholder="เช่น sell-land-fast-200k"
+                          className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-mono"
+                        />
+                      </div>
+                      <div className="space-y-1.5">
+                        <label className="block text-xs font-bold text-slate-600">SEO Score *</label>
+                        <input
+                          type="number"
+                          required
+                          name="seo_score"
+                          value={form.seo_score}
+                          onChange={handleInputChange}
+                          className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-bold"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="space-y-3">
+                      <div className="space-y-1.5">
+                        <label className="block text-xs font-bold text-slate-600">SEO Meta Title *</label>
+                        <input
+                          type="text"
+                          required
+                          name="seo_title"
+                          value={form.seo_title}
+                          onChange={handleInputChange}
+                          placeholder="หัวข้อสำหรับแสดงผลบน Google Search"
+                          className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs font-semibold"
+                        />
+                      </div>
+                      <div className="space-y-1.5">
+                        <label className="block text-xs font-bold text-slate-600">SEO Meta Description *</label>
+                        <textarea
+                          rows={2}
+                          required
+                          name="seo_description"
+                          value={form.seo_description}
+                          onChange={handleInputChange}
+                          placeholder="คำอธิบายสำหรับแสดงผลบน Google Search..."
+                          className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs leading-relaxed"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      <div className="space-y-1.5 md:col-span-2">
+                        <label className="block text-xs font-bold text-slate-600">Keywords (คั่นด้วยจุลภาค)</label>
+                        <input
+                          type="text"
+                          name="tagsInput"
+                          value={form.tagsInput}
+                          onChange={handleInputChange}
+                          placeholder="คีย์เวิร์ดสำหรับระบบสถิติ"
+                          className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs"
+                        />
+                      </div>
+                      <div className="space-y-1.5">
+                        <label className="block text-xs font-bold text-slate-600">Emotion & Intent</label>
+                        <div className="flex gap-2">
+                          <input
+                            type="text"
+                            name="emotion"
+                            value={form.emotion}
+                            onChange={handleInputChange}
+                            placeholder="Emotion"
+                            className="w-1/2 px-3 py-2 rounded-lg border border-slate-200 text-xs"
+                          />
+                          <input
+                            type="text"
+                            name="intent"
+                            value={form.intent}
+                            onChange={handleInputChange}
+                            placeholder="Intent"
+                            className="w-1/2 px-3 py-2 rounded-lg border border-slate-200 text-xs"
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-1.5">
+                        <label className="block text-[10px] font-bold text-slate-500 uppercase">JSON-LD Schema</label>
+                        <textarea
+                          rows={4}
+                          name="json_ld"
+                          value={form.json_ld}
+                          onChange={handleInputChange}
+                          className="w-full px-3 py-2 rounded-lg border border-slate-200 text-[10px] font-mono leading-relaxed"
+                        />
+                      </div>
+                      <div className="space-y-1.5">
+                        <label className="block text-[10px] font-bold text-slate-500 uppercase">FAQ Schema Array</label>
+                        <textarea
+                          rows={4}
+                          name="faq_schema"
+                          value={form.faq_schema}
+                          onChange={handleInputChange}
+                          className="w-full px-3 py-2 rounded-lg border border-slate-200 text-[10px] font-mono leading-relaxed"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Section E: Linked Product Connection */}
+                  <div className="space-y-4 pt-4 border-t border-slate-100">
+                    <h3 className="text-xs font-bold uppercase text-slate-500 tracking-wider">E. การเชื่อมโยงสินค้า</h3>
+                    <div className="space-y-2">
+                      <label className="block text-xs font-bold text-slate-600">เชื่อมโยงกับสินค้าแบรนด์ Migijames</label>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                        {products.map(p => (
+                          <button
+                            key={p.id}
+                            type="button"
+                            onClick={() => toggleLinkedProduct(p.id)}
+                            className={`p-2.5 rounded-lg border text-left text-xs transition-all flex items-center justify-between ${
+                              linkedProductIds.includes(p.id)
+                                ? "border-slate-800 bg-slate-50 font-bold"
+                                : "border-slate-200 hover:border-slate-300"
+                            }`}
+                          >
+                            <div className="min-w-0">
+                              <div className="truncate">{p.name_th}</div>
+                              <div className="text-[10px] text-slate-400 truncate">{p.name} · ฿{Number(p.price).toLocaleString()}</div>
+                            </div>
+                            {linkedProductIds.includes(p.id) && (
+                              <CheckCircle className="w-4 h-4 text-slate-800 flex-shrink-0" />
+                            )}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Section F: Features Toggles */}
+                  <div className="space-y-3 pt-4 border-t border-slate-100">
+                    <h3 className="text-xs font-bold uppercase text-slate-500 tracking-wider">F. การตั้งค่าแสดงผลพิเศษ</h3>
+                    <div className="flex flex-wrap gap-6 text-xs font-semibold">
+                      <label className="flex items-center gap-2 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          name="is_featured"
+                          checked={form.is_featured}
+                          onChange={handleInputChange}
+                          className="w-4 h-4 rounded border-slate-300 text-slate-900 focus:ring-slate-900"
+                        />
+                        <span>ปักหมุดรีวิวแนะนำพิเศษ (Featured Review)</span>
+                      </label>
+                      <label className="flex items-center gap-2 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          name="is_verified"
+                          checked={form.is_verified}
+                          onChange={handleInputChange}
+                          className="w-4 h-4 rounded border-slate-300 text-slate-900 focus:ring-slate-900"
+                        />
+                        <span>ลูกค้าผ่านการยืนยันตัวตนแล้ว (Verified Customer)</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  {/* Buttons */}
+                  <div className="border-t pt-6 flex justify-end gap-3">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        resetForm();
+                        setActiveTab("list");
+                      }}
+                      className="px-6 py-2.5 border border-slate-200 rounded-lg text-xs font-semibold text-slate-500 hover:bg-slate-50"
+                    >
+                      ยกเลิก
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={submitting}
+                      className="px-8 py-2.5 bg-slate-950 text-cream-50 rounded-lg text-xs font-semibold hover:bg-slate-800 transition-colors shadow-md flex items-center justify-center gap-1.5 disabled:opacity-50"
+                    >
+                      {submitting ? (
+                        <>
+                          <Sparkles className="w-3.5 h-3.5 animate-spin" />
+                          กำลังประมวลผลเซฟข้อมูล...
+                        </>
+                      ) : (
+                        <>
+                          บันทึกการเปลี่ยนแปลงและอัปโหลด ✦
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </form>
+              </div>
+
+              {/* RIGHT COLUMN: Live Premium Review Card Preview (col-span-5) */}
+              <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
+                
+                {/* 1. Review Card Render Box */}
+                <div className="bg-slate-900 p-2 rounded-2xl shadow-xl border border-slate-800">
+                  <div className="bg-[#FAF8F5] border border-[#EBE7DF] rounded-xl p-8 space-y-6 relative overflow-hidden font-sans">
+                    {/* Soft background aura */}
+                    <div className="absolute top-0 right-0 w-44 h-44 bg-[#EFECE6]/40 rounded-full blur-[40px] pointer-events-none" />
+                    
+                    {/* Header: Badges & Verified Label */}
+                    <div className="flex justify-between items-center relative z-10">
+                      <div className="flex gap-2">
+                        {form.is_featured && (
+                          <span className="bg-[#D4AF37] text-white text-[8px] tracking-[0.2em] font-bold uppercase px-2 py-0.5 rounded-sm shadow-sm flex items-center gap-0.5">
+                            ✦ Featured
+                          </span>
+                        )}
+                        <span className="bg-[#EBE7DF] text-[#7A6E58] text-[8px] tracking-[0.2em] font-bold uppercase px-2 py-0.5 rounded-sm">
+                          {form.sub_category.toUpperCase()}
                         </span>
                       </div>
-                    ))}
+                      
+                      {form.is_verified && (
+                        <div className="flex items-center gap-1 text-[#8C7A5C] text-[9px] font-bold tracking-wider uppercase">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                          Verified Customer
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Star ratings */}
+                    <div className="flex text-amber-500 gap-0.5 relative z-10">
+                      {Array.from({ length: form.rating }).map((_, i) => (
+                        <Star key={i} className="w-3.5 h-3.5 fill-current" />
+                      ))}
+                    </div>
+
+                    {/* AI Generated Headline */}
+                    <h3 className="font-serif text-xl md:text-2xl font-light text-[#2C2416] leading-snug tracking-wide relative z-10">
+                      “{form.ai_headline || "พาดหัวสรุปสไตล์ Quiet Luxury ที่มีผลลัพธ์ดึงดูดใจ"}”
+                    </h3>
+
+                    {/* AI Summary */}
+                    <p className="text-xs text-[#5C5240] leading-relaxed italic border-l-2 border-[#D4AF37] pl-3 relative z-10">
+                      {form.ai_summary || "บทสรุปสังเคราะห์จาก AI ประจักษ์พยานความประทับใจความสมปรารถนาของลูกค้า จะปรากฏตรงนี้..."}
+                    </p>
+
+                    {/* Key Results tags */}
+                    <div className="flex flex-wrap gap-1.5 pt-1 relative z-10">
+                      {form.keyResultsInput ? (
+                        form.keyResultsInput.split(",").map((result, idx) => (
+                          <span key={idx} className="bg-[#F0EDE6] border border-[#E4DFD5] text-[#5C5240] text-[10px] font-medium px-2.5 py-1 rounded-sm flex items-center">
+                            {result.trim()}
+                          </span>
+                        ))
+                      ) : (
+                        <span className="text-[10px] text-slate-400 italic">ผลสำเร็จป้ายทอง...</span>
+                      )}
+                    </div>
+
+                    {/* Formatted Customer Story */}
+                    <div className="pt-2 border-t border-[#EBE7DF]/80 relative z-10">
+                      <div className="text-[10px] tracking-wider font-bold text-[#A8987E] uppercase mb-1.5">Original Voice จากลูกค้า</div>
+                      <p className="text-xs text-[#6E6350] leading-relaxed whitespace-pre-line font-sans">
+                        {form.content || "ข้อความเล่าเรื่องราวความรู้สึกและผลสำเร็จฉบับเต็มของลูกค้าจริง..."}
+                      </p>
+                    </div>
+
+                    {/* Collapsible Evidence Screen Mockup */}
+                    {form.original_screenshot_url && (
+                      <div className="border border-[#E4DFD5] rounded-lg bg-[#FAF8F5] overflow-hidden">
+                        <div className="flex items-center justify-between px-3 py-2 bg-[#EBE7DF]/30 text-[#5C5240] text-[10px] font-bold">
+                          <span>ดูบทสนทนาต้นฉบับ (Original Chat)</span>
+                          <span className="text-[9px] bg-[#FAF8F5] px-1.5 py-0.5 rounded border border-[#EBE7DF] text-slate-500">Collapsed</span>
+                        </div>
+                        <div className="p-2 border-t border-[#E4DFD5]/50 bg-[#FAF8F5]">
+                          <img src={form.original_screenshot_url} className="w-full max-h-[160px] object-cover rounded opacity-80" alt="evidence screenshot" />
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Recommended Product Box */}
+                    <div className="bg-white border border-[#EBE7DF] rounded-lg p-3 flex gap-3 shadow-warm-xs relative z-10">
+                      <div className="w-12 h-12 rounded bg-[#FAF8F5] border border-[#EBE7DF] flex items-center justify-center flex-shrink-0 overflow-hidden">
+                        <div className="w-7 h-7 rounded-full bg-[#EBE7DF]/40" />
+                      </div>
+                      <div className="flex-1 min-w-0 flex flex-col justify-between">
+                        <div>
+                          <div className="text-[9px] font-bold text-[#A8987E] uppercase tracking-wider">พลังงานที่สอดคล้อง</div>
+                          <div className="text-xs font-bold text-[#2C2416] truncate">
+                            {linkedProductIds.length > 0 && products.length > 0
+                              ? products.find(p => p.id === linkedProductIds[0])?.name_th || "วงเงินเพชรพญานาค"
+                              : "วงเงินเพชรพญานาค"
+                            }
+                          </div>
+                        </div>
+                        <div className="flex justify-between items-center mt-1">
+                          <span className="text-[10px] font-serif font-bold text-[#8C7A5C]">
+                            {linkedProductIds.length > 0 && products.length > 0
+                              ? "฿" + Number(products.find(p => p.id === linkedProductIds[0])?.price || 38900).toLocaleString()
+                              : "฿38,900"
+                            }
+                          </span>
+                          <span className="text-[8px] font-bold uppercase tracking-wider text-[#A8987E] hover:underline">
+                            View Product ✦
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Card Footer: Client Credentials */}
+                    <div className="border-t border-[#EBE7DF]/80 pt-4 flex justify-between items-end relative z-10">
+                      <div>
+                        <div className="font-bold text-xs text-[#2C2416]">{form.client_name || "ลูกค้าคุณผู้หญิง S."}</div>
+                        <div className="text-[10px] text-[#A8987E] mt-0.5 font-medium">
+                          {form.client_zodiac ? `ราศี${ZODIAC_TH[form.client_zodiac]}` : "ราศี -"} · {form.client_element ? `ธาตุ${ELEMENT_TH[form.client_element]}` : "ธาตุ -"}
+                        </div>
+                      </div>
+                      
+                      <div className="flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
+                        <span className="text-[8px] font-bold uppercase tracking-widest text-[#7A6E58]">Migijames Brand</span>
+                      </div>
+                    </div>
                   </div>
-                )}
+                </div>
+
+                {/* 2. Google Search Snippet Preview */}
+                <div className="bg-white p-5 border border-slate-200 rounded-xl shadow-sm space-y-3 font-sans">
+                  <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider">จำลองการแสดงผลบน Google (SEO Preview)</h4>
+                  <div className="space-y-1">
+                    <div className="text-xs text-slate-600 truncate font-mono">https://migijames.com/reviews/{form.slug || "sell-land-fast-200k"}</div>
+                    <div className="text-base text-blue-800 hover:underline truncate font-semibold leading-snug cursor-pointer">
+                      {form.seo_title || `${form.ai_headline || "รีวิวผลลัพธ์"} | MigiJames`}
+                    </div>
+                    <p className="text-xs text-slate-600 leading-relaxed line-clamp-2">
+                      {form.seo_description || "สรุปเรื่องราวแชทความประทับใจของลูกค้าจริง ที่นี่..."}
+                    </p>
+                  </div>
+                </div>
+
               </div>
 
-              {/* Form Buttons */}
-              <div className="border-t pt-6 flex justify-end gap-3">
-                <button
-                  type="button"
-                  onClick={() => {
-                    resetForm();
-                    setActiveTab("list");
-                  }}
-                  className="px-6 py-2.5 border border-slate-200 rounded-lg text-xs font-semibold text-slate-500 hover:bg-slate-50"
-                >
-                  ยกเลิก
-                </button>
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="px-8 py-2.5 bg-slate-800 text-cream-50 rounded-lg text-xs font-semibold hover:bg-slate-750 transition-colors shadow-md flex items-center justify-center gap-1.5 disabled:opacity-50"
-                >
-                  {submitting ? (
-                    <>
-                      <Sparkles className="w-3.5 h-3.5 animate-spin" />
-                      กำลังบันทึกข้อมูล...
-                    </>
-                  ) : (
-                    <>
-                      บันทึกข้อมูลรีวิว ✦
-                    </>
-                  )}
-                </button>
-              </div>
-
-            </form>
+            </div>
           </div>
         )}
 

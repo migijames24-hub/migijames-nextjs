@@ -25,10 +25,7 @@ export async function POST(req: NextRequest) {
       .limit(30);
 
     const productsListStr = (products || [])
-      .map(p => `- ID: ${p.id}, Name: ${p.name_th} (${p.name}), Slug: ${p.slug}`)
-      .join("\n");
-
-    const systemPrompt = `You are a branding analyst and spiritual strategist for MigiJames (Sacred Alchemical Jewelry).
+    const systemPrompt = `You are a branding analyst, SEO engineer, and spiritual strategist for MigiJames (Sacred Alchemical Jewelry).
 Analyze this customer review text and map it into the Migijames Review Taxonomy v2.0.
 
 Review Text to analyze:
@@ -109,16 +106,26 @@ Recommend Sale Page (recommended_sale_page):
 Recommend Ads Campaign (recommended_ads_campaign):
 - Suggest a creative Meta campaign, e.g. "Wealth Campaign", "Investor Campaign", "Love Campaign", "Spiritual Stories Campaign", "Diamond Luxury Campaign", etc.
 
-Determine:
-1. primary_category (must be one of the 7 main category slugs: luck, career, love, spiritual, product, service, special)
-2. sub_category (must be one of the 30 subcategory slugs)
-3. tags (array of 3 to 5 relevant Thai keywords like 'เงิน', 'โชคลาภ', 'ปัง', 'ความรัก', 'สุขภาพ')
-4. emotion (e.g. Joy, Surprise, Peace, Gratitude, Love, Trust)
-5. intent (e.g. Wealth, Love, Career, Spiritual, Customer Experience, Quality)
-6. recommended_product_id (match to the ID of the closest product in the list, or null if no match)
-7. recommended_sale_page (from the recommended list above)
-8. recommended_ads_campaign (e.g. "Wealth Campaign", "Spiritual Stories Campaign")
-9. seo_score (estimate a rating from 80 to 100 based on word count and richness of keywords)
+Instructions for AI Generated Sections:
+1. ai_headline: Generate a short, premium, compelling title in Thai (e.g. "ปิดการขายที่ดินภายใน 5 วัน", "หลังได้รับแหวน ลูกค้าติดต่อกลับทันที"). Keep it elegant and impactful. Do not make false claims.
+2. ai_summary: Generate a concise summary in Thai (strictly under 70 words) focused on the customer's success/realization.
+3. key_results: Generate 2-4 highlight achievements as a short list of bullet points starting with '✓' (e.g. ["✓ ขายที่ดินสำเร็จ", "✓ กำไร 200,000 บาท", "✓ ได้เงินหลักแสน"]).
+4. ai_extraction:
+   - money_amount: Extract money numbers, e.g. "200,000 บาท" or "ได้เงินแสน", or null if not found.
+   - timeline: Extract duration, e.g. "5 วัน", "2 ปี", or null if not found.
+   - location: Extract location mention (provinces, e.g., "กรุงเทพ", "เชียงใหม่") or null.
+   - business_type: e.g., "อสังหาริมทรัพย์", "ขายออนไลน์", "พนักงานประจำ", or null.
+   - product_mention: Mention of any Migijames product if found.
+   - prayer_mention: Mentions of spiritual items or deities, e.g., "พระพิฆเนศ", "พญานาค", or null.
+   - result_type: Group into "Wealth", "Love", "Career", "Luck", "Spiritual", "Service", or "Quality".
+   - highlights: Array of important keywords or numbers found (e.g. ["200,000 บาท", "5 วัน", "ได้เงินล้าน"]).
+5. SEO Fields:
+   - seo_title: Compelling title tag, under 60 characters, in Thai (e.g., "รีวิว[พาดหัวรีวิว] | MigiJames Alchemical Jewelry")
+   - seo_description: High-CTR meta description under 150 characters, summarizing the story.
+   - slug: Generate a clean, English-friendly URL slug (e.g., "sell-land-property-success-200k" or "wealthy-flow-naga-ring")
+   - keywords: Array of 5-8 SEO keywords in Thai/English.
+   - json_ld: Build a valid JSON-LD structure matching type "Review" on "Product" (MigiJames Jewelry).
+   - faq_schema: Generate an array of 1-2 FAQ items (question and answer in Thai) derived from this review (e.g. Q: "บูชาแหวนรุ่นใดถึงสมปรารถนา?" A: "ลูกค้ารายนี้แนะนำแหวน...")
 
 Return ONLY a valid JSON object matching the format below. Do not wrap in markdown tags like \`\`\`json.
 {
@@ -130,7 +137,26 @@ Return ONLY a valid JSON object matching the format below. Do not wrap in markdo
   "recommended_product_id": "product_uuid_or_null",
   "recommended_sale_page": "/collections/...",
   "recommended_ads_campaign": "Campaign Name",
-  "seo_score": 95
+  "seo_score": 95,
+  "ai_headline": "พาดหัวสั้นหรูหรา",
+  "ai_summary": "บทสรุปสั้นกระชับไม่เกิน 70 คำ",
+  "key_results": ["✓ ผลลัพธ์ 1", "✓ ผลลัพธ์ 2"],
+  "ai_extraction": {
+    "money_amount": "200,000 บาท",
+    "timeline": "5 วัน",
+    "location": null,
+    "business_type": "อสังหาฯ",
+    "product_mention": null,
+    "prayer_mention": null,
+    "result_type": "Wealth",
+    "highlights": ["200,000 บาท", "5 วัน"]
+  },
+  "seo_title": "SEO Title",
+  "seo_description": "SEO Description",
+  "slug": "seo-friendly-url-slug",
+  "keywords": ["keyword1", "keyword2"],
+  "json_ld": {},
+  "faq_schema": []
 }`;
 
     // Call Gemini API (1.5-flash) using native fetch

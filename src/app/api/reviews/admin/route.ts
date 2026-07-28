@@ -23,6 +23,22 @@ export async function POST(req: NextRequest) {
       recommended_sale_page,
       recommended_ads_campaign,
       seo_score,
+      
+      // New fields
+      ai_headline,
+      ai_summary,
+      key_results,
+      original_screenshot_url,
+      ai_extraction,
+      status,
+      is_featured,
+      is_verified,
+      seo_title,
+      seo_description,
+      slug,
+      json_ld,
+      faq_schema,
+
       media, // Array of { url, media_type, sort_order }
       productIds, // Array of product UUIDs
     } = payload;
@@ -52,6 +68,21 @@ export async function POST(req: NextRequest) {
         recommended_sale_page: recommended_sale_page || null,
         recommended_ads_campaign: recommended_ads_campaign || null,
         seo_score: seo_score || null,
+
+        // New fields
+        ai_headline: ai_headline || null,
+        ai_summary: ai_summary || null,
+        key_results: key_results || [],
+        original_screenshot_url: original_screenshot_url || null,
+        ai_extraction: ai_extraction || {},
+        status: status || "draft",
+        is_featured: is_featured || false,
+        is_verified: is_verified !== undefined ? is_verified : true,
+        seo_title: seo_title || null,
+        seo_description: seo_description || null,
+        slug: slug || null,
+        json_ld: json_ld || {},
+        faq_schema: faq_schema || [],
       })
       .select("*")
       .single();
@@ -123,6 +154,22 @@ export async function PUT(req: NextRequest) {
       recommended_sale_page,
       recommended_ads_campaign,
       seo_score,
+
+      // New fields
+      ai_headline,
+      ai_summary,
+      key_results,
+      original_screenshot_url,
+      ai_extraction,
+      status,
+      is_featured,
+      is_verified,
+      seo_title,
+      seo_description,
+      slug,
+      json_ld,
+      faq_schema,
+
       media,
       productIds,
     } = payload;
@@ -152,6 +199,22 @@ export async function PUT(req: NextRequest) {
         recommended_sale_page: recommended_sale_page || null,
         recommended_ads_campaign: recommended_ads_campaign || null,
         seo_score: seo_score || null,
+
+        // New fields
+        ai_headline: ai_headline || null,
+        ai_summary: ai_summary || null,
+        key_results: key_results || [],
+        original_screenshot_url: original_screenshot_url || null,
+        ai_extraction: ai_extraction || {},
+        status: status || "draft",
+        is_featured: is_featured || false,
+        is_verified: is_verified !== undefined ? is_verified : true,
+        seo_title: seo_title || null,
+        seo_description: seo_description || null,
+        slug: slug || null,
+        json_ld: json_ld || {},
+        faq_schema: faq_schema || [],
+
         updated_at: new Date().toISOString()
       })
       .eq("id", id);

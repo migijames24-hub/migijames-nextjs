@@ -7,6 +7,7 @@
     "build": "next build",
     "pages:build": "npx @cloudflare/next-on-pages",
     "deploy:web": "npm run pages:build && npx wrangler pages deploy .vercel/output/static --project-name migijames-nextjs",
+    "deploy": "npm run deploy:web",
     "start": "next start",
     "lint": "next lint",
     "type-check": "tsc --noEmit"

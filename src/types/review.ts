@@ -90,6 +90,35 @@ export interface Review {
   recommended_sale_page?: string | null;
   recommended_ads_campaign?: string | null;
   seo_score?: number | null;
+  
+  // AI Generated & Extraction Fields
+  ai_headline?: string | null;
+  ai_summary?: string | null;
+  key_results?: string[];
+  original_screenshot_url?: string | null;
+  ai_extraction?: {
+    money_amount?: string | null;
+    timeline?: string | null;
+    location?: string | null;
+    business_type?: string | null;
+    product_mention?: string | null;
+    prayer_mention?: string | null;
+    result_type?: string | null;
+    highlights?: string[];
+  } | null;
+
+  // Workflow Control
+  status?: "draft" | "published";
+  is_featured?: boolean;
+  is_verified?: boolean;
+
+  // SEO & Rich Schema
+  seo_title?: string | null;
+  seo_description?: string | null;
+  slug?: string | null;
+  json_ld?: any;
+  faq_schema?: any;
+
   created_at: string;
   updated_at: string;
 }

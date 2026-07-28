@@ -26,6 +26,25 @@ export async function GET(req: NextRequest) {
       `, { count: "exact" });
 
     // Apply filters
+    const statusParam = searchParams.get("status");
+    const featured = searchParams.get("featured");
+    const slug = searchParams.get("slug");
+
+    // Default to published reviews for public users unless requested otherwise (or 'all' for admin)
+    if (statusParam && statusParam !== "all") {
+      dbQuery = dbQuery.eq("status", statusParam);
+    } else if (!statusParam) {
+      dbQuery = dbQuery.eq("status", "published");
+    }
+
+    if (featured === "true") {
+      dbQuery = dbQuery.eq("is_featured", true);
+    }
+
+    if (slug) {
+      dbQuery = dbQuery.eq("slug", slug);
+    }
+
     if (category) {
       dbQuery = dbQuery.eq("primary_category", category);
     }
@@ -34,7 +53,6 @@ export async function GET(req: NextRequest) {
     }
     if (productId) {
       // For many-to-many, we can filter using pg sql or select then filter.
-      // However, Supabase lets us filter by using JSON path or matching the join table.
       // A simple way to filter by product is querying the review_products join table first.
       const { data: revProducts } = await supabase
         .from("review_products")
@@ -48,8 +66,8 @@ export async function GET(req: NextRequest) {
       dbQuery = dbQuery.contains("tags", [tag]);
     }
     if (query) {
-      // Fulltext search on title or content
-      dbQuery = dbQuery.or(`title.ilike.%${query}%,content.ilike.%${query}%,client_name.ilike.%${query}%`);
+      // Fulltext search on title, content, client_name, ai_headline, or ai_summary
+      dbQuery = dbQuery.or(`title.ilike.%${query}%,content.ilike.%${query}%,client_name.ilike.%${query}%,ai_headline.ilike.%${query}%,ai_summary.ilike.%${query}%`);
     }
 
     // Sorting: default newest

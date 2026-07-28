@@ -33,6 +33,7 @@ export default function ReviewsPage() {
   const [selectedProduct, setSelectedProduct] = useState("");
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
+  const [expandedScreenshots, setExpandedScreenshots] = useState<Record<string, boolean>>({});
 
   // Fetch products for filtering options
   useEffect(() => {
@@ -323,97 +324,163 @@ export default function ReviewsPage() {
                 {reviews.map((r) => {
                   const subCat = REVIEW_SUBCATEGORIES.find(s => s.slug === r.sub_category);
                   const category = REVIEW_CATEGORIES.find(c => c.slug === r.primary_category);
+                  const linkedProduct = r.products && r.products.length > 0 ? r.products[0] : null;
 
                   return (
                     <article
                       key={r.id}
-                      className="bg-white border border-champagne-200/60 rounded-xl p-6 shadow-warm-xs hover:shadow-champagne-sm transition-all duration-300 flex flex-col justify-between"
+                      className="bg-white border border-[#EBE7DF] rounded-3xl p-8 shadow-warm-xs hover:shadow-champagne-sm transition-all duration-300 flex flex-col justify-between relative overflow-hidden group"
                     >
-                      <div className="space-y-4">
+                      {/* Quiet Luxury subtle background gradient hover */}
+                      <div className="absolute top-0 right-0 w-36 h-36 bg-[#FAF7F0] rounded-full blur-[30px] opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
+
+                      <div className="space-y-5 relative z-10">
                         {/* Rating Stars & Category Badge */}
                         <div className="flex justify-between items-center">
-                          <div className="flex text-amber-400">
+                          <div className="flex text-amber-500 gap-0.5">
                             {Array.from({ length: r.rating }).map((_, i) => (
                               <Star key={i} className="w-3.5 h-3.5 fill-current" />
                             ))}
                           </div>
-                          {category && (
-                            <span 
-                              className="text-[9px] uppercase font-bold tracking-widest px-2 py-0.5 rounded-sm"
-                              style={{ backgroundColor: category.color, color: "hsl(43, 90%, 25%)" }}
-                            >
-                              {category.nameEn}
-                            </span>
-                          )}
-                        </div>
-
-                        {/* Title & Body */}
-                        <div>
-                          <h3 className="font-prompt text-base font-semibold text-ink-800 leading-snug mb-2">{r.title}</h3>
-                          <p className="font-sans text-xs text-ink-600 leading-relaxed whitespace-pre-line line-clamp-5">{r.content}</p>
-                        </div>
-
-                        {/* Media Display */}
-                        {r.media && r.media.length > 0 && (
-                          <div className="grid grid-cols-3 gap-2 pt-2">
-                            {r.media.map((med: any) => (
-                              <div key={med.id} className="relative aspect-square rounded-md overflow-hidden bg-cream-100 border border-champagne-100">
-                                {med.media_type === "video" ? (
-                                  <video src={med.url} className="w-full h-full object-cover" muted playsInline />
-                                ) : (
-                                  <img src={med.url} alt="Review attachment" className="w-full h-full object-cover" />
-                                )}
-                              </div>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-
-                      {/* Footer Info & CTA */}
-                      <div className="border-t border-champagne-100 pt-4 mt-6 space-y-4">
-                        <div className="flex justify-between items-end">
-                          <div>
-                            <div className="font-sans text-xs font-bold text-ink-850">{r.client_name}</div>
-                            {r.client_zodiac && (
-                              <div className="font-sans text-[10px] text-ink-500 mt-0.5">
-                                ราศี{ZODIAC_TH[r.client_zodiac] || r.client_zodiac} · ธาตุ{ELEMENT_TH[r.client_element] || r.client_element}
-                              </div>
+                          <div className="flex gap-2 items-center">
+                            {category && (
+                              <span 
+                                className="text-[8px] uppercase tracking-[0.15em] font-bold px-2 py-0.5 rounded-sm"
+                                style={{ backgroundColor: category.color, color: "#6E6350" }}
+                              >
+                                {category.nameEn}
+                              </span>
+                            )}
+                            {r.is_verified !== false && (
+                              <span className="flex items-center gap-1 text-[#8C7A5C] text-[8px] tracking-wider uppercase font-semibold">
+                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                                Verified
+                              </span>
                             )}
                           </div>
-                          
-                          {/* Subcategory Label */}
-                          {subCat && (
-                            <Link 
-                              href={`/reviews/category/${r.sub_category}`}
-                              className="font-sans text-[9px] font-bold text-champagne-700 hover:text-champagne-800 flex items-center gap-0.5"
-                            >
-                              #{subCat.name}
-                              <ChevronRight className="w-2.5 h-2.5" />
-                            </Link>
-                          )}
                         </div>
 
-                        {/* Tags */}
-                        {r.tags && r.tags.length > 0 && (
-                          <div className="flex flex-wrap gap-1.5">
-                            {r.tags.map((t: string) => (
-                              <span key={t} className="bg-cream-50 text-ink-500 text-[9px] px-2 py-0.5 rounded-sm border border-champagne-200/30">
-                                #{t}
+                        {/* AI Generated Headline / Title */}
+                        <div>
+                          <h3 className="font-serif text-lg font-light text-[#2C2416] leading-snug group-hover:text-champagne-750 transition-colors">
+                            <Link href={`/reviews/${r.slug || r.id}`} className="hover:underline">
+                              “{r.ai_headline || r.title}”
+                            </Link>
+                          </h3>
+                        </div>
+
+                        {/* AI Generated Summary (max 70 words) */}
+                        {r.ai_summary && (
+                          <p className="text-[11.5px] text-[#5C5240] leading-relaxed italic border-l border-[#D4AF37] pl-3">
+                            {r.ai_summary}
+                          </p>
+                        )}
+
+                        {/* Key Results highlights */}
+                        {r.key_results && r.key_results.length > 0 && (
+                          <div className="flex flex-wrap gap-1.5 pt-1">
+                            {r.key_results.map((res: string, idx: number) => (
+                              <span key={idx} className="bg-[#FAF8F5] border border-[#EBE7DF] text-[#6E6350] text-[9.5px] font-medium px-2 py-0.5 rounded-sm">
+                                {res}
                               </span>
                             ))}
                           </div>
                         )}
 
-                        {/* CTA Links to Product or Landing Page */}
+                        {/* Original Customer Voice */}
+                        <div className="pt-3 border-t border-champagne-100">
+                          <p className="font-sans text-xs text-[#6E6350] leading-relaxed line-clamp-3 font-light">
+                            {r.content}
+                          </p>
+                        </div>
+
+                        {/* Evidence Collapsible (original Messenger screenshot) */}
+                        {r.original_screenshot_url && (
+                          <div className="border border-[#EBE7DF] rounded-xl overflow-hidden bg-[#FAF8F5]/50 mt-3">
+                            <button
+                              type="button"
+                              onClick={() => setExpandedScreenshots(prev => ({ ...prev, [r.id]: !prev[r.id] }))}
+                              className="w-full flex justify-between items-center px-4 py-2 bg-[#EBE7DF]/30 text-[#6E6350] hover:bg-[#EBE7DF]/40 transition-colors text-[9.5px] font-bold tracking-wider"
+                            >
+                              <span>ดูบทสนทนาต้นฉบับ (Evidence)</span>
+                              <span>{expandedScreenshots[r.id] ? "▲ ซ่อน" : "▼ แสดงแชทหลักฐาน"}</span>
+                            </button>
+                            {expandedScreenshots[r.id] && (
+                              <div className="p-3 border-t border-[#EBE7DF]/60 bg-[#FAF8F5] flex justify-center">
+                                <img
+                                  src={r.original_screenshot_url}
+                                  alt="Original chat conversation evidence"
+                                  className="max-h-[250px] object-contain rounded shadow-xs"
+                                />
+                              </div>
+                            )}
+                          </div>
+                        )}
+
+                        {/* Additional Gallery images */}
+                        {r.media && r.media.length > 0 && (
+                          <div className="grid grid-cols-4 gap-1.5 pt-1">
+                            {r.media.slice(0, 4).map((med: any) => (
+                              <div key={med.id} className="relative aspect-square rounded overflow-hidden bg-cream-50 border border-champagne-200/40">
+                                <img src={med.url} alt="Review attachment photo" className="w-full h-full object-cover" />
+                              </div>
+                            ))}
+                          </div>
+                        )}
+
+                        {/* Related Product Connection */}
+                        {linkedProduct && (
+                          <div className="bg-[#FAF8F5] border border-[#EBE7DF] rounded-xl p-3 flex gap-3 mt-4">
+                            <div className="w-10 h-10 rounded bg-white border border-[#EBE7DF]/60 flex items-center justify-center flex-shrink-0 overflow-hidden text-[9px] text-[#A8987E]">
+                              ✦
+                            </div>
+                            <div className="flex-1 min-w-0 flex flex-col justify-between">
+                              <div className="truncate text-[10.5px] font-bold text-[#2C2416]">{linkedProduct.name_th}</div>
+                              <div className="flex justify-between items-center mt-1">
+                                <span className="text-[10px] font-serif text-[#8C7A5C]">฿{Number(linkedProduct.price).toLocaleString()}</span>
+                                <Link 
+                                  href={`/products/${linkedProduct.slug || "naga-diamond-ring"}`}
+                                  className="text-[8.5px] font-bold uppercase tracking-wider text-[#A8987E] hover:underline"
+                                >
+                                  View Product
+                                </Link>
+                              </div>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Footer: User ID & Campaign CTA */}
+                      <div className="border-t border-[#EBE7DF] pt-4 mt-6 space-y-4">
+                        <div className="flex justify-between items-center text-xs">
+                          <div>
+                            <div className="font-bold text-[#2C2416]">{r.client_name}</div>
+                            {r.client_zodiac && (
+                              <div className="text-[9.5px] text-[#A8987E] mt-0.5">
+                                ราศี{ZODIAC_TH[r.client_zodiac] || r.client_zodiac} · ธาตุ{ELEMENT_TH[r.client_element] || r.client_element}
+                              </div>
+                            )}
+                          </div>
+                          
+                          {/* More Details link */}
+                          <Link 
+                            href={`/reviews/${r.slug || r.id}`}
+                            className="text-[9.5px] font-bold text-champagne-700 hover:text-champagne-850 flex items-center gap-0.5 group/link"
+                          >
+                            อ่านรีวิวเต็ม
+                            <ChevronRight className="w-3 h-3 transition-transform group-hover/link:translate-x-0.5" />
+                          </Link>
+                        </div>
+
+                        {/* CTA button links */}
                         {subCat && (
                           <Link
                             href={r.recommended_sale_page || subCat.salePage}
                             onClick={() => handleCtaClick(r.id, "sale_page", r.recommended_sale_page || subCat.salePage)}
-                            className="w-full py-2.5 border border-champagne-300 text-champagne-700 rounded-lg text-[10px] font-bold uppercase tracking-wider text-center block bg-cream-50/10 hover:bg-cream-100 transition-all flex items-center justify-center gap-1 group"
+                            className="w-full py-2.5 bg-[#2C2416] text-[#FAF8F5] rounded-xl text-[9.5px] font-bold uppercase tracking-widest text-center block hover:bg-champagne-950 transition-colors shadow-warm-xs flex items-center justify-center gap-1.5"
                           >
-                            <Gem className="w-3 h-3 text-champagne-600 transition-transform group-hover:rotate-12" />
-                            สนองตอบพลังงานชิ้นนี้ ✦
-                            <ExternalLink className="w-2.5 h-2.5 opacity-60 ml-0.5" />
+                            <Gem className="w-3 h-3 text-[#D4AF37]" />
+                            เชื่อมโยงรับพลังงานชิ้นนี้ ✦
                           </Link>
                         )}
                       </div>
