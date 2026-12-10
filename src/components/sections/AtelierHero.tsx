@@ -1,20 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 export default function AtelierHero() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const reducedMotionRef = useRef(false);
 
   const attemptPlay = (video: HTMLVideoElement, reduced: boolean) => {
     video.muted = true;
     video.defaultMuted = true;
     video.playsInline = true;
-    video.playbackRate = 0.85;
+    video.playbackRate = reduced ? 0.5 : 0.85;
 
-    if (reduced) {
-      video.pause();
-    } else if (video.paused) {
+    if (video.paused) {
       video.play().catch(() => {
         // Autoplay fallback handled by poster attribute
       });
@@ -25,7 +23,7 @@ export default function AtelierHero() {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const updateMotionPreference = () => {
       const reduced = mediaQuery.matches;
-      setPrefersReducedMotion(reduced);
+      reducedMotionRef.current = reduced;
       if (videoRef.current) {
         attemptPlay(videoRef.current, reduced);
       }
@@ -54,12 +52,12 @@ export default function AtelierHero() {
         poster="/images/hero-luxury1.jpg"
         onLoadedMetadata={() => {
           if (videoRef.current) {
-            attemptPlay(videoRef.current, prefersReducedMotion);
+            attemptPlay(videoRef.current, reducedMotionRef.current);
           }
         }}
         onCanPlay={() => {
           if (videoRef.current) {
-            attemptPlay(videoRef.current, prefersReducedMotion);
+            attemptPlay(videoRef.current, reducedMotionRef.current);
           }
         }}
         className="absolute inset-0 h-full w-full object-cover object-center"
