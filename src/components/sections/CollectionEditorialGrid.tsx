@@ -78,10 +78,10 @@ function EditorialRingCard({ ring }: { ring: SignatureRing }) {
   return (
     <article
       ref={cardRef}
-      className="group bg-surface-1 border border-hairline rounded-none shadow-none p-[24px] flex flex-col justify-between transition-colors duration-300 hover:border-ink/50"
+      className="group bg-[#F5F5F5] border border-black/15 rounded-none shadow-none p-[24px] flex flex-col justify-between transition-colors duration-300 hover:border-[#0A0A0A]/50"
     >
       {/* 80% Visual Frame: Sketch to Reality Cross-Fade */}
-      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-none bg-canvas border border-hairline mb-5">
+      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-none bg-white border border-black/15 mb-5">
         {/* Finished Piece */}
         <img
           src={ring.finishedImage}
@@ -100,7 +100,7 @@ function EditorialRingCard({ ring }: { ring: SignatureRing }) {
 
         {/* Subtle Architectural Index Tag */}
         <div className="absolute top-3 left-3 z-10 pointer-events-none">
-          <span className="inline-block bg-canvas/85 border border-hairline rounded-none px-2.5 py-1 font-ui-atelier text-[9px] text-ink-muted">
+          <span className="inline-block bg-white/90 border border-black/15 rounded-none px-2.5 py-1 font-ui-atelier text-[9px] text-[#0A0A0A]">
             {ring.index} · SKETCH TO REALITY
           </span>
         </div>
@@ -108,13 +108,13 @@ function EditorialRingCard({ ring }: { ring: SignatureRing }) {
 
       {/* 20% Editorial Metadata */}
       <div className="pt-1">
-        <p className="font-ui-atelier text-[10px] text-ink-muted mb-1.5">
+        <p className="font-ui-atelier text-[10px] text-[#666666] mb-1.5">
           {ring.subtitle}
         </p>
-        <h3 className="font-display-atelier text-xl text-ink leading-snug mb-2">
+        <h3 className="font-display-atelier text-xl text-[#0A0A0A] leading-snug mb-2">
           {ring.title}
         </h3>
-        <p className="font-ui font-light text-[12px] text-ink-muted tracking-wide">
+        <p className="font-ui font-light text-[12px] text-[#666666] tracking-wide">
           {ring.pricing}
         </p>
       </div>
@@ -126,20 +126,20 @@ export default function CollectionEditorialGrid() {
   return (
     <section
       id="collections"
-      className="bg-canvas text-ink py-[64px] md:py-[80px] px-6 border-t border-hairline"
+      className="bg-white text-[#0A0A0A] py-[64px] md:py-[80px] px-6 border-t border-black/15"
     >
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16">
           <div>
-            <p className="font-ui-atelier text-[11px] text-ink-muted mb-4">
+            <p className="font-ui-atelier text-[11px] text-[#666666] mb-4">
               SIGNATURE CREATIONS
             </p>
-            <h2 className="font-display-atelier text-display-lg text-ink">
+            <h2 className="font-display-atelier text-display-lg text-[#0A0A0A]">
               THE ATELIER ARCHIVE
             </h2>
           </div>
-          <p className="font-thai font-light text-[14px] md:text-[15px] text-ink-muted max-w-md leading-relaxed">
+          <p className="font-thai font-light text-[14px] md:text-[15px] text-[#666666] max-w-md leading-relaxed">
             ทุกชิ้นงานเริ่มต้นจากภาพร่างด้วยมือ ก่อนแปรเปลี่ยนเป็นเครื่องประดับพลังงานเฉพาะบุคคลที่สะท้อนตัวตนและจังหวะชีวิตของคุณ
           </p>
         </div>
@@ -155,7 +155,7 @@ export default function CollectionEditorialGrid() {
         <div className="mt-14 flex justify-center">
           <a
             href="#booking"
-            className="inline-flex items-center justify-center px-9 py-3.5 rounded-[99px] bg-transparent border border-white text-white font-ui text-[12px] font-normal uppercase tracking-[2px] transition-colors duration-300 hover:bg-white hover:text-black focus:outline-none focus-visible:ring-1 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+            className="inline-flex items-center justify-center px-9 py-3.5 rounded-[99px] bg-transparent border border-[#0A0A0A] text-[#0A0A0A] font-ui text-[12px] font-normal uppercase tracking-[2px] transition-colors duration-300 hover:bg-[#0A0A0A] hover:text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2 focus-visible:ring-offset-white"
           >
             REQUEST PRIVATE VIEWING
           </a>

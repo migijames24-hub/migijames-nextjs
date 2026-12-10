@@ -12,9 +12,9 @@ const FOOTER_LINKS = [
 
 export default function FooterSection() {
   return (
-    <footer className="bg-canvas border-t border-hairline py-20 px-6">
+    <footer className="bg-[#FFFFFF] border-t border-black/15 py-20 px-6">
       <div className="max-w-7xl mx-auto">
-        <div className="grid md:grid-cols-3 gap-12 pb-16 border-b border-hairline">
+        <div className="grid md:grid-cols-3 gap-12 pb-16 border-b border-black/15">
           {/* Brand Column */}
           <div>
             <div className="flex items-center gap-3.5 mb-5">
@@ -24,25 +24,25 @@ export default function FooterSection() {
                 className="h-10 w-auto object-contain opacity-95"
               />
               <div>
-                <div className="font-display-atelier text-xl text-ink tracking-[2.5px]">
+                <div className="font-display-atelier text-xl text-[#0A0A0A] tracking-[2.5px]">
                   MIGI &amp; JAMES
                 </div>
-                <p className="font-ui-atelier text-[10px] tracking-[2px] text-ink-muted mt-1">
+                <p className="font-ui-atelier text-[10px] tracking-[2px] text-[#666666] mt-1">
                   Personal Energy Designers
                 </p>
               </div>
             </div>
-            <p className="font-ui text-[13px] font-light text-ink-muted leading-relaxed max-w-xs">
+            <p className="font-ui text-[13px] font-light text-[#666666] leading-relaxed max-w-xs">
               Because true luxury is living in alignment with who you are.
             </p>
-            <p className="font-thai text-[13px] font-light text-ink-muted leading-relaxed mt-3 max-w-xs">
+            <p className="font-thai text-[13px] font-light text-[#666666] leading-relaxed mt-3 max-w-xs">
               ออกแบบพลังงานเฉพาะบุคคล เพื่อผู้หญิงที่ก้าวสู่ความสมดุลและ Flow แห่งความเป็นตัวเองอย่างแท้จริง
             </p>
           </div>
 
           {/* Navigation Column */}
           <div>
-            <div className="font-ui-atelier text-[11px] tracking-[2px] text-ink-muted mb-6">
+            <div className="font-ui-atelier text-[11px] tracking-[2px] text-[#666666] mb-6">
               Navigation
             </div>
             <ul className="space-y-3.5">
@@ -50,7 +50,7 @@ export default function FooterSection() {
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="font-ui-atelier text-[11px] tracking-[2px] text-ink-muted hover:text-ink transition-colors duration-300"
+                    className="font-ui-atelier text-[11px] tracking-[2px] text-[#666666] hover:text-[#0A0A0A] transition-colors duration-300"
                   >
                     {item.label}
                   </Link>
@@ -61,21 +61,21 @@ export default function FooterSection() {
 
           {/* Atelier Contact Column */}
           <div>
-            <div className="font-ui-atelier text-[11px] tracking-[2px] text-ink-muted mb-6">
+            <div className="font-ui-atelier text-[11px] tracking-[2px] text-[#666666] mb-6">
               Private Atelier
             </div>
-            <div className="space-y-3.5 font-ui text-[13px] font-light text-ink-muted">
+            <div className="space-y-3.5 font-ui text-[13px] font-light text-[#666666]">
               <p>
                 Line Official:{' '}
-                <span className="text-ink tracking-wide">@migijames</span>
+                <span className="text-[#0A0A0A] tracking-wide">@migijames</span>
               </p>
               <p>
                 Instagram:{' '}
-                <span className="text-ink tracking-wide">@migijames</span>
+                <span className="text-[#0A0A0A] tracking-wide">@migijames</span>
               </p>
               <p>
                 Digital Atelier:{' '}
-                <span className="text-ink tracking-wide">migijames.com</span>
+                <span className="text-[#0A0A0A] tracking-wide">migijames.com</span>
               </p>
             </div>
           </div>
@@ -83,10 +83,10 @@ export default function FooterSection() {
 
         {/* Bottom Copyright Bar */}
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="font-ui-atelier text-[10px] tracking-[2px] text-ink-muted">
+          <p className="font-ui-atelier text-[10px] tracking-[2px] text-[#666666]">
             © 2026 MIGI &amp; JAMES. All rights reserved.
           </p>
-          <p className="font-ui-atelier text-[10px] tracking-[2px] text-ink-muted">
+          <p className="font-ui-atelier text-[10px] tracking-[2px] text-[#666666]">
             Personal Energy Designers — Since 2018
           </p>
         </div>

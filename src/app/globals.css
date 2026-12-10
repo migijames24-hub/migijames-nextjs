@@ -2,14 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── Digital Atelier Design Tokens ─────────────────────────────────── */
+/* ── Light Digital Atelier Design Tokens ───────────────────────────── */
 :root {
-  --color-canvas: #000000;
-  --color-surface-1: #151515;
-  --color-ink: #ffffff;
-  --color-ink-muted: #888888;
-  --color-ink-subtle: #222222;
-  --color-hairline: rgba(255, 255, 255, 0.2);
+  --color-canvas: #ffffff;
+  --color-surface-1: #f5f5f5;
+  --color-ink: #0a0a0a;
+  --color-ink-muted: #666666;
+  --color-ink-subtle: #e5e5e5;
+  --color-hairline: rgba(0, 0, 0, 0.15);
 
   /* Font variable aliases */
   --font-serif: var(--font-display), "Cormorant Garamond", Georgia, serif;
@@ -89,46 +89,46 @@ h1, h2, h3, h4 {
   .btn-primary,
   .btn-outline {
     @apply inline-flex items-center justify-center gap-2
-           bg-transparent text-ink border border-ink
+           bg-transparent text-[#0a0a0a] border border-[#0a0a0a]
            px-7 py-3 rounded-[99px]
            font-ui font-light text-xs uppercase tracking-[2px]
-           transition-colors duration-200
-           hover:bg-white/10
-           focus:outline-none focus:ring-1 focus:ring-ink focus:ring-offset-2 focus:ring-offset-canvas
+           transition-colors duration-300
+           hover:bg-[#0a0a0a] hover:text-white
+           focus:outline-none focus:ring-1 focus:ring-[#0a0a0a] focus:ring-offset-2 focus:ring-offset-white
            disabled:opacity-40 disabled:cursor-not-allowed;
   }
 
   /* Card / Panel (0px border-radius, zero drop shadow) */
   .card {
-    @apply bg-surface-1 border border-hairline rounded-none shadow-none
+    @apply bg-[#f5f5f5] border border-black/15 rounded-none shadow-none
            transition-colors duration-300;
   }
 
   /* Form input (0px border-radius) */
   .input {
-    @apply w-full bg-surface-1 border border-hairline
+    @apply w-full bg-white border border-black/15
            rounded-none px-4 py-3
-           text-ink text-sm font-ui
-           placeholder:text-ink-muted
-           focus:outline-none focus:border-ink
+           text-[#0a0a0a] text-sm font-ui
+           placeholder:text-[#666666]
+           focus:outline-none focus:border-[#0a0a0a]
            transition-colors duration-200;
   }
 
   /* Section heading */
   .section-title {
-    @apply font-display text-display-md font-light uppercase tracking-[2.5px] text-ink leading-tight;
+    @apply font-display text-display-md font-light uppercase tracking-[2.5px] text-[#0a0a0a] leading-tight;
   }
 
   /* Eyebrow label */
   .eyebrow {
-    @apply font-ui text-xs font-light tracking-[2px] uppercase text-ink-muted;
+    @apply font-ui text-xs font-light tracking-[2px] uppercase text-[#666666];
   }
 
   /* Collection badge (0px border-radius) */
   .badge-collection {
     @apply inline-block font-ui text-xs font-light tracking-[2px] uppercase
-           bg-transparent text-ink-muted
-           px-3 py-1 rounded-none border border-hairline;
+           bg-transparent text-[#666666]
+           px-3 py-1 rounded-none border border-black/15;
   }
 }
 

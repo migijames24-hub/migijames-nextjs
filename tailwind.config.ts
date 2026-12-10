@@ -4,19 +4,19 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // ── Digital Atelier Monochromatic Palette ─────────
-        canvas: "#000000",
-        "surface-1": "#151515",
+        // ── Light Digital Atelier Monochromatic Palette ───
+        canvas: "#ffffff",
+        "surface-1": "#f5f5f5",
         surface: {
-          DEFAULT: "#151515",
-          1: "#151515",
+          DEFAULT: "#f5f5f5",
+          1: "#f5f5f5",
         },
         ink: {
-          DEFAULT: "#ffffff",
-          muted: "#888888",
-          subtle: "#222222",
+          DEFAULT: "#0a0a0a",
+          muted: "#666666",
+          subtle: "#e5e5e5",
         },
-        hairline: "rgba(255, 255, 255, 0.2)",
+        hairline: "rgba(0, 0, 0, 0.15)",
         // ── Status colors ─────────────────────────────────
         success: "#4A7C59",
         warning: "#C9942A",

@@ -1,8 +1,8 @@
 # MIGI & JAMES — Digital Atelier Design System (`DESIGN.md`)
 
-> **Architectural Standard for `migijames.com`**  
+> **Architectural Standard for `migijames.com` — Light Digital Atelier**  
 > Inspired by **Rolls-Royce Motor Cars** (`rolls-roycemotorcars.com`).  
-> Monochromatic restraint, architectural precision, and unhurried editorial presence.
+> Monochromatic restraint, gallery-grade daylight clarity, architectural precision, and unhurried editorial presence.
 
 ---
 
@@ -15,7 +15,7 @@
 | **Core Tagline** | *"Discover Your Energy. Unlock Your Potential. Live in Your Flow."* |
 | **Philosophy** | *"Because true luxury is living in alignment with who you are."* |
 | **Primary Target Audience** | Successful women and female executives seeking inner alignment and next-level flow. |
-| **Aesthetic Direction** | **Digital Atelier** — gallery-grade darkness (`#000000`), whisper-thin hairlines, generous negative space, and zero visual noise. Product photography carries all natural color; UI chrome remains strictly monochromatic. |
+| **Aesthetic Direction** | **Light Digital Atelier** — gallery-grade white canvas (`#FFFFFF`), whisper-thin dark hairlines (`rgba(0, 0, 0, 0.15)`), generous negative space, and zero visual noise. Product photography carries all natural color; UI chrome remains strictly monochromatic. Full-bleed dark media sections (such as `AtelierHero`) use inverted `#FFFFFF` typography over chiaroscuro video scrims for legibility. |
 
 ### Voice & Editorial Guardrails
 - **Tone:** Composed, sovereign, intelligent, and unhurried. Speak as a private bespoke atelier, never as an e-commerce storefront.
@@ -24,18 +24,20 @@
 
 ---
 
-## 2. Strict Monochromatic Color System
+## 2. Strict Monochromatic Color System (Light Digital Atelier)
 
 **Rule:** Zero brand accent colors in UI chrome. No champagne, gold, rose, or status-color fills in buttons, badges, or cards. All UI surfaces, typography, borders, and controls are strictly achromatic.
 
 | Token | CSS Variable | Hex / Value | Tailwind Role | Usage |
 | :--- | :--- | :--- | :--- | :--- |
-| **Canvas** | `--color-canvas` | `#000000` | `bg-canvas` (`#000000`) | Primary page background (`body`), full-bleed hero canvas |
-| **Surface-1** | `--color-surface-1` | `#151515` | `bg-surface-1` (`#151515`) | Elevated architectural panels, cards, drawers, modal surfaces |
-| **Ink** | `--color-ink` | `#ffffff` | `text-ink` (`#ffffff`) | Primary headings, body copy, active navigation, CTA borders & text |
-| **Ink Muted** | `--color-ink-muted` | `#888888` | `text-ink-muted` (`#888888`) | Secondary copy, captions, metadata, inactive nav states |
-| **Ink Subtle** | `--color-ink-subtle` | `#222222` | `text-ink-subtle` / `border-ink-subtle` | Subtle structural ink, low-emphasis dividers, skeleton/placeholder fills |
-| **Hairline** | `--color-hairline` | `rgba(255, 255, 255, 0.2)` | `border-hairline` | `1px` architectural borders, section dividers, card frames, grid seams |
+| **Canvas** | `--color-canvas` | `#FFFFFF` | `bg-canvas` (`#FFFFFF`) | Primary page background (`body`), editorial sections |
+| **Surface-1** | `--color-surface-1` | `#F5F5F5` | `bg-surface-1` (`#F5F5F5`) | Elevated architectural panels, cards, drawers, modal surfaces |
+| **Ink** | `--color-ink` | `#0A0A0A` | `text-ink` (`#0A0A0A`) | Primary headings, body copy, active navigation, CTA borders & text |
+| **Ink Muted** | `--color-ink-muted` | `#666666` | `text-ink-muted` (`#666666`) | Secondary copy, captions, metadata, inactive nav states |
+| **Ink Subtle** | `--color-ink-subtle` | `#E5E5E5` | `text-ink-subtle` / `border-ink-subtle` | Subtle structural ink, low-emphasis dividers, skeleton/placeholder fills |
+| **Hairline** | `--color-hairline` | `rgba(0, 0, 0, 0.15)` | `border-hairline` | `1px` architectural borders, section dividers, card frames, grid seams |
+
+> **Media Overlay Exception:** Over full-bleed dark video/photography (e.g., `AtelierHero` and unscrolled `TopNav`), use `#FFFFFF` ink and `rgba(255, 255, 255, 0.6)`–`#FFFFFF` Ghost Pill borders for high-contrast legibility.
 
 ---
 
@@ -73,15 +75,15 @@
 ### 4.1 0px Architectural Containers (Cards, Panels, Images)
 Every structural container in the Digital Atelier is sharp-edged and flat:
 - **Border Radius:** `0px` (`rounded-none`) **MUST** be enforced on all cards, panels, modals, inputs, badges, and image containers.
-- **Elevation / Shadows:** `box-shadow: none` (`shadow-none`). Depth is communicated exclusively through `#000000` vs. `#151515` surface contrast and `1px` hairlines—never drop shadows.
-- **Surface & Border:** `background: #151515` (or `#000000`) with `1px solid rgba(255, 255, 255, 0.2)`.
-- **Hover State:** Subtle hairline brightening (e.g., `rgba(255, 255, 255, 0.2)` → `rgba(255, 255, 255, 0.5)`) or gentle image scale (`scale-[1.02]` inside `overflow-hidden rounded-none`). Never lift cards with `translateY` + shadow.
+- **Elevation / Shadows:** `box-shadow: none` (`shadow-none`). Depth is communicated exclusively through `#FFFFFF` vs. `#F5F5F5` surface contrast and `1px` hairlines—never drop shadows.
+- **Surface & Border:** `background: #F5F5F5` (or `#FFFFFF`) with `1px solid rgba(0, 0, 0, 0.15)`.
+- **Hover State:** Subtle hairline darkening (e.g., `rgba(0, 0, 0, 0.15)` → `rgba(0, 0, 0, 0.45)`) or gentle image scale (`scale-[1.02]` inside `overflow-hidden rounded-none`). Never lift cards with `translateY` + shadow.
 
 ```css
 /* Reference Architectural Card */
 .atelier-card {
-  background-color: #151515;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-color: #F5F5F5;
+  border: 1px solid rgba(0, 0, 0, 0.15);
   border-radius: 0px;
   box-shadow: none;
 }
@@ -91,13 +93,13 @@ Every structural container in the Digital Atelier is sharp-edged and flat:
 **ONLY CTA buttons** may use pill border-radius. All other elements remain `0px`.
 - **Shape:** `rounded-[30px]` or `rounded-[99px]` (`border-radius: 99px` / `30px`).
 - **Fill:** `transparent` background (zero filled accent buttons).
-- **Border:** `1px solid #ffffff`.
-- **Typography:** `'Josefin Sans'`, `'IBM Plex Sans Thai'`, weight `300`–`400`, `uppercase`, `letter-spacing: 2px`, color `#ffffff`.
-- **Hover / Focus:** High-contrast inversion (`background: #ffffff`, `color: #000000`) or subtle luminance shift (`background: rgba(255, 255, 255, 0.08)`), smooth `300ms ease` transition, crisp `focus-visible` outline (`1px solid #ffffff` with offset).
-- **Approved CTA Copy Examples:** `EXPLORE THE ATELIER`, `DISCOVER YOUR ENERGY`, `BOOK A PRIVATE CONSULTATION`, `VIEW CREATION`.
+- **Border:** `1px solid #0A0A0A` on light surfaces (`1px solid #FFFFFF` on dark media overlays).
+- **Typography:** `'Josefin Sans'`, `'IBM Plex Sans Thai'`, weight `300`–`400`, `uppercase`, `letter-spacing: 2px`, color `#0A0A0A` (`#FFFFFF` on dark media overlays).
+- **Hover / Focus:** High-contrast inversion (`background: #0A0A0A`, `color: #FFFFFF` on light surfaces; `background: #FFFFFF`, `color: #0A0A0A` on dark media overlays), smooth `300ms ease` transition, crisp `focus-visible` outline.
+- **Approved CTA Copy Examples:** `EXPLORE THE ATELIER`, `DISCOVER YOUR ENERGY`, `BOOK PRIVATE ATELIER CONSULTATION`, `REQUEST VIEWING`.
 
 ```css
-/* Reference Ghost Pill CTA */
+/* Reference Ghost Pill CTA (Light Surface) */
 .btn-cta {
   display: inline-flex;
   align-items: center;
@@ -106,8 +108,8 @@ Every structural container in the Digital Atelier is sharp-edged and flat:
   padding: 0.875rem 2.25rem;
   border-radius: 99px;
   background-color: transparent;
-  border: 1px solid #ffffff;
-  color: #ffffff;
+  border: 1px solid #0A0A0A;
+  color: #0A0A0A;
   font-family: var(--font-ui), var(--font-thai), sans-serif;
   font-weight: 400;
   font-size: 0.75rem;
@@ -118,9 +120,9 @@ Every structural container in the Digital Atelier is sharp-edged and flat:
 ```
 
 ### 4.3 Architectural Hairlines & Layout Rhythm
-- **Hairline Dividers:** `1px solid rgba(255, 255, 255, 0.2)` (`border-hairline`) separate major editorial chapters, specification tables, and header/footer boundaries.
-- **Subtle Dividers:** `#222222` for secondary internal rows where `rgba(255, 255, 255, 0.2)` would feel too prominent.
-- **Whitespace:** Generous vertical breathing room (`py-20` to `py-32` between sections) so photography and display typography command the frame without crowding.
+- **Hairline Dividers:** `1px solid rgba(0, 0, 0, 0.15)` (`border-hairline`) separate major editorial chapters, specification tables, and header/footer boundaries.
+- **Subtle Dividers:** `#E5E5E5` for secondary internal rows where `rgba(0, 0, 0, 0.15)` would feel too prominent.
+- **Whitespace:** Generous vertical breathing room (`py-[64px] md:py-[80px]` or `py-20` to `py-32` between sections) so photography and display typography command the frame without crowding.
 
 ---
 
@@ -133,7 +135,7 @@ The following patterns are **strictly prohibited** across all pages, components,
 3. **No Emojis** — Zero emojis (`💎`, `✨`, `🔮`, `🌟`, `💬`, etc.) in headings, body copy, buttons, badges, or metadata.
 4. **No Drop Shadows on Cards** — Zero `box-shadow` / `shadow-*` utilities on cards, panels, modals, or image frames.
 5. **No Rounded Cards or Containers** — Never apply `rounded`, `rounded-md`, `rounded-lg`, `rounded-xl`, or `rounded-2xl` to cards, panels, or image containers (`0px` / `rounded-none` only).
-6. **No Filled Accent Buttons** — Never use solid colored buttons (champagne, gold, gradient, etc.). Only Ghost Pill CTAs (`transparent` bg, `1px solid #ffffff` border) are permitted.
+6. **No Filled Accent Buttons** — Never use solid colored buttons (champagne, gold, gradient, etc.). Only Ghost Pill CTAs (`transparent` bg, `1px solid #0A0A0A` or `#FFFFFF` border) are permitted.
 7. **No Superstitious / Lucky-Charm Positioning** — Never frame MIGI & JAMES as `"เครื่องราง"`, `"สายมู"`, `"เสริมดวงราคาถูก"`, or lucky-charm trinkets. Always position as **Personal Energy Designers** for inner alignment and flow.
 
 ---
@@ -142,8 +144,8 @@ The following patterns are **strictly prohibited** across all pages, components,
 
 Before any UI PR or component is merged, verify every item:
 
-- [ ] **Palette:** Background is `#000000`, elevated surfaces are `#151515`, primary ink is `#ffffff`, muted ink is `#888888` / `#222222`, hairlines are `rgba(255, 255, 255, 0.2)`. Zero brand accent colors in UI chrome.
+- [ ] **Palette:** Background is `#FFFFFF`, elevated surfaces are `#F5F5F5`, primary ink is `#0A0A0A`, muted ink is `#666666`, subtle ink is `#E5E5E5`, hairlines are `rgba(0, 0, 0, 0.15)`. Zero brand accent colors in UI chrome.
 - [ ] **Typography:** Display headings use `Cormorant Garamond` (`300`, `uppercase`, `2.5px` tracking). UI/Nav/Buttons use `Josefin Sans` + `IBM Plex Sans Thai` (`300`–`400`, `uppercase`, `2px` tracking).
 - [ ] **0px Geometry:** Every card, panel, input, and image container has `0px` border-radius (`rounded-none`) and zero `box-shadow`.
-- [ ] **Ghost Pill CTAs:** Only CTA buttons use `rounded-[30px]` / `rounded-[99px]`, `transparent` background, and `1px solid #ffffff` border.
+- [ ] **Ghost Pill CTAs:** Only CTA buttons use `rounded-[30px]` / `rounded-[99px]`, `transparent` background, and `1px solid #0A0A0A` (`#FFFFFF` on dark media overlays) border.
 - [ ] **Forbidden Content Audit:** Confirmed zero crossed-out discounts, zero `"สอบถามแอดมิน"` badges, zero emojis (`💎`, `✨`, etc.), and zero superstitious/lucky-charm framing.
