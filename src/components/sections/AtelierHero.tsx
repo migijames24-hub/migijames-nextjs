@@ -6,20 +6,28 @@ export default function AtelierHero() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
+  const attemptPlay = (video: HTMLVideoElement, reduced: boolean) => {
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.playbackRate = 0.85;
+
+    if (reduced) {
+      video.pause();
+    } else if (video.paused) {
+      video.play().catch(() => {
+        // Autoplay fallback handled by poster attribute
+      });
+    }
+  };
+
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const updateMotionPreference = () => {
       const reduced = mediaQuery.matches;
       setPrefersReducedMotion(reduced);
       if (videoRef.current) {
-        videoRef.current.playbackRate = 0.85;
-        if (reduced) {
-          videoRef.current.pause();
-        } else {
-          videoRef.current.play().catch(() => {
-            // Autoplay fallback handled by poster attribute
-          });
-        }
+        attemptPlay(videoRef.current, reduced);
       }
     };
 
@@ -36,17 +44,22 @@ export default function AtelierHero() {
       {/* Edge-to-Edge Background Video */}
       <video
         ref={videoRef}
-        autoPlay={!prefersReducedMotion}
+        autoPlay
         loop
         muted
         playsInline
-        preload="metadata"
+        preload="auto"
         width={1920}
         height={1080}
         poster="/images/hero-luxury1.jpg"
         onLoadedMetadata={() => {
           if (videoRef.current) {
-            videoRef.current.playbackRate = 0.85;
+            attemptPlay(videoRef.current, prefersReducedMotion);
+          }
+        }}
+        onCanPlay={() => {
+          if (videoRef.current) {
+            attemptPlay(videoRef.current, prefersReducedMotion);
           }
         }}
         className="absolute inset-0 h-full w-full object-cover object-center"
