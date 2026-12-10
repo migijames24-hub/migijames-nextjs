@@ -31,12 +31,17 @@ export default function TopNav() {
       }`}
     >
       <div className="max-w-7xl mx-auto h-full px-6 md:px-12 flex items-center justify-between">
-        {/* Left: Wordmark */}
+        {/* Left: Brand Logo & Wordmark */}
         <Link
           href="/"
-          className="font-display text-sm sm:text-base font-light uppercase tracking-[3.5px] text-white transition-opacity duration-300 hover:opacity-75 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+          className="group inline-flex items-center gap-3 font-display text-sm sm:text-base font-light uppercase tracking-[3.5px] text-white transition-opacity duration-300 hover:opacity-85 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
         >
-          MIGI &amp; JAMES
+          <img
+            src="/images/logo.png"
+            alt="MIGI & JAMES Logo"
+            className="h-8 w-auto object-contain rounded-none opacity-95 transition-opacity duration-300 group-hover:opacity-100"
+          />
+          <span>MIGI &amp; JAMES</span>
         </Link>
 
         {/* Center: Desktop Navigation */}
