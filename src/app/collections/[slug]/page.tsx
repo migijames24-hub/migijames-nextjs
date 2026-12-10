@@ -135,13 +135,13 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link
             href="/#astro-match"
-            className="inline-flex items-center justify-center px-8 py-3.5 rounded-[99px] bg-transparent border border-white text-white font-ui text-[12px] font-normal uppercase tracking-[2px] transition-colors duration-300 hover:bg-white hover:text-black w-full sm:w-auto"
+            className="inline-flex items-center justify-center px-8 py-3.5 rounded-[99px] bg-transparent border border-[#0A0A0A] text-[#0A0A0A] font-ui text-[12px] font-normal uppercase tracking-[2px] transition-colors duration-300 hover:bg-[#0A0A0A] hover:text-white w-full sm:w-auto"
           >
             DISCOVER YOUR ENERGY
           </Link>
           <Link
             href="/#collections"
-            className="inline-flex items-center justify-center px-8 py-3.5 rounded-[99px] bg-transparent border border-white text-white font-ui text-[12px] font-normal uppercase tracking-[2px] transition-colors duration-300 hover:bg-white hover:text-black w-full sm:w-auto"
+            className="inline-flex items-center justify-center px-8 py-3.5 rounded-[99px] bg-transparent border border-[#0A0A0A] text-[#0A0A0A] font-ui text-[12px] font-normal uppercase tracking-[2px] transition-colors duration-300 hover:bg-[#0A0A0A] hover:text-white w-full sm:w-auto"
           >
             BACK TO COLLECTIONS
           </Link>

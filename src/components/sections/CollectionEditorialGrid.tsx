@@ -45,21 +45,21 @@ export default function CollectionEditorialGrid() {
     <section
       id="explore"
       aria-labelledby="explore-heading"
-      className="bg-[#000000] text-white py-24 md:py-32 px-6 border-t border-white/15"
+      className="bg-[#FFFFFF] text-[#0A0A0A] py-24 md:py-32 px-6 border-t border-black/15"
     >
       <div className="max-w-7xl mx-auto">
         {/* Minimal Editorial Header */}
         <div className="mb-14 md:mb-16 max-w-2xl">
-          <p className="font-ui-atelier text-[11px] text-white/65 tracking-[2.5px] mb-3">
+          <p className="font-ui-atelier text-[11px] text-[#666666] tracking-[2.5px] mb-3">
             CONTINUE YOUR JOURNEY
           </p>
           <h2
             id="explore-heading"
-            className="font-display-atelier text-display-lg text-white mb-4"
+            className="font-display-atelier text-display-lg text-[#0A0A0A] mb-4"
           >
             EXPLORE FURTHER
           </h2>
-          <p className="font-ui font-light text-[15px] text-white/75 leading-relaxed">
+          <p className="font-ui font-light text-[15px] text-[#666666] leading-relaxed">
             Three distinct expressions of personal energy architecture and sovereign craft.
           </p>
         </div>
@@ -70,10 +70,10 @@ export default function CollectionEditorialGrid() {
             <Link
               key={chapter.id}
               href={chapter.href}
-              className="group block bg-[#0A0A0A] border border-white/15 rounded-none shadow-none transition-colors duration-300 hover:border-white/50 focus:outline-none focus-visible:ring-1 focus-visible:ring-white"
+              className="group block bg-[#FAF8F5] border border-black/15 rounded-none shadow-none transition-colors duration-300 hover:border-black/50 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#0A0A0A]"
             >
               {/* Clean Photography Frame */}
-              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-none bg-black border-b border-white/15">
+              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-none bg-[#F5F5F5] border-b border-black/15">
                 <img
                   src={chapter.image}
                   alt={chapter.alt}
@@ -84,13 +84,13 @@ export default function CollectionEditorialGrid() {
 
               {/* Short Title + 1-Line Caption */}
               <div className="p-6">
-                <p className="font-ui-atelier text-[10px] text-white/60 tracking-[2px] mb-2">
+                <p className="font-ui-atelier text-[10px] text-[#666666] tracking-[2px] mb-2">
                   {chapter.eyebrow}
                 </p>
-                <h3 className="font-display-atelier text-xl text-white tracking-[2.5px] mb-2">
+                <h3 className="font-display-atelier text-xl text-[#0A0A0A] tracking-[2.5px] mb-2">
                   {chapter.title}
                 </h3>
-                <p className="font-ui font-light text-[13px] text-white/75 leading-relaxed">
+                <p className="font-ui font-light text-[13px] text-[#666666] leading-relaxed">
                   {chapter.caption}
                 </p>
               </div>

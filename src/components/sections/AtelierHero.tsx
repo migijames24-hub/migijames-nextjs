@@ -65,10 +65,10 @@ export default function AtelierHero() {
         <source src="/vidios/atelier-hero.mp4" type="video/mp4" />
       </video>
 
-      {/* Chiaroscuro Gradient Scrim */}
+      {/* Soft Luminous Contrast Veil */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/45 pointer-events-none"
+        className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-black/25 pointer-events-none"
       />
 
       {/* Bottom-Third Editorial Content */}
