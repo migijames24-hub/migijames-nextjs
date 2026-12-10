@@ -1,81 +1,50 @@
-const STEPS = [
-  {
-    n: 'I',
-    title: 'วิเคราะห์แผนผังพลังงานเฉพาะบุคคล',
-    desc: 'นัดหมายปรึกษาส่วนตัวเพื่อศึกษาโครงสร้างพลังงานเฉพาะตัว สภาวะภายใน และจัดระเบียบคลื่นความถี่ที่คุณต้องการปลดล็อกและเสริมส่งอย่างละเอียด',
-  },
-  {
-    n: 'II',
-    title: 'คัดสรรอัญมณีคู่พลังงาน',
-    desc: 'คัดเลือกและแนะนำอัญมณีแท้หายากระดับโลกที่มีคลื่นความถี่ทางธรรมชาติสอดประสานกับอัตลักษณ์และจังหวะชีวิตของคุณอย่างเหมาะสมที่สุด',
-  },
-  {
-    n: 'III',
-    title: 'ศิลปะการร่างแบบชิ้นงาน',
-    desc: 'รังสรรค์และออกแบบจิวเวลรี่ชิ้นเอกร่วมกับ Personal Energy Designers และช่างฝีมือชั้นสูง เพื่อให้สอดคล้องกับทั้งสุนทรียภาพและการสวมใส่ในชีวิตประจำวัน',
-  },
-  {
-    n: 'IV',
-    title: 'ส่งมอบผลงานระดับมาสเตอร์พีซ',
-    desc: 'ส่งมอบผลงานศิลปะอัญมณีล้ำค่าพร้อมใบรับรองมาตรฐานสากล (GIA) และคำแนะนำการเชื่อมต่อพลังงานเพื่อการใช้ชีวิตใน Flow อย่างสมบูรณ์',
-  },
-];
+import Link from "next/link";
 
 export default function BespokeSection() {
   return (
-    <section id="bespoke" className="bg-canvas text-ink py-28 md:py-36 px-6 relative overflow-hidden border-t border-hairline">
-      <div className="max-w-7xl mx-auto relative z-10">
-        {/* Title Block */}
-        <div className="grid lg:grid-cols-12 gap-8 items-start mb-20">
-          <div className="lg:col-span-7">
-            <div className="font-ui-atelier text-[11px] text-ink-muted flex items-center gap-3 mb-5">
-              <span className="w-8 h-px bg-hairline" />
-              THE BESPOKE JOURNEY
-            </div>
-            <h2 className="font-display-atelier text-display-md text-ink leading-tight">
-              THE ART OF BESPOKE <br className="hidden sm:inline" />
-              <span className="font-serif-italic lowercase tracking-normal text-ink-muted">personal energy design</span>
-            </h2>
-          </div>
-          <div className="lg:col-span-5 lg:pt-8">
-            <p className="font-ui font-light text-[15px] text-ink-muted leading-relaxed">
-              ทุกชิ้นงานสั่งทำของ MIGI &amp; JAMES เริ่มต้นจากการทำความเข้าใจสภาวะภายในของคุณอย่างลึกซึ้ง ผ่านกระบวนการออกแบบพลังงานส่วนบุคคลที่ประณีตและเคารพต่อจังหวะธรรมชาติของคุณสูงสุด
-            </p>
-          </div>
-        </div>
+    <section
+      id="bespoke"
+      aria-labelledby="bespoke-heading"
+      className="relative min-h-[80vh] md:min-h-[90vh] w-full overflow-hidden bg-black text-white flex flex-col justify-end border-t border-black/15"
+    >
+      {/* Full-Bleed Atelier Craft Photography */}
+      <img
+        src="/images/story-craft2.jpg"
+        alt="MIGI & JAMES — The Art of Bespoke Personal Energy Design"
+        loading="lazy"
+        className="absolute inset-0 h-full w-full object-cover object-center"
+      />
 
-        {/* 4 Steps Grid (0px Architectural Cards) */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {STEPS.map((step) => (
-            <div key={step.n} className="group">
-              <div className="h-full p-8 border border-hairline bg-surface-1 rounded-none shadow-none group-hover:border-ink/50 transition-colors duration-300">
-                <div className="flex justify-between items-center mb-10">
-                  <div className="font-display text-4xl text-ink-muted font-light group-hover:text-ink transition-colors duration-300 tracking-[2.5px]">
-                    {step.n}
-                  </div>
-                  <span className="w-6 h-px bg-hairline group-hover:bg-ink/50 transition-colors duration-300" />
-                </div>
+      {/* Chiaroscuro Gradient Scrim */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/30 pointer-events-none"
+      />
 
-                <h3 className="font-display-atelier text-lg text-ink mb-4 leading-snug">
-                  {step.title}
-                </h3>
+      {/* Minimal Bottom-Third Editorial Content */}
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 pb-16 md:pb-24">
+        <div className="max-w-2xl">
+          <p className="font-ui text-[11px] font-light uppercase tracking-[2.5px] text-white/75 mb-4">
+            PRIVATE COMMISSION
+          </p>
 
-                <p className="font-ui font-light text-[14px] text-ink-muted leading-relaxed">
-                  {step.desc}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Ghost Pill CTA */}
-        <div className="text-center mt-20 flex justify-center">
-          <a
-            href="#booking"
-            className="btn-cta w-full max-w-[340px] sm:w-auto sm:min-w-[280px]"
+          <h2
+            id="bespoke-heading"
+            className="font-display-atelier text-[36px] md:text-[54px] font-light uppercase leading-[1.1] tracking-[2.5px] text-white mb-4"
           >
-            BOOK A PRIVATE CONSULTATION
-          </a>
+            THE ART OF BESPOKE
+          </h2>
+
+          <p className="font-ui text-[15px] md:text-[17px] font-light text-white/85 leading-relaxed mb-8">
+            From personal energy blueprint to GIA-certified masterpiece — crafted exclusively for you.
+          </p>
+
+          <Link
+            href="/bespoke"
+            className="inline-flex items-center justify-center px-9 py-3.5 rounded-[99px] bg-transparent border border-white text-white font-ui text-[12px] font-normal uppercase tracking-[2px] transition-colors duration-300 hover:bg-white hover:text-black focus:outline-none focus-visible:ring-1 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+          >
+            EXPLORE FURTHER
+          </Link>
         </div>
       </div>
     </section>
