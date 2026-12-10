@@ -306,11 +306,14 @@ export default async function ReviewDetailPage({ params }: Props) {
                   {review.media.map((med: any) => (
                     <div 
                       key={med.id} 
-                      className="relative aspect-square rounded-xl overflow-hidden bg-[#FAF8F5] border border-[#EBE7DF] group/med cursor-zoom-in"
+                      className="relative aspect-square rounded-none overflow-hidden bg-surface-1 border border-hairline group/med cursor-zoom-in"
                     >
                       {med.media_type === "video" ? (
                         <video 
                           src={med.url} 
+                          preload="metadata"
+                          playsInline
+                          poster={med.poster_url || "/images/hero-luxury1.jpg"}
                           className="w-full h-full object-cover" 
                           controls
                           muted 

@@ -120,7 +120,7 @@ export default function EnergyAlignmentRitual() {
     setTimeout(() => {
       setStep(nextStep)
       setIsTransitioning(false)
-    }, 180)
+    }, 200)
   }
 
   useEffect(() => {
@@ -180,7 +180,7 @@ export default function EnergyAlignmentRitual() {
   return (
     <section
       id="astro-match"
-      className="min-h-screen bg-white border-t border-black/15 py-24 md:py-32 px-6 flex flex-col justify-center relative"
+      className="min-h-screen bg-[#000000] text-white border-t border-white/15 py-24 md:py-32 px-6 flex flex-col justify-center relative"
     >
       {/* Anchor target for #booking links */}
       <div id="booking" className="sr-only" aria-hidden="true" />
@@ -188,25 +188,25 @@ export default function EnergyAlignmentRitual() {
       <div className="max-w-4xl mx-auto w-full">
         {/* Section Eyebrow & Step Progress */}
         <div className="mb-12 md:mb-16">
-          <div className="flex items-center justify-between border-b border-black/15 pb-5 mb-6">
-            <span className="font-ui-atelier text-[11px] text-[#666666]">
+          <div className="flex items-center justify-between border-b border-white/15 pb-5 mb-6">
+            <span className="font-ui-atelier text-[11px] text-white/60">
               Energy Alignment Ritual
             </span>
-            <span className="font-ui-atelier text-[11px] text-[#0A0A0A]">
+            <span className="font-ui-atelier text-[11px] text-white">
               0{step} / 04
             </span>
           </div>
 
           {/* Minimal 1px Progress Bar */}
-          <div className="w-full h-px bg-black/15 rounded-none overflow-hidden">
+          <div className="w-full h-px bg-white/15 rounded-none overflow-hidden">
             <div
-              className="h-full bg-[#0A0A0A] transition-all duration-500 ease-out"
+              className="h-full bg-white transition-all duration-500 ease-out"
               style={{ width: `${(step / 4) * 100}%` }}
             />
           </div>
         </div>
 
-        {/* Step Content Container with Smooth Opacity Transition */}
+        {/* Step Content Container with Smooth Fade Transition */}
         <div
           className={`transition-opacity duration-300 ease-out ${
             isTransitioning ? 'opacity-0' : 'opacity-100'
@@ -216,13 +216,13 @@ export default function EnergyAlignmentRitual() {
           {step === 1 && (
             <div className="space-y-10">
               <div className="max-w-2xl">
-                <p className="font-ui-atelier text-[11px] text-[#666666] mb-3">
+                <p className="font-ui-atelier text-[11px] text-white/60 mb-3">
                   Step 01 · Intention
                 </p>
-                <h2 className="font-display-atelier text-display-md text-[#0A0A0A] mb-4">
+                <h2 className="font-display-atelier text-display-md text-white mb-4">
                   Select Your Current Focus
                 </h2>
-                <p className="font-ui text-sm font-light text-[#666666] leading-relaxed">
+                <p className="font-ui text-sm font-light text-white/70 leading-relaxed">
                   เลือกมิติพลังงานและทิศทางชีวิตที่คุณต้องการจัดสมดุลและให้ความสำคัญมากที่สุดในห้วงเวลานี้
                 </p>
               </div>
@@ -240,35 +240,35 @@ export default function EnergyAlignmentRitual() {
                       }}
                       className={`group text-left p-7 rounded-none border transition-colors duration-300 flex flex-col justify-between min-h-[168px] ${
                         isActive
-                          ? 'bg-[#0A0A0A] border-[#0A0A0A] text-white'
-                          : 'bg-[#F5F5F5] border-black/15 text-[#0A0A0A] hover:border-[#0A0A0A]'
+                          ? 'bg-white border-white text-[#0A0A0A]'
+                          : 'bg-[#0A0A0A] border-white/15 text-white hover:border-white/60'
                       }`}
                     >
                       <div className="flex items-center justify-between w-full mb-6">
                         <span
                           className={`font-ui-atelier text-[10px] ${
-                            isActive ? 'text-white/70' : 'text-[#666666]'
+                            isActive ? 'text-[#0A0A0A]/60' : 'text-white/50'
                           }`}
                         >
                           0{idx + 1}
                         </span>
                         <span
                           className={`w-2 h-2 rounded-none transition-colors duration-300 ${
-                            isActive ? 'bg-white' : 'bg-black/15 group-hover:bg-[#0A0A0A]/50'
+                            isActive ? 'bg-[#0A0A0A]' : 'bg-white/20 group-hover:bg-white/60'
                           }`}
                         />
                       </div>
                       <div>
                         <h3
                           className={`font-display-atelier text-xl mb-2 ${
-                            isActive ? 'text-white' : 'text-[#0A0A0A]'
+                            isActive ? 'text-[#0A0A0A]' : 'text-white'
                           }`}
                         >
                           {opt.title}
                         </h3>
                         <p
                           className={`font-ui text-xs font-light leading-relaxed ${
-                            isActive ? 'text-white/80' : 'text-[#666666]'
+                            isActive ? 'text-[#0A0A0A]/75' : 'text-white/65'
                           }`}
                         >
                           {opt.subtitleTh}
@@ -288,28 +288,28 @@ export default function EnergyAlignmentRitual() {
                 <button
                   type="button"
                   onClick={() => goToStep(1)}
-                  className="inline-flex items-center gap-2 font-ui-atelier text-[11px] text-[#666666] hover:text-[#0A0A0A] transition-colors mb-6"
+                  className="inline-flex items-center gap-2 font-ui-atelier text-[11px] text-white/60 hover:text-white transition-colors mb-6"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.5} />
                   Back
                 </button>
-                <p className="font-ui-atelier text-[11px] text-[#666666] mb-3">
+                <p className="font-ui-atelier text-[11px] text-white/60 mb-3">
                   Step 02 · Personal Energy Mapping (Optional)
                 </p>
-                <h2 className="font-display-atelier text-display-md text-[#0A0A0A] mb-4">
+                <h2 className="font-display-atelier text-display-md text-white mb-4">
                   Personal Energy Mapping
                 </h2>
-                <p className="font-ui text-sm font-light text-[#666666] leading-relaxed">
+                <p className="font-ui text-sm font-light text-white/70 leading-relaxed">
                   ระบุวันและช่วงเวลาเกิดของคุณเพื่อใช้ประกอบการออกแบบสัดส่วนพลังงานเฉพาะบุคคล ขั้นตอนนี้เป็นทางเลือกและสามารถข้ามได้ทันที
                 </p>
               </div>
 
-              <div className="bg-[#F5F5F5] border border-black/15 rounded-none p-8 md:p-10 space-y-8">
+              <div className="bg-[#0A0A0A] border border-white/15 rounded-none p-8 md:p-10 space-y-8">
                 <div className="grid md:grid-cols-2 gap-6">
                   <div className="space-y-3">
                     <label
                       htmlFor="ritual-birthdate"
-                      className="block font-ui-atelier text-[11px] text-[#0A0A0A]"
+                      className="block font-ui-atelier text-[11px] text-white"
                     >
                       Birth Date (Optional)
                     </label>
@@ -318,7 +318,7 @@ export default function EnergyAlignmentRitual() {
                       type="date"
                       value={birthDate}
                       onChange={e => setBirthDate(e.target.value)}
-                      className="w-full bg-white border border-black/20 rounded-none px-4 py-3.5 text-[#0A0A0A] font-ui text-sm focus:outline-none focus:border-[#0A0A0A] transition-colors"
+                      className="w-full bg-[#000000] border border-white/25 rounded-none px-4 py-3.5 text-white font-ui text-sm focus:outline-none focus:border-white transition-colors [color-scheme:dark]"
                       suppressHydrationWarning={true}
                     />
                   </div>
@@ -326,7 +326,7 @@ export default function EnergyAlignmentRitual() {
                   <div className="space-y-3">
                     <label
                       htmlFor="ritual-birthtime"
-                      className="block font-ui-atelier text-[11px] text-[#0A0A0A]"
+                      className="block font-ui-atelier text-[11px] text-white"
                     >
                       Time of Day (Optional)
                     </label>
@@ -334,11 +334,11 @@ export default function EnergyAlignmentRitual() {
                       id="ritual-birthtime"
                       value={birthTime}
                       onChange={e => setBirthTime(e.target.value)}
-                      className="w-full bg-white border border-black/20 rounded-none px-4 py-3.5 text-[#0A0A0A] font-ui text-sm focus:outline-none focus:border-[#0A0A0A] transition-colors appearance-none"
+                      className="w-full bg-[#000000] border border-white/25 rounded-none px-4 py-3.5 text-white font-ui text-sm focus:outline-none focus:border-white transition-colors appearance-none"
                       suppressHydrationWarning={true}
                     >
                       {BIRTH_TIME_OPTIONS.map(opt => (
-                        <option key={opt.value} value={opt.value} className="bg-white text-[#0A0A0A]">
+                        <option key={opt.value} value={opt.value} className="bg-[#0A0A0A] text-white">
                           {opt.label}
                         </option>
                       ))}
@@ -346,11 +346,11 @@ export default function EnergyAlignmentRitual() {
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-black/15 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div className="pt-4 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4">
                   <button
                     type="button"
                     onClick={() => goToStep(3)}
-                    className="font-ui-atelier text-[11px] text-[#666666] hover:text-[#0A0A0A] transition-colors"
+                    className="font-ui-atelier text-[11px] text-white/60 hover:text-white transition-colors"
                   >
                     Skip / Continue without mapping
                   </button>
@@ -358,7 +358,7 @@ export default function EnergyAlignmentRitual() {
                   <button
                     type="button"
                     onClick={() => goToStep(3)}
-                    className="w-full sm:w-auto px-8 py-3.5 rounded-[99px] bg-transparent border border-[#0A0A0A] text-[#0A0A0A] font-ui-atelier text-xs transition-colors duration-300 hover:bg-[#0A0A0A] hover:text-white"
+                    className="w-full sm:w-auto px-8 py-3.5 rounded-[99px] bg-transparent border border-white text-white font-ui-atelier text-xs transition-colors duration-300 hover:bg-white hover:text-[#0A0A0A]"
                   >
                     Continue
                   </button>
@@ -374,18 +374,18 @@ export default function EnergyAlignmentRitual() {
                 <button
                   type="button"
                   onClick={() => goToStep(2)}
-                  className="inline-flex items-center gap-2 font-ui-atelier text-[11px] text-[#666666] hover:text-[#0A0A0A] transition-colors mb-6"
+                  className="inline-flex items-center gap-2 font-ui-atelier text-[11px] text-white/60 hover:text-white transition-colors mb-6"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.5} />
                   Back
                 </button>
-                <p className="font-ui-atelier text-[11px] text-[#666666] mb-3">
+                <p className="font-ui-atelier text-[11px] text-white/60 mb-3">
                   Step 03 · Material &amp; Tactility
                 </p>
-                <h2 className="font-display-atelier text-display-md text-[#0A0A0A] mb-4">
+                <h2 className="font-display-atelier text-display-md text-white mb-4">
                   Select Metal &amp; Tactile Feel
                 </h2>
-                <p className="font-ui text-sm font-light text-[#666666] leading-relaxed">
+                <p className="font-ui text-sm font-light text-white/70 leading-relaxed">
                   เลือกพื้นผิวโลหะมีค่าและสัมผัสที่สอดคล้องกับบุคลิกภาพและความสบายในการสวมใส่ของคุณ
                 </p>
               </div>
@@ -403,35 +403,35 @@ export default function EnergyAlignmentRitual() {
                       }}
                       className={`group text-left p-7 rounded-none border transition-colors duration-300 flex flex-col justify-between min-h-[168px] ${
                         isActive
-                          ? 'bg-[#0A0A0A] border-[#0A0A0A] text-white'
-                          : 'bg-[#F5F5F5] border-black/15 text-[#0A0A0A] hover:border-[#0A0A0A]'
+                          ? 'bg-white border-white text-[#0A0A0A]'
+                          : 'bg-[#0A0A0A] border-white/15 text-white hover:border-white/60'
                       }`}
                     >
                       <div className="flex items-center justify-between w-full mb-6">
                         <span
                           className={`font-ui-atelier text-[10px] ${
-                            isActive ? 'text-white/70' : 'text-[#666666]'
+                            isActive ? 'text-[#0A0A0A]/60' : 'text-white/50'
                           }`}
                         >
                           0{idx + 1}
                         </span>
                         <span
                           className={`w-2 h-2 rounded-none transition-colors duration-300 ${
-                            isActive ? 'bg-white' : 'bg-black/15 group-hover:bg-[#0A0A0A]/50'
+                            isActive ? 'bg-[#0A0A0A]' : 'bg-white/20 group-hover:bg-white/60'
                           }`}
                         />
                       </div>
                       <div>
                         <h3
                           className={`font-display-atelier text-xl mb-2 ${
-                            isActive ? 'text-white' : 'text-[#0A0A0A]'
+                            isActive ? 'text-[#0A0A0A]' : 'text-white'
                           }`}
                         >
                           {opt.title}
                         </h3>
                         <p
                           className={`font-ui text-xs font-light leading-relaxed ${
-                            isActive ? 'text-white/80' : 'text-[#666666]'
+                            isActive ? 'text-[#0A0A0A]/75' : 'text-white/65'
                           }`}
                         >
                           {opt.subtitleTh}
@@ -451,7 +451,7 @@ export default function EnergyAlignmentRitual() {
                 <button
                   type="button"
                   onClick={() => goToStep(3)}
-                  className="inline-flex items-center gap-2 font-ui-atelier text-[11px] text-[#666666] hover:text-[#0A0A0A] transition-colors"
+                  className="inline-flex items-center gap-2 font-ui-atelier text-[11px] text-white/60 hover:text-white transition-colors"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" strokeWidth={1.5} />
                   Adjust Selection
@@ -459,17 +459,17 @@ export default function EnergyAlignmentRitual() {
                 <button
                   type="button"
                   onClick={resetRitual}
-                  className="font-ui-atelier text-[11px] text-[#666666] hover:text-[#0A0A0A] transition-colors"
+                  className="font-ui-atelier text-[11px] text-white/60 hover:text-white transition-colors"
                 >
                   Reset Ritual
                 </button>
               </div>
 
               {/* Personal Energy Profile Card */}
-              <div className="bg-[#F5F5F5] border border-black/15 rounded-none shadow-none overflow-hidden">
+              <div className="bg-[#0A0A0A] border border-white/15 rounded-none shadow-none overflow-hidden">
                 <div className="grid md:grid-cols-12">
                   {/* Left: Curated Creation Image */}
-                  <div className="md:col-span-5 relative aspect-[4/5] md:aspect-auto md:min-h-[460px] bg-white border-b md:border-b-0 md:border-r border-black/15 overflow-hidden rounded-none">
+                  <div className="md:col-span-5 relative aspect-[4/5] md:aspect-auto md:min-h-[460px] bg-[#000000] border-b md:border-b-0 md:border-r border-white/15 overflow-hidden rounded-none">
                     <img
                       src={activeMetal.image}
                       alt={activeMetal.pieceName}
@@ -481,29 +481,29 @@ export default function EnergyAlignmentRitual() {
                   <div className="md:col-span-7 p-8 md:p-12 flex flex-col justify-between space-y-8">
                     <div className="space-y-6">
                       <div>
-                        <span className="font-ui-atelier text-[10px] text-[#666666] block mb-2">
+                        <span className="font-ui-atelier text-[10px] text-white/60 block mb-2">
                           Personal Energy Profile Card
                         </span>
-                        <h2 className="font-display-atelier text-2xl md:text-3xl text-[#0A0A0A]">
+                        <h2 className="font-display-atelier text-2xl md:text-3xl text-white">
                           {activeMetal.pieceName}
                         </h2>
                       </div>
 
                       {/* Selected Parameters Summary */}
-                      <div className="grid grid-cols-2 gap-4 py-4 border-y border-black/15">
+                      <div className="grid grid-cols-2 gap-4 py-4 border-y border-white/15">
                         <div>
-                          <span className="font-ui-atelier text-[10px] text-[#666666] block mb-1">
+                          <span className="font-ui-atelier text-[10px] text-white/60 block mb-1">
                             Focus
                           </span>
-                          <span className="font-ui text-xs text-[#0A0A0A]">
+                          <span className="font-ui text-xs text-white">
                             {activeFocus.title}
                           </span>
                         </div>
                         <div>
-                          <span className="font-ui-atelier text-[10px] text-[#666666] block mb-1">
+                          <span className="font-ui-atelier text-[10px] text-white/60 block mb-1">
                             Material
                           </span>
-                          <span className="font-ui text-xs text-[#0A0A0A]">
+                          <span className="font-ui text-xs text-white">
                             {activeMetal.title}
                           </span>
                         </div>
@@ -511,13 +511,13 @@ export default function EnergyAlignmentRitual() {
 
                       {/* Symbolic Meaning */}
                       <div className="space-y-3">
-                        <span className="font-ui-atelier text-[10px] text-[#666666] block">
+                        <span className="font-ui-atelier text-[10px] text-white/60 block">
                           Symbolic Resonance
                         </span>
-                        <p className="font-ui text-sm font-light text-[#0A0A0A] leading-relaxed">
+                        <p className="font-ui text-sm font-light text-white leading-relaxed">
                           {activeFocus.essence}
                         </p>
-                        <p className="font-ui text-xs font-light text-[#666666] leading-relaxed">
+                        <p className="font-ui text-xs font-light text-white/65 leading-relaxed">
                           {activeMetal.symbolism}
                         </p>
                       </div>
@@ -532,7 +532,7 @@ export default function EnergyAlignmentRitual() {
                           setSubmitError('')
                           setIsModalOpen(true)
                         }}
-                        className="w-full sm:w-auto px-8 py-4 rounded-[99px] bg-transparent border border-[#0A0A0A] text-[#0A0A0A] font-ui-atelier text-xs transition-colors duration-300 hover:bg-[#0A0A0A] hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F5F5F5]"
+                        className="w-full sm:w-auto px-8 py-4 rounded-[99px] bg-transparent border border-white text-white font-ui-atelier text-xs transition-colors duration-300 hover:bg-white hover:text-[#0A0A0A] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A]"
                       >
                         Book Private Atelier Consultation
                       </button>
@@ -548,7 +548,7 @@ export default function EnergyAlignmentRitual() {
       {/* ── Private Atelier Consultation Modal ────────────────────────────── */}
       {isModalOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-6"
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="atelier-modal-title"
@@ -556,37 +556,37 @@ export default function EnergyAlignmentRitual() {
             if (e.target === e.currentTarget) setIsModalOpen(false)
           }}
         >
-          <div className="w-full max-w-lg bg-[#F5F5F5] border border-black/15 rounded-none shadow-none p-8 md:p-10 relative">
+          <div className="w-full max-w-lg bg-[#0A0A0A] border border-white/20 rounded-none shadow-none p-8 md:p-10 relative text-white">
             <button
               type="button"
               onClick={() => setIsModalOpen(false)}
               aria-label="Close consultation modal"
-              className="absolute top-6 right-6 text-[#666666] hover:text-[#0A0A0A] transition-colors"
+              className="absolute top-6 right-6 text-white/60 hover:text-white transition-colors"
             >
               <X className="w-5 h-5" strokeWidth={1.5} />
             </button>
 
             {submitStatus === 'sent' ? (
               <div className="py-8 text-center space-y-5">
-                <span className="font-ui-atelier text-[10px] text-[#666666] block">
+                <span className="font-ui-atelier text-[10px] text-white/60 block">
                   Consultation Confirmed
                 </span>
                 <h3
                   id="atelier-modal-title"
-                  className="font-display-atelier text-2xl text-[#0A0A0A]"
+                  className="font-display-atelier text-2xl text-white"
                 >
                   Private Request Received
                 </h3>
-                <p className="font-ui text-sm font-light text-[#666666] leading-relaxed max-w-sm mx-auto">
+                <p className="font-ui text-sm font-light text-white/70 leading-relaxed max-w-sm mx-auto">
                   ทีม Personal Energy Designers ของ MIGI &amp; JAMES ได้รับข้อมูลโปรไฟล์ของ{' '}
-                  <span className="text-[#0A0A0A]">{contactName}</span> เรียบร้อยแล้ว และจะติดต่อกลับเพื่อนัดหมายเวลาสำหรับ{' '}
-                  <span className="text-[#0A0A0A]">{consultFormat}</span> ภายใน 24 ชั่วโมงค่ะ
+                  <span className="text-white">{contactName}</span> เรียบร้อยแล้ว และจะติดต่อกลับเพื่อนัดหมายเวลาสำหรับ{' '}
+                  <span className="text-white">{consultFormat}</span> ภายใน 24 ชั่วโมงค่ะ
                 </p>
                 <div className="pt-4">
                   <button
                     type="button"
                     onClick={() => setIsModalOpen(false)}
-                    className="px-8 py-3.5 rounded-[99px] bg-transparent border border-[#0A0A0A] text-[#0A0A0A] font-ui-atelier text-xs transition-colors duration-300 hover:bg-[#0A0A0A] hover:text-white"
+                    className="px-8 py-3.5 rounded-[99px] bg-transparent border border-white text-white font-ui-atelier text-xs transition-colors duration-300 hover:bg-white hover:text-[#0A0A0A]"
                   >
                     Return to Atelier
                   </button>
@@ -595,16 +595,16 @@ export default function EnergyAlignmentRitual() {
             ) : (
               <form onSubmit={handleConsultSubmit} className="space-y-6">
                 <div className="pr-8">
-                  <span className="font-ui-atelier text-[10px] text-[#666666] block mb-2">
+                  <span className="font-ui-atelier text-[10px] text-white/60 block mb-2">
                     MIGI &amp; JAMES · Private Atelier
                   </span>
                   <h3
                     id="atelier-modal-title"
-                    className="font-display-atelier text-2xl text-[#0A0A0A] mb-2"
+                    className="font-display-atelier text-2xl text-white mb-2"
                   >
                     Private Consultation
                   </h3>
-                  <p className="font-ui text-xs font-light text-[#666666] leading-relaxed">
+                  <p className="font-ui text-xs font-light text-white/65 leading-relaxed">
                     {activeFocus.title} · {activeMetal.pieceName}
                   </p>
                 </div>
@@ -613,7 +613,7 @@ export default function EnergyAlignmentRitual() {
                   <div className="space-y-2">
                     <label
                       htmlFor="consult-name"
-                      className="block font-ui-atelier text-[11px] text-[#0A0A0A]"
+                      className="block font-ui-atelier text-[11px] text-white"
                     >
                       Name *
                     </label>
@@ -624,14 +624,14 @@ export default function EnergyAlignmentRitual() {
                       value={contactName}
                       onChange={e => setContactName(e.target.value)}
                       placeholder="ชื่อ-นามสกุลของคุณ"
-                      className="w-full bg-white border border-black/20 rounded-none px-4 py-3 text-[#0A0A0A] font-ui text-sm placeholder:text-[#666666] focus:outline-none focus:border-[#0A0A0A] transition-colors"
+                      className="w-full bg-[#000000] border border-white/25 rounded-none px-4 py-3 text-white font-ui text-sm placeholder:text-white/40 focus:outline-none focus:border-white transition-colors"
                     />
                   </div>
 
                   <div className="space-y-2">
                     <label
                       htmlFor="consult-handle"
-                      className="block font-ui-atelier text-[11px] text-[#0A0A0A]"
+                      className="block font-ui-atelier text-[11px] text-white"
                     >
                       LINE ID / Phone *
                     </label>
@@ -642,12 +642,12 @@ export default function EnergyAlignmentRitual() {
                       value={contactHandle}
                       onChange={e => setContactHandle(e.target.value)}
                       placeholder="LINE ID หรือ เบอร์โทรศัพท์ติดต่อ"
-                      className="w-full bg-white border border-black/20 rounded-none px-4 py-3 text-[#0A0A0A] font-ui text-sm placeholder:text-[#666666] focus:outline-none focus:border-[#0A0A0A] transition-colors"
+                      className="w-full bg-[#000000] border border-white/25 rounded-none px-4 py-3 text-white font-ui text-sm placeholder:text-white/40 focus:outline-none focus:border-white transition-colors"
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <span className="block font-ui-atelier text-[11px] text-[#0A0A0A]">
+                    <span className="block font-ui-atelier text-[11px] text-white">
                       Preferred Format
                     </span>
                     <div className="grid grid-cols-2 gap-3">
@@ -658,8 +658,8 @@ export default function EnergyAlignmentRitual() {
                           onClick={() => setConsultFormat(format)}
                           className={`py-3 px-4 rounded-none border font-ui-atelier text-[11px] transition-colors duration-200 ${
                             consultFormat === format
-                              ? 'border-[#0A0A0A] bg-[#0A0A0A] text-white'
-                              : 'border-black/20 bg-white text-[#666666] hover:border-[#0A0A0A] hover:text-[#0A0A0A]'
+                              ? 'border-white bg-white text-[#0A0A0A]'
+                              : 'border-white/20 bg-[#000000] text-white/70 hover:border-white/60 hover:text-white'
                           }`}
                         >
                           {format}
@@ -670,7 +670,7 @@ export default function EnergyAlignmentRitual() {
                 </div>
 
                 {submitStatus === 'error' && (
-                  <p className="font-ui text-xs font-light text-[#0A0A0A] border border-black/20 bg-white rounded-none px-4 py-2.5 text-center">
+                  <p className="font-ui text-xs font-light text-white border border-white/25 bg-[#000000] rounded-none px-4 py-2.5 text-center">
                     {submitError}
                   </p>
                 )}
@@ -679,7 +679,7 @@ export default function EnergyAlignmentRitual() {
                   <button
                     type="submit"
                     disabled={submitStatus === 'sending' || !contactName.trim() || !contactHandle.trim()}
-                    className="w-full py-4 rounded-[99px] bg-transparent border border-[#0A0A0A] text-[#0A0A0A] font-ui-atelier text-xs transition-colors duration-300 hover:bg-[#0A0A0A] hover:text-white disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="w-full py-4 rounded-[99px] bg-transparent border border-white text-white font-ui-atelier text-xs transition-colors duration-300 hover:bg-white hover:text-[#0A0A0A] disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     {submitStatus === 'sending' ? 'Submitting...' : 'Confirm Private Request'}
                   </button>

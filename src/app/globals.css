@@ -187,3 +187,16 @@ h1, h2, h3, h4 {
 .animate-pulse-warm {
   animation: pulseWarm 8s ease-in-out infinite;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-ring-rotate,
+  .animate-ring-rotate-rev,
+  .animate-pulse-warm,
+  .animate-stagger > * {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}
