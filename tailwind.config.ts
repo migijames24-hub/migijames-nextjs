@@ -4,8 +4,10 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // ── Light Digital Atelier Monochromatic Palette ───
+        // ── Rolls-Royce Light Cool–Warm Atelier Palette ───
         canvas: "#ffffff",
+        "cool-mist": "#f4f6f8",
+        "warm-ivory": "#faf8f5",
         "surface-1": "#f5f5f5",
         surface: {
           DEFAULT: "#f5f5f5",

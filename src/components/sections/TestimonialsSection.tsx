@@ -27,12 +27,12 @@ export default function TestimonialsSection() {
     <section
       id="perspectives"
       aria-labelledby="perspectives-heading"
-      className="bg-[#FFFFFF] text-[#0A0A0A] border-t border-black/15 py-24 md:py-32 px-6"
+      className="bg-[#FFFFFF] text-[#0A0A0A] border-t border-black/10 py-24 md:py-32 px-6"
     >
       <div className="max-w-7xl mx-auto">
         {/* Minimal Editorial Header */}
         <div className="text-center mb-16 max-w-2xl mx-auto">
-          <p className="font-ui-atelier text-[11px] text-[#666666] tracking-[2.5px] mb-3">
+          <p className="font-ui-atelier text-[11px] text-[#5A626A] tracking-[2.5px] mb-3">
             CLIENT PERSPECTIVES
           </p>
           <h2
@@ -41,7 +41,7 @@ export default function TestimonialsSection() {
           >
             REFLECTIONS OF ALIGNMENT
           </h2>
-          <p className="font-ui font-light text-[15px] text-[#666666] leading-relaxed">
+          <p className="font-ui font-light text-[15px] text-[#5A626A] leading-relaxed">
             Voices from leaders who commission their personal energy with MIGI &amp; JAMES.
           </p>
         </div>
@@ -51,10 +51,10 @@ export default function TestimonialsSection() {
           {TESTIMONIALS.map((t) => (
             <article
               key={t.name}
-              className="bg-[#F5F5F5] border border-black/15 rounded-none shadow-none p-8 hover:border-[#0A0A0A]/50 transition-colors duration-300 flex flex-col justify-between"
+              className="bg-[#F4F6F8] border border-black/10 rounded-none shadow-none p-8 hover:border-[#0A0A0A] transition-colors duration-300 flex flex-col justify-between"
             >
               <div>
-                <p className="font-ui-atelier text-[10px] text-[#666666] tracking-[2px] mb-6">
+                <p className="font-ui-atelier text-[10px] text-[#5A626A] tracking-[2px] mb-6">
                   {t.stone}
                 </p>
                 <blockquote className="font-ui text-[15px] font-light text-[#0A0A0A] leading-[1.75] mb-8">
@@ -62,11 +62,11 @@ export default function TestimonialsSection() {
                 </blockquote>
               </div>
 
-              <div className="border-t border-black/15 pt-5">
+              <div className="border-t border-black/10 pt-5">
                 <p className="font-display-atelier text-base text-[#0A0A0A]">
                   {t.name}
                 </p>
-                <p className="font-ui text-xs font-light text-[#666666] mt-1">
+                <p className="font-ui text-xs font-light text-[#5A626A] mt-1">
                   {t.role}
                 </p>
               </div>

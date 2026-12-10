@@ -2,19 +2,17 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import NavBar from "@/components/layout/NavBar";
+import TopNav from "@/components/layout/TopNav";
 import FooterSection from "@/components/layout/FooterSection";
 import { REVIEW_CATEGORIES, REVIEW_SUBCATEGORIES } from "@/lib/review-taxonomy";
-import { Search, Star, Sparkles, Filter, ChevronRight, Gem, ExternalLink } from "lucide-react";
+import { Search, Star, Filter, ChevronRight } from "lucide-react";
 
-// Map of zodiac signs in Thai
 const ZODIAC_TH: Record<string, string> = {
   aries: "เมษ", taurus: "พฤษภ", gemini: "เมถุน", cancer: "กรกฎ",
   leo: "สิงห์", virgo: "กันย์", libra: "ตุลย์", scorpio: "พิจิก",
   sagittarius: "ธนู", capricorn: "มกร", aquarius: "กุมภ์", pisces: "มีน"
 };
 
-// Map of elements in Thai
 const ELEMENT_TH: Record<string, string> = {
   fire: "ไฟ", earth: "ดิน", air: "ลม", water: "น้ำ"
 };
@@ -23,8 +21,7 @@ export default function ReviewsPage() {
   const [reviews, setReviews] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [totalCount, setTotalCount] = useState(0);
-  
-  // Search & Filter State
+
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
   const [selectedSubCategory, setSelectedSubCategory] = useState("");
@@ -35,7 +32,6 @@ export default function ReviewsPage() {
   const [totalPages, setTotalPages] = useState(1);
   const [expandedScreenshots, setExpandedScreenshots] = useState<Record<string, boolean>>({});
 
-  // Fetch products for filtering options
   useEffect(() => {
     async function fetchProducts() {
       try {
@@ -55,7 +51,6 @@ export default function ReviewsPage() {
     fetchProducts();
   }, []);
 
-  // Fetch reviews based on search/filters
   const fetchReviews = async () => {
     setLoading(true);
     try {
@@ -93,7 +88,6 @@ export default function ReviewsPage() {
     fetchReviews();
   };
 
-  // Log click event for tracking CTR
   const handleCtaClick = async (reviewId: string, targetType: string, targetId: string) => {
     try {
       await fetch("/api/reviews/track", {
@@ -103,7 +97,7 @@ export default function ReviewsPage() {
           reviewId,
           targetType,
           targetId,
-          revenue: 38900 // Mock revenue value (e.g. Hero Product Price) for simulated conversion metrics
+          revenue: 38900
         })
       });
     } catch (err) {
@@ -111,16 +105,14 @@ export default function ReviewsPage() {
     }
   };
 
-  // Get active subcategories based on selected category
   const activeSubcategories = selectedCategory
     ? REVIEW_SUBCATEGORIES.filter(s => s.categorySlug === selectedCategory)
     : REVIEW_SUBCATEGORIES;
 
   return (
     <>
-      <NavBar />
+      <TopNav />
 
-      {/* Schema.org Rich Snippet JSON-LD */}
       {reviews.length > 0 && (
         <script
           type="application/ld+json"
@@ -128,9 +120,9 @@ export default function ReviewsPage() {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Product",
-              "name": "MigiJames Alchemical Jewelry",
+              "name": "MIGI & JAMES Personal Energy Jewelry",
               "image": "https://migijames.com/images/logo.png",
-              "description": "Sacred alchemical jewelry custom designed based on your star charts.",
+              "description": "Bespoke personal energy jewelry designed in alignment with your blueprint.",
               "aggregateRating": {
                 "@type": "AggregateRating",
                 "ratingValue": "4.9",
@@ -159,129 +151,127 @@ export default function ReviewsPage() {
         />
       )}
 
-      <main className="min-h-screen bg-[#FDFBF7] pt-28 pb-24 px-6 relative overflow-hidden">
-        {/* Decorative background gradients */}
-        <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-champagne-100/20 rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-champagne-200/10 rounded-full blur-[150px] pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto relative z-10">
-          
-          {/* Header Section */}
+      <main className="min-h-screen bg-gradient-to-b from-[#F4F6F8] via-[#FFFFFF] to-[#FAF8F5] pt-32 pb-28 px-6">
+        <div className="max-w-7xl mx-auto">
+          {/* Editorial Header */}
           <div className="text-center mb-16 max-w-3xl mx-auto">
-            <div className="text-[10px] tracking-[0.4em] font-bold text-champagne-600 uppercase mb-4 flex items-center justify-center gap-3">
-              <span className="w-8 h-px bg-champagne-300" />
-              Sacred Resonance
-              <span className="w-8 h-px bg-champagne-300" />
+            <div className="font-ui-atelier text-[11px] tracking-[2.5px] text-[#5A626A] flex items-center justify-center gap-4 mb-5">
+              <span className="w-8 h-px bg-black/15" />
+              CLIENT PERSPECTIVES
+              <span className="w-8 h-px bg-black/15" />
             </div>
-            <h1 className="font-prompt text-4xl md:text-5xl font-light text-ink-800 leading-tight mb-6">
-              บันทึกกระแส <em className="font-serif-italic text-champagne-600 not-italic">พลังงาน & ความก้าวหน้า</em>
+            <h1 className="font-display-atelier text-display-lg text-[#0A0A0A] mb-5">
+              REFLECTIONS OF ALIGNMENT
             </h1>
-            <p className="font-sans text-xs md:text-sm text-ink-600 leading-relaxed max-w-xl mx-auto">
-              เรื่องราวความสอดคล้องทางพลังงานและคำชื่นชมจากใจของครอบครัว MigiJames ที่ได้รับการคัดสรรพลังดาวและออกแบบอัญมณีคู่บารมีเฉพาะบุคคล
+            <p className="font-thai text-sm md:text-[15px] font-light text-[#5A626A] leading-relaxed max-w-xl mx-auto">
+              บันทึกเรื่องราวความสอดคล้องทางพลังงานและประสบการณ์จริงจากผู้ครอบครองผลงาน MIGI &amp; JAMES
             </p>
           </div>
 
-          {/* Search & Filter Panel */}
-          <div className="bg-white border border-champagne-200/60 rounded-2xl p-6 md:p-8 shadow-warm-xs mb-12">
+          {/* Search & Filter Panel (0px architectural frame) */}
+          <div className="bg-[#FAF8F5] border border-black/10 rounded-none shadow-none p-6 md:p-8 mb-12">
             <form onSubmit={handleSearchSubmit} className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
-              {/* Search Keyword */}
-              <div className="md:col-span-2 space-y-1.5">
-                <label className="block text-[10px] tracking-wider uppercase font-bold text-ink-500">ค้นหาเรื่องราว</label>
+              <div className="md:col-span-2 space-y-2">
+                <label className="block font-ui-atelier text-[10px] tracking-[2px] text-[#5A626A]">
+                  Search Stories
+                </label>
                 <div className="relative">
                   <input
                     type="text"
-                    placeholder="พิมพ์คำค้นหา (เช่น โชคลาภ, ได้เงินแสน, สวย)..."
+                    placeholder="ค้นหาเรื่องราว (เช่น ความนิ่ง, ภาวะผู้นำ, ความชัดเจน)..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-10 pr-4 py-3 rounded-full border border-champagne-200 bg-cream-50/20 focus:border-champagne-400 focus:outline-none font-sans text-xs h-10 transition-colors"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-none border border-black/15 bg-white text-[#0A0A0A] placeholder:text-[#5A626A]/60 focus:border-[#0A0A0A] focus:outline-none font-ui text-xs h-11 transition-colors"
                   />
                   <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                    <Search className="w-3.5 h-3.5 text-champagne-500" />
+                    <Search className="w-3.5 h-3.5 text-[#5A626A]" strokeWidth={1.5} />
                   </div>
                 </div>
               </div>
 
-              {/* Main Category */}
-              <div className="space-y-1.5">
-                <label className="block text-[10px] tracking-wider uppercase font-bold text-ink-500">หมวดหมู่หลัก</label>
+              <div className="space-y-2">
+                <label className="block font-ui-atelier text-[10px] tracking-[2px] text-[#5A626A]">
+                  Category
+                </label>
                 <select
                   value={selectedCategory}
                   onChange={(e) => {
                     setSelectedCategory(e.target.value);
-                    setSelectedSubCategory(""); // reset subcategory
+                    setSelectedSubCategory("");
                     setPage(1);
                   }}
-                  className="w-full px-3 py-2 rounded-lg border border-champagne-200 bg-white focus:border-champagne-400 focus:outline-none font-sans text-xs h-10 transition-colors"
+                  className="w-full px-3.5 py-2 rounded-none border border-black/15 bg-white text-[#0A0A0A] focus:border-[#0A0A0A] focus:outline-none font-ui text-xs h-11 transition-colors"
                 >
-                  <option value="">ทั้งหมด (All Categories)</option>
+                  <option value="">All Categories</option>
                   {REVIEW_CATEGORIES.map(c => (
                     <option key={c.slug} value={c.slug}>{c.nameEn} · {c.name}</option>
                   ))}
                 </select>
               </div>
 
-              {/* Action Submit */}
               <div>
                 <button
                   type="submit"
-                  className="w-full bg-ink-800 text-cream-50 py-3 rounded-full text-xs font-semibold uppercase tracking-wider h-10 hover:bg-champagne-600 transition-colors shadow-warm-sm flex items-center justify-center gap-1.5"
+                  className="w-full h-11 rounded-[99px] bg-transparent border border-[#0A0A0A] text-[#0A0A0A] font-ui-atelier text-[11px] tracking-[2px] hover:bg-[#0A0A0A] hover:text-white transition-colors duration-300 flex items-center justify-center gap-2"
                 >
-                  <Filter className="w-3.5 h-3.5" />
-                  ค้นหา & คัดกรอง
+                  <Filter className="w-3.5 h-3.5" strokeWidth={1.5} />
+                  Filter Stories
                 </button>
               </div>
             </form>
 
-            {/* Expanded Filters */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4 pt-4 border-t border-champagne-100">
-              {/* Sub Category */}
-              <div className="space-y-1.5">
-                <label className="block text-[10px] tracking-wider uppercase font-bold text-ink-400">หมวดหมู่ย่อย</label>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5 pt-5 border-t border-black/10">
+              <div className="space-y-2">
+                <label className="block font-ui-atelier text-[10px] tracking-[2px] text-[#5A626A]">
+                  Subcategory
+                </label>
                 <select
                   value={selectedSubCategory}
                   onChange={(e) => {
                     setSelectedSubCategory(e.target.value);
                     setPage(1);
                   }}
-                  className="w-full px-3 py-2 rounded-lg border border-champagne-200 bg-white focus:border-champagne-400 focus:outline-none font-sans text-xs h-10 transition-colors"
+                  className="w-full px-3.5 py-2 rounded-none border border-black/15 bg-white text-[#0A0A0A] focus:border-[#0A0A0A] focus:outline-none font-ui text-xs h-11 transition-colors"
                 >
-                  <option value="">ทั้งหมด (All Subcategories)</option>
+                  <option value="">All Subcategories</option>
                   {activeSubcategories.map(s => (
                     <option key={s.slug} value={s.slug}>{s.nameEn} · {s.name}</option>
                   ))}
                 </select>
               </div>
 
-              {/* Rating */}
-              <div className="space-y-1.5">
-                <label className="block text-[10px] tracking-wider uppercase font-bold text-ink-400">คะแนนรีวิว</label>
+              <div className="space-y-2">
+                <label className="block font-ui-atelier text-[10px] tracking-[2px] text-[#5A626A]">
+                  Rating
+                </label>
                 <select
                   value={selectedRating}
                   onChange={(e) => {
                     setSelectedRating(e.target.value);
                     setPage(1);
                   }}
-                  className="w-full px-3 py-2 rounded-lg border border-champagne-200 bg-white focus:border-champagne-400 focus:outline-none font-sans text-xs h-10 transition-colors"
+                  className="w-full px-3.5 py-2 rounded-none border border-black/15 bg-white text-[#0A0A0A] focus:border-[#0A0A0A] focus:outline-none font-ui text-xs h-11 transition-colors"
                 >
-                  <option value="">ทั้งหมด (All Ratings)</option>
-                  <option value="5">★★★★★ (5 Stars)</option>
-                  <option value="4">★★★★☆ (4 Stars)</option>
-                  <option value="3">★★★☆☆ (3 Stars)</option>
+                  <option value="">All Ratings</option>
+                  <option value="5">5 / 5</option>
+                  <option value="4">4 / 5</option>
+                  <option value="3">3 / 5</option>
                 </select>
               </div>
 
-              {/* Linked Product */}
-              <div className="space-y-1.5">
-                <label className="block text-[10px] tracking-wider uppercase font-bold text-ink-400">สินค้าที่อ้างอิง</label>
+              <div className="space-y-2">
+                <label className="block font-ui-atelier text-[10px] tracking-[2px] text-[#5A626A]">
+                  Collection Piece
+                </label>
                 <select
                   value={selectedProduct}
                   onChange={(e) => {
                     setSelectedProduct(e.target.value);
                     setPage(1);
                   }}
-                  className="w-full px-3 py-2 rounded-lg border border-champagne-200 bg-white focus:border-champagne-400 focus:outline-none font-sans text-xs h-10 transition-colors"
+                  className="w-full px-3.5 py-2 rounded-none border border-black/15 bg-white text-[#0A0A0A] focus:border-[#0A0A0A] focus:outline-none font-ui text-xs h-11 transition-colors"
                 >
-                  <option value="">ทั้งหมด (All Products)</option>
+                  <option value="">All Pieces</option>
                   {products.map(p => (
                     <option key={p.id} value={p.id}>{p.name_th}</option>
                   ))}
@@ -290,37 +280,56 @@ export default function ReviewsPage() {
             </div>
           </div>
 
-          {/* Active Category Meta Headers */}
+          {/* Active Category Badges (0px) */}
           {selectedCategory && (
-            <div className="mb-6 flex flex-wrap gap-2 animate-fade-in">
-              <span className="bg-champagne-100 border border-champagne-200 px-3 py-1 rounded-full text-xs text-champagne-800 font-semibold flex items-center gap-1.5">
-                ✦ {REVIEW_CATEGORIES.find(c => c.slug === selectedCategory)?.nameEn}
-                <button onClick={() => setSelectedCategory("")} className="hover:text-red-500 font-bold ml-1">×</button>
+            <div className="mb-8 flex flex-wrap gap-2">
+              <span className="bg-[#F4F6F8] border border-black/15 px-3.5 py-1.5 rounded-none font-ui-atelier text-[10px] tracking-[2px] text-[#0A0A0A] flex items-center gap-2">
+                {REVIEW_CATEGORIES.find(c => c.slug === selectedCategory)?.nameEn}
+                <button
+                  type="button"
+                  onClick={() => setSelectedCategory("")}
+                  aria-label="Clear category filter"
+                  className="text-[#5A626A] hover:text-[#0A0A0A] ml-1"
+                >
+                  ×
+                </button>
               </span>
               {selectedSubCategory && (
-                <span className="bg-ink-800 text-cream-50 px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1.5">
-                  ✦ {REVIEW_SUBCATEGORIES.find(s => s.slug === selectedSubCategory)?.name}
-                  <button onClick={() => setSelectedSubCategory("")} className="hover:text-champagne-300 font-bold ml-1">×</button>
+                <span className="bg-[#0A0A0A] text-white px-3.5 py-1.5 rounded-none font-ui-atelier text-[10px] tracking-[2px] flex items-center gap-2">
+                  {REVIEW_SUBCATEGORIES.find(s => s.slug === selectedSubCategory)?.name}
+                  <button
+                    type="button"
+                    onClick={() => setSelectedSubCategory("")}
+                    aria-label="Clear subcategory filter"
+                    className="text-white/70 hover:text-white ml-1"
+                  >
+                    ×
+                  </button>
                 </span>
               )}
             </div>
           )}
 
-          {/* Loading Vibe */}
+          {/* Loading / Empty / Grid */}
           {loading ? (
             <div className="py-24 text-center space-y-4">
-              <Sparkles className="w-8 h-8 animate-spin text-champagne-500 mx-auto" />
-              <p className="font-serif text-sm italic text-ink-500">กำลังดึงคลื่นพลังงานประทับใจ...</p>
+              <div className="w-6 h-6 border border-[#0A0A0A] border-t-transparent rounded-full animate-spin mx-auto" />
+              <p className="font-ui-atelier text-[11px] tracking-[2px] text-[#5A626A]">
+                Loading Client Perspectives
+              </p>
             </div>
           ) : reviews.length === 0 ? (
-            <div className="py-24 text-center border border-dashed border-champagne-300 bg-white rounded-2xl p-8 max-w-xl mx-auto space-y-4">
-              <p className="font-serif text-base font-bold text-ink-800">ไม่พบเรื่องราวความประทับใจที่ตรงกับเงื่อนไข</p>
-              <p className="font-sans text-xs text-ink-500">ท่านสามารถลองปรับเป้าหมาย ค้นหาด้วยคำอื่น หรือเลือกหมวดหมู่อื่นเพื่อเชื่อมโยงความถี่พลังงานเพิ่มเติมได้ค่ะ</p>
+            <div className="py-24 text-center border border-black/15 bg-[#FAF8F5] rounded-none p-10 max-w-xl mx-auto space-y-4">
+              <p className="font-display-atelier text-xl text-[#0A0A0A]">
+                No Matching Stories
+              </p>
+              <p className="font-thai text-xs font-light text-[#5A626A] leading-relaxed">
+                ไม่พบเรื่องราวที่ตรงกับเงื่อนไขการค้นหา ลองปรับหมวดหมู่หรือคำค้นหาเพิ่มเติมได้ค่ะ
+              </p>
             </div>
           ) : (
             <>
-              {/* Reviews Grid */}
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-14">
                 {reviews.map((r) => {
                   const subCat = REVIEW_SUBCATEGORIES.find(s => s.slug === r.sub_category);
                   const category = REVIEW_CATEGORIES.find(c => c.slug === r.primary_category);
@@ -329,158 +338,144 @@ export default function ReviewsPage() {
                   return (
                     <article
                       key={r.id}
-                      className="bg-white border border-[#EBE7DF] rounded-3xl p-8 shadow-warm-xs hover:shadow-champagne-sm transition-all duration-300 flex flex-col justify-between relative overflow-hidden group"
+                      className="bg-[#F4F6F8] border border-black/10 hover:border-[#0A0A0A] rounded-none shadow-none p-8 transition-colors duration-300 flex flex-col justify-between"
                     >
-                      {/* Quiet Luxury subtle background gradient hover */}
-                      <div className="absolute top-0 right-0 w-36 h-36 bg-[#FAF7F0] rounded-full blur-[30px] opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
-
-                      <div className="space-y-5 relative z-10">
-                        {/* Rating Stars & Category Badge */}
-                        <div className="flex justify-between items-center">
-                          <div className="flex text-amber-500 gap-0.5">
+                      <div className="space-y-5">
+                        {/* Rating & Category */}
+                        <div className="flex justify-between items-center pb-4 border-b border-black/10">
+                          <div className="flex text-[#0A0A0A] gap-1">
                             {Array.from({ length: r.rating }).map((_, i) => (
-                              <Star key={i} className="w-3.5 h-3.5 fill-current" />
+                              <Star key={i} className="w-3 h-3 fill-current" />
                             ))}
                           </div>
                           <div className="flex gap-2 items-center">
                             {category && (
-                              <span 
-                                className="text-[8px] uppercase tracking-[0.15em] font-bold px-2 py-0.5 rounded-sm"
-                                style={{ backgroundColor: category.color, color: "#6E6350" }}
-                              >
+                              <span className="font-ui-atelier text-[9px] tracking-[1.5px] px-2.5 py-1 rounded-none border border-black/15 bg-white text-[#0A0A0A]">
                                 {category.nameEn}
                               </span>
                             )}
                             {r.is_verified !== false && (
-                              <span className="flex items-center gap-1 text-[#8C7A5C] text-[8px] tracking-wider uppercase font-semibold">
-                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                              <span className="font-ui-atelier text-[9px] tracking-[1.5px] text-[#5A626A]">
                                 Verified
                               </span>
                             )}
                           </div>
                         </div>
 
-                        {/* AI Generated Headline / Title */}
-                        <div>
-                          <h3 className="font-serif text-lg font-light text-[#2C2416] leading-snug group-hover:text-champagne-750 transition-colors">
-                            <Link href={`/reviews/${r.slug || r.id}`} className="hover:underline">
-                              “{r.ai_headline || r.title}”
-                            </Link>
-                          </h3>
-                        </div>
+                        {/* Headline */}
+                        <h3 className="font-display text-xl font-light text-[#0A0A0A] leading-snug tracking-wide">
+                          <Link href={`/reviews/${r.slug || r.id}`} className="hover:opacity-70 transition-opacity">
+                            “{r.ai_headline || r.title}”
+                          </Link>
+                        </h3>
 
-                        {/* AI Generated Summary (max 70 words) */}
+                        {/* AI Summary */}
                         {r.ai_summary && (
-                          <p className="text-[11.5px] text-[#5C5240] leading-relaxed italic border-l border-[#D4AF37] pl-3">
+                          <p className="font-thai text-xs font-light text-[#5A626A] leading-relaxed border-l border-black/25 pl-3.5">
                             {r.ai_summary}
                           </p>
                         )}
 
-                        {/* Key Results highlights */}
+                        {/* Key Results */}
                         {r.key_results && r.key_results.length > 0 && (
                           <div className="flex flex-wrap gap-1.5 pt-1">
                             {r.key_results.map((res: string, idx: number) => (
-                              <span key={idx} className="bg-[#FAF8F5] border border-[#EBE7DF] text-[#6E6350] text-[9.5px] font-medium px-2 py-0.5 rounded-sm">
+                              <span
+                                key={idx}
+                                className="bg-white border border-black/10 text-[#0A0A0A] text-[10px] font-light px-2.5 py-1 rounded-none"
+                              >
                                 {res}
                               </span>
                             ))}
                           </div>
                         )}
 
-                        {/* Original Customer Voice */}
-                        <div className="pt-3 border-t border-champagne-100">
-                          <p className="font-sans text-xs text-[#6E6350] leading-relaxed line-clamp-3 font-light">
+                        {/* Customer Voice */}
+                        <div className="pt-3 border-t border-black/10">
+                          <p className="font-thai text-xs text-[#5A626A] leading-relaxed line-clamp-3 font-light">
                             {r.content}
                           </p>
                         </div>
 
-                        {/* Evidence Collapsible (original Messenger screenshot) */}
+                        {/* Evidence Collapsible */}
                         {r.original_screenshot_url && (
-                          <div className="border border-[#EBE7DF] rounded-xl overflow-hidden bg-[#FAF8F5]/50 mt-3">
+                          <div className="border border-black/15 rounded-none overflow-hidden bg-white mt-3">
                             <button
                               type="button"
                               onClick={() => setExpandedScreenshots(prev => ({ ...prev, [r.id]: !prev[r.id] }))}
-                              className="w-full flex justify-between items-center px-4 py-2 bg-[#EBE7DF]/30 text-[#6E6350] hover:bg-[#EBE7DF]/40 transition-colors text-[9.5px] font-bold tracking-wider"
+                              className="w-full flex justify-between items-center px-4 py-2.5 bg-[#FAF8F5] text-[#0A0A0A] hover:bg-white transition-colors font-ui-atelier text-[9.5px] tracking-[1.5px]"
                             >
-                              <span>ดูบทสนทนาต้นฉบับ (Evidence)</span>
-                              <span>{expandedScreenshots[r.id] ? "▲ ซ่อน" : "▼ แสดงแชทหลักฐาน"}</span>
+                              <span>Original Evidence</span>
+                              <span>{expandedScreenshots[r.id] ? "Hide" : "View"}</span>
                             </button>
                             {expandedScreenshots[r.id] && (
-                              <div className="p-3 border-t border-[#EBE7DF]/60 bg-[#FAF8F5] flex justify-center">
+                              <div className="p-3 border-t border-black/10 bg-white flex justify-center">
                                 <img
                                   src={r.original_screenshot_url}
-                                  alt="Original chat conversation evidence"
-                                  className="max-h-[250px] object-contain rounded shadow-xs"
+                                  alt="Original conversation evidence"
+                                  className="max-h-[250px] object-contain rounded-none"
                                 />
                               </div>
                             )}
                           </div>
                         )}
 
-                        {/* Additional Gallery images */}
+                        {/* Gallery Thumbnails */}
                         {r.media && r.media.length > 0 && (
-                          <div className="grid grid-cols-4 gap-1.5 pt-1">
+                          <div className="grid grid-cols-4 gap-2 pt-1">
                             {r.media.slice(0, 4).map((med: any) => (
-                              <div key={med.id} className="relative aspect-square rounded overflow-hidden bg-cream-50 border border-champagne-200/40">
-                                <img src={med.url} alt="Review attachment photo" className="w-full h-full object-cover" />
+                              <div key={med.id} className="relative aspect-square rounded-none overflow-hidden bg-white border border-black/10">
+                                <img src={med.url} alt="Review attachment" className="w-full h-full object-cover" />
                               </div>
                             ))}
                           </div>
                         )}
 
-                        {/* Related Product Connection */}
+                        {/* Linked Product */}
                         {linkedProduct && (
-                          <div className="bg-[#FAF8F5] border border-[#EBE7DF] rounded-xl p-3 flex gap-3 mt-4">
-                            <div className="w-10 h-10 rounded bg-white border border-[#EBE7DF]/60 flex items-center justify-center flex-shrink-0 overflow-hidden text-[9px] text-[#A8987E]">
-                              ✦
+                          <div className="bg-[#FAF8F5] border border-black/10 rounded-none p-3.5 flex items-center justify-between gap-3 mt-4">
+                            <div className="min-w-0">
+                              <div className="truncate font-thai text-xs font-normal text-[#0A0A0A]">{linkedProduct.name_th}</div>
+                              <span className="font-ui text-[11px] font-light text-[#5A626A]">฿{Number(linkedProduct.price).toLocaleString()}</span>
                             </div>
-                            <div className="flex-1 min-w-0 flex flex-col justify-between">
-                              <div className="truncate text-[10.5px] font-bold text-[#2C2416]">{linkedProduct.name_th}</div>
-                              <div className="flex justify-between items-center mt-1">
-                                <span className="text-[10px] font-serif text-[#8C7A5C]">฿{Number(linkedProduct.price).toLocaleString()}</span>
-                                <Link 
-                                  href={`/products/${linkedProduct.slug || "naga-diamond-ring"}`}
-                                  className="text-[8.5px] font-bold uppercase tracking-wider text-[#A8987E] hover:underline"
-                                >
-                                  View Product
-                                </Link>
-                              </div>
-                            </div>
+                            <Link
+                              href={`/products/${linkedProduct.slug || "naga-diamond-ring"}`}
+                              className="font-ui-atelier text-[9.5px] tracking-[1.5px] text-[#0A0A0A] hover:opacity-65 flex-shrink-0"
+                            >
+                              View Piece
+                            </Link>
                           </div>
                         )}
                       </div>
 
-                      {/* Footer: User ID & Campaign CTA */}
-                      <div className="border-t border-[#EBE7DF] pt-4 mt-6 space-y-4">
+                      {/* Card Footer */}
+                      <div className="border-t border-black/10 pt-5 mt-6 space-y-4">
                         <div className="flex justify-between items-center text-xs">
                           <div>
-                            <div className="font-bold text-[#2C2416]">{r.client_name}</div>
+                            <div className="font-ui text-xs font-normal text-[#0A0A0A]">{r.client_name}</div>
                             {r.client_zodiac && (
-                              <div className="text-[9.5px] text-[#A8987E] mt-0.5">
+                              <div className="font-thai text-[10px] font-light text-[#5A626A] mt-0.5">
                                 ราศี{ZODIAC_TH[r.client_zodiac] || r.client_zodiac} · ธาตุ{ELEMENT_TH[r.client_element] || r.client_element}
                               </div>
                             )}
                           </div>
-                          
-                          {/* More Details link */}
-                          <Link 
+
+                          <Link
                             href={`/reviews/${r.slug || r.id}`}
-                            className="text-[9.5px] font-bold text-champagne-700 hover:text-champagne-850 flex items-center gap-0.5 group/link"
+                            className="font-ui-atelier text-[10px] tracking-[1.5px] text-[#0A0A0A] hover:opacity-65 flex items-center gap-1"
                           >
-                            อ่านรีวิวเต็ม
-                            <ChevronRight className="w-3 h-3 transition-transform group-hover/link:translate-x-0.5" />
+                            Read Story
+                            <ChevronRight className="w-3 h-3" strokeWidth={1.5} />
                           </Link>
                         </div>
 
-                        {/* CTA button links */}
                         {subCat && (
                           <Link
                             href={r.recommended_sale_page || subCat.salePage}
                             onClick={() => handleCtaClick(r.id, "sale_page", r.recommended_sale_page || subCat.salePage)}
-                            className="w-full py-2.5 bg-[#2C2416] text-[#FAF8F5] rounded-xl text-[9.5px] font-bold uppercase tracking-widest text-center block hover:bg-champagne-950 transition-colors shadow-warm-xs flex items-center justify-center gap-1.5"
+                            className="w-full py-3 rounded-[99px] bg-transparent border border-[#0A0A0A] text-[#0A0A0A] font-ui-atelier text-[10px] tracking-[2px] text-center block hover:bg-[#0A0A0A] hover:text-white transition-colors duration-300"
                           >
-                            <Gem className="w-3 h-3 text-[#D4AF37]" />
-                            เชื่อมโยงรับพลังงานชิ้นนี้ ✦
+                            Explore Aligned Piece
                           </Link>
                         )}
                       </div>
@@ -489,31 +484,32 @@ export default function ReviewsPage() {
                 })}
               </div>
 
-              {/* Pagination Controls */}
+              {/* Pagination */}
               {totalPages > 1 && (
-                <div className="flex items-center justify-center gap-2 mt-8">
+                <div className="flex items-center justify-center gap-4 mt-10">
                   <button
+                    type="button"
                     disabled={page === 1}
                     onClick={() => setPage(page - 1)}
-                    className="px-4 py-2 border border-champagne-200 rounded-full font-sans text-xs text-ink-650 hover:bg-cream-50 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="px-6 py-2.5 border border-[#0A0A0A] rounded-[99px] bg-transparent font-ui-atelier text-[10px] tracking-[2px] text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white transition-colors disabled:opacity-35 disabled:cursor-not-allowed"
                   >
-                    ก่อนหน้า
+                    Previous
                   </button>
-                  <span className="font-sans text-xs text-ink-500 px-3">
-                    หน้า {page} จาก {totalPages}
+                  <span className="font-ui-atelier text-[11px] tracking-[2px] text-[#5A626A] px-2">
+                    {page} / {totalPages}
                   </span>
                   <button
+                    type="button"
                     disabled={page === totalPages}
                     onClick={() => setPage(page + 1)}
-                    className="px-4 py-2 border border-champagne-200 rounded-full font-sans text-xs text-ink-650 hover:bg-cream-50 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="px-6 py-2.5 border border-[#0A0A0A] rounded-[99px] bg-transparent font-ui-atelier text-[10px] tracking-[2px] text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white transition-colors disabled:opacity-35 disabled:cursor-not-allowed"
                   >
-                    ถัดไป
+                    Next
                   </button>
                 </div>
               )}
             </>
           )}
-
         </div>
       </main>
 

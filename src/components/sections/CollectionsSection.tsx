@@ -70,13 +70,13 @@ export default function CollectionsSection() {
     <section
       id="collections"
       aria-labelledby="collections-heading"
-      className="bg-[#FFFFFF] text-[#0A0A0A] py-24 md:py-32 px-6 border-t border-black/15"
+      className="bg-[#F4F6F8] text-[#0A0A0A] py-24 md:py-32 px-6 border-t border-black/10"
     >
       <div className="max-w-7xl mx-auto">
         {/* Minimal Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16">
           <div>
-            <p className="font-ui-atelier text-[11px] text-[#666666] tracking-[2.5px] mb-3">
+            <p className="font-ui-atelier text-[11px] text-[#5A626A] tracking-[2.5px] mb-3">
               THE ATELIER ARCHIVE
             </p>
             <h2
@@ -86,16 +86,16 @@ export default function CollectionsSection() {
               FIVE ENERGY COLLECTIONS
             </h2>
           </div>
-          <p className="font-ui font-light text-[15px] text-[#666666] max-w-md leading-relaxed">
+          <p className="font-ui font-light text-[15px] text-[#5A626A] max-w-md leading-relaxed">
             Five distinct frequencies of bespoke fine jewelry designed for inner flow.
           </p>
         </div>
 
         {/* 0px Architectural Gallery Panel */}
-        <div className="bg-[#F5F5F5] border border-black/15 rounded-none shadow-none overflow-hidden">
+        <div className="bg-[#FAF8F5] border border-black/10 rounded-none shadow-none overflow-hidden">
           {/* Tab Bar */}
-          <div className="border-b border-black/15 bg-[#FFFFFF]">
-            <div className="flex overflow-x-auto no-scrollbar divide-x divide-black/15">
+          <div className="border-b border-black/10 bg-[#FFFFFF]">
+            <div className="flex overflow-x-auto no-scrollbar divide-x divide-black/10">
               {LUXURY_COLLECTIONS.map((tab) => {
                 const isActive = tab.id === activeTab;
                 return (
@@ -105,8 +105,8 @@ export default function CollectionsSection() {
                     onClick={() => setActiveTab(tab.id)}
                     className={`flex-1 min-w-[140px] px-5 py-4 font-ui-atelier text-[11px] tracking-[2px] rounded-none transition-colors duration-300 cursor-pointer focus:outline-none ${
                       isActive
-                        ? "bg-[#F5F5F5] text-[#0A0A0A] border-b-2 border-b-[#0A0A0A]"
-                        : "bg-[#FFFFFF] text-[#666666] hover:text-[#0A0A0A]"
+                        ? "bg-[#FAF8F5] text-[#0A0A0A] border-b-2 border-b-[#0A0A0A]"
+                        : "bg-[#FFFFFF] text-[#5A626A] hover:bg-[#FAF8F5] hover:text-[#0A0A0A]"
                     }`}
                   >
                     {tab.name}
@@ -119,7 +119,7 @@ export default function CollectionsSection() {
           {/* Visual-First Showcase */}
           <div className="grid lg:grid-cols-12 gap-0 items-stretch">
             {/* Left: Full-Bleed 0px Photography */}
-            <div className="lg:col-span-7 relative aspect-[4/3] lg:aspect-auto lg:min-h-[520px] overflow-hidden rounded-none border-b lg:border-b-0 lg:border-r border-black/15 bg-[#FFFFFF] group">
+            <div className="lg:col-span-7 relative aspect-[4/3] lg:aspect-auto lg:min-h-[520px] overflow-hidden rounded-none border-b lg:border-b-0 lg:border-r border-black/10 bg-[#FAF8F5] group">
               <img
                 src={current.image}
                 alt={current.alt}
@@ -128,8 +128,8 @@ export default function CollectionsSection() {
             </div>
 
             {/* Right: Minimal Editorial Copy */}
-            <div className="lg:col-span-5 flex flex-col justify-center p-8 sm:p-12 lg:p-14 bg-[#F5F5F5]">
-              <p className="font-ui-atelier text-[10px] text-[#666666] tracking-[2px] mb-4">
+            <div className="lg:col-span-5 flex flex-col justify-center p-8 sm:p-12 lg:p-14 bg-[#FAF8F5]">
+              <p className="font-ui-atelier text-[10px] text-[#5A626A] tracking-[2px] mb-4">
                 {current.eyebrow}
               </p>
 
@@ -137,12 +137,12 @@ export default function CollectionsSection() {
                 {current.name}
               </h3>
 
-              <p className="font-ui font-light text-[15px] text-[#666666] leading-relaxed mb-8">
+              <p className="font-ui font-light text-[15px] text-[#5A626A] leading-relaxed mb-8">
                 {current.tagline}
               </p>
 
-              <div className="border-t border-black/15 pt-6 mb-10">
-                <p className="font-ui-atelier text-[10px] text-[#666666] tracking-[2px] mb-1">
+              <div className="border-t border-black/10 pt-6 mb-10">
+                <p className="font-ui-atelier text-[10px] text-[#5A626A] tracking-[2px] mb-1">
                   BESPOKE COMMISSION
                 </p>
                 <p className="font-display text-2xl font-light tracking-[2px] text-[#0A0A0A]">

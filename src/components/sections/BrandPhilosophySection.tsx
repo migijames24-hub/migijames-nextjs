@@ -5,7 +5,7 @@ export default function BrandPhilosophySection() {
     <section
       id="philosophy"
       aria-labelledby="philosophy-heading"
-      className="relative min-h-[85vh] md:min-h-screen w-full overflow-hidden bg-[#FAF8F5] text-[#0A0A0A] flex flex-col justify-end border-t border-black/15"
+      className="relative min-h-[85vh] w-full overflow-hidden bg-[#FAF8F5] text-[#0A0A0A] flex flex-col items-center justify-center text-center border-t border-black/10"
     >
       {/* Full-Bleed Editorial Photography */}
       <img
@@ -14,37 +14,47 @@ export default function BrandPhilosophySection() {
         className="absolute inset-0 h-full w-full object-cover object-center"
       />
 
-      {/* Luminous Warm Ivory Veil */}
+      {/* Luminous Cool-Warm Pure-Energy Veil */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-[#FAF8F5]/95 via-[#FAF8F5]/65 to-[#FAF8F5]/30 pointer-events-none"
+        className="absolute inset-0 bg-gradient-to-b from-[#F4F6F8]/70 via-[#FAF8F5]/45 to-[#FAF8F5]/80 pointer-events-none"
       />
 
-      {/* Minimal Bottom-Third Editorial Content */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 pb-16 md:pb-24">
-        <div className="max-w-2xl">
-          <p className="font-ui text-[11px] font-light uppercase tracking-[2.5px] text-[#666666] mb-4">
-            BRAND PHILOSOPHY
-          </p>
+      {/* Left-Side Subtle Vertical Chapter Dots */}
+      <div
+        aria-hidden="true"
+        className="hidden md:flex flex-col items-center gap-3 absolute left-8 top-1/2 -translate-y-1/2 z-10"
+      >
+        <span className="h-1.5 w-1.5 rounded-full bg-[#0A0A0A]/35" />
+        <span className="h-3 w-3 rounded-full border border-[#0A0A0A] flex items-center justify-center">
+          <span className="h-1 w-1 rounded-full bg-[#0A0A0A]" />
+        </span>
+        <span className="h-1.5 w-1.5 rounded-full bg-[#0A0A0A]/35" />
+      </div>
 
-          <h2
-            id="philosophy-heading"
-            className="font-display-atelier text-[36px] md:text-[56px] font-light uppercase leading-[1.1] tracking-[2.5px] text-[#0A0A0A] mb-4"
-          >
-            THE FOUR PILLARS
-          </h2>
+      {/* Centered Editorial Stack */}
+      <div className="relative z-10 w-full max-w-3xl mx-auto px-6 md:px-12 py-20">
+        <p className="font-ui text-[11px] font-light uppercase tracking-[3px] text-[#5A626A] mb-4">
+          MIGI &amp; JAMES PRESENTS
+        </p>
 
-          <p className="font-ui text-[15px] md:text-[17px] font-light text-[#0A0A0A]/80 leading-relaxed mb-8">
-            Discover, Unlock, Align, and Flow — true luxury is living in alignment with who you are.
-          </p>
+        <h2
+          id="philosophy-heading"
+          className="font-display-atelier text-[38px] md:text-[58px] font-light uppercase leading-[1.08] tracking-[3px] text-[#0A0A0A] mb-5"
+        >
+          THE FOUR PILLARS
+        </h2>
 
-          <Link
-            href="/philosophy"
-            className="inline-flex items-center justify-center px-9 py-3.5 rounded-[99px] bg-transparent border border-[#0A0A0A] text-[#0A0A0A] font-ui text-[12px] font-normal uppercase tracking-[2px] transition-colors duration-300 hover:bg-[#0A0A0A] hover:text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F5]"
-          >
-            DISCOVER NOW
-          </Link>
-        </div>
+        <p className="font-ui text-[15px] md:text-[17px] font-light text-[#0A0A0A]/80 leading-relaxed max-w-xl mx-auto mb-9">
+          Discover, Unlock, Align, and Flow — true luxury is living in alignment with who you are.
+        </p>
+
+        <Link
+          href="/philosophy"
+          className="inline-flex items-center justify-center px-10 py-3.5 rounded-[99px] bg-transparent border border-[#0A0A0A] text-[#0A0A0A] font-ui text-[12px] font-normal uppercase tracking-[2px] transition-colors duration-300 hover:bg-[#0A0A0A] hover:text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-[#0A0A0A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F5]"
+        >
+          DISCOVER NOW
+        </Link>
       </div>
     </section>
   );

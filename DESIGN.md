@@ -15,7 +15,7 @@
 | **Core Tagline** | *"Discover Your Energy. Unlock Your Potential. Live in Your Flow."* |
 | **Philosophy** | *"Because true luxury is living in alignment with who you are."* |
 | **Primary Target Audience** | Successful women and female executives seeking inner alignment and next-level flow. |
-| **Aesthetic Direction** | **Light Digital Atelier** — gallery-grade white canvas (`#FFFFFF`), whisper-thin dark hairlines (`rgba(0, 0, 0, 0.15)`), generous negative space, and zero visual noise. Product photography carries all natural color; UI chrome remains strictly monochromatic. Full-bleed dark media sections (such as `AtelierHero`) use inverted `#FFFFFF` typography over chiaroscuro video scrims for legibility. |
+| **Aesthetic Direction** | **Rolls-Royce Light Cool–Warm Digital Atelier** — gallery-grade white canvas (`#FFFFFF`) harmonized with Cool Mist (`#F4F6F8`) and Warm Ivory (`#FAF8F5`) surfaces to evoke calm, pure, luminous energy. Whisper-thin hairlines (`rgba(0, 0, 0, 0.12)`–`0.15`), generous negative space, and zero visual noise. Visual-first editorial chapters use centered typography over full-bleed photography/video with luminous cool-warm veils (`from-[#F4F6F8]/70 via-[#FAF8F5]/45 to-[#FAF8F5]/80`); detailed storytelling lives on dedicated inner pages (`/philosophy`, `/bespoke`, `/collections/[slug]`, `/reviews`). |
 
 ### Voice & Editorial Guardrails
 - **Tone:** Composed, sovereign, intelligent, and unhurried. Speak as a private bespoke atelier, never as an e-commerce storefront.
@@ -24,20 +24,22 @@
 
 ---
 
-## 2. Strict Monochromatic Color System (Light Digital Atelier)
+## 2. Primary Theme: Rolls-Royce Light Cool–Warm Palette
 
-**Rule:** Zero brand accent colors in UI chrome. No champagne, gold, rose, or status-color fills in buttons, badges, or cards. All UI surfaces, typography, borders, and controls are strictly achromatic.
+**Rule:** Zero saturated brand accent colors or heavy dark-mode blocks in UI chrome. Surfaces alternate gently between Pure White (`#FFFFFF`), Cool Mist (`#F4F6F8`), and Warm Ivory (`#FAF8F5`) to convey pure, serene energy. All typography, borders, and controls remain strictly achromatic (`#0A0A0A`, `#5A626A`, `#666666`).
 
 | Token | CSS Variable | Hex / Value | Tailwind Role | Usage |
 | :--- | :--- | :--- | :--- | :--- |
 | **Canvas** | `--color-canvas` | `#FFFFFF` | `bg-canvas` (`#FFFFFF`) | Primary page background (`body`), editorial sections |
-| **Surface-1** | `--color-surface-1` | `#F5F5F5` | `bg-surface-1` (`#F5F5F5`) | Elevated architectural panels, cards, drawers, modal surfaces |
+| **Cool Mist** | `--color-cool-mist` | `#F4F6F8` | `bg-cool-mist` (`#F4F6F8`) | Cool-toned gallery bands, cards, collection showcases, footer |
+| **Warm Ivory** | `--color-warm-ivory` | `#FAF8F5` | `bg-warm-ivory` (`#FAF8F5`) | Warm pure-energy bands, ritual canvas, scrolled TopNav glass, story frames |
+| **Surface-1** | `--color-surface-1` | `#F5F5F5` | `bg-surface-1` (`#F5F5F5`) | Elevated architectural panels, neutral frames |
 | **Ink** | `--color-ink` | `#0A0A0A` | `text-ink` (`#0A0A0A`) | Primary headings, body copy, active navigation, CTA borders & text |
-| **Ink Muted** | `--color-ink-muted` | `#666666` | `text-ink-muted` (`#666666`) | Secondary copy, captions, metadata, inactive nav states |
-| **Ink Subtle** | `--color-ink-subtle` | `#E5E5E5` | `text-ink-subtle` / `border-ink-subtle` | Subtle structural ink, low-emphasis dividers, skeleton/placeholder fills |
-| **Hairline** | `--color-hairline` | `rgba(0, 0, 0, 0.15)` | `border-hairline` | `1px` architectural borders, section dividers, card frames, grid seams |
+| **Ink Muted** | `--color-ink-muted` | `#5A626A` / `#666666` | `text-ink-muted` | Secondary copy, captions, metadata, inactive nav states |
+| **Ink Subtle** | `--color-ink-subtle` | `#E5E5E5` | `text-ink-subtle` / `border-ink-subtle` | Subtle structural ink, low-emphasis dividers |
+| **Hairline** | `--color-hairline` | `rgba(0, 0, 0, 0.15)` | `border-hairline` | `1px` architectural borders, section dividers, card frames |
 
-> **Media Overlay Exception:** Over full-bleed dark video/photography (e.g., `AtelierHero` and unscrolled `TopNav`), use `#FFFFFF` ink and `rgba(255, 255, 255, 0.6)`–`#FFFFFF` Ghost Pill borders for high-contrast legibility.
+> **Media Overlay Note:** Over full-bleed hero video (`AtelierHero` and unscrolled `TopNav`), use `#FFFFFF` ink with a gentle scrim (`from-black/55 via-black/15 to-black/25`). Over full-bleed photo chapters (`BrandPhilosophySection`, `BespokeSection`), use a luminous cool-warm veil (`from-[#F4F6F8]/70 via-[#FAF8F5]/45 to-[#FAF8F5]/80`) with `#0A0A0A` ink.
 
 ---
 
