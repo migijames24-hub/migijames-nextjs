@@ -2,59 +2,73 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── Design Tokens ─────────────────────────────────────────────────── */
+/* ── Digital Atelier Design Tokens ─────────────────────────────────── */
 :root {
-  --color-cream:        #F8F4EE;
-  --color-cream-2:      #F2EBE0;
-  --color-champagne:    #C9A884;
-  --color-champagne-dk: #9B7A57;
-  --color-ink:          #2C2420;
-  --color-ink-muted:    #8C7B6B;
-  --color-border:       rgba(201, 168, 132, 0.25);
-  --color-border-strong: rgba(201, 168, 132, 0.5);
+  --color-canvas: #000000;
+  --color-surface-1: #151515;
+  --color-ink: #ffffff;
+  --color-ink-muted: #888888;
+  --color-ink-subtle: #222222;
+  --color-hairline: rgba(255, 255, 255, 0.2);
 
-  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
-  --font-sans:  "Montserrat", "Sarabun", system-ui, sans-serif;
-  --font-thai:  "Montserrat", "Sarabun", system-ui, sans-serif;
-  --font-prompt: "Prompt", "Sarabun", system-ui, sans-serif;
-
-  /* Collection Accent Colors */
-  --color-eclipse:       #a78bfa; /* Soft deep violet/amethyst */
-  --color-aurora:        #2dd4bf; /* Iridescent aurora mint/teal */
-  --color-soleil:        #fbbf24; /* Warm amber/golden yellow */
-  --color-vert:          #34d399; /* Emerald green */
-  --color-celeste:       #60a5fa; /* Cosmic celestial sapphire blue */
+  /* Font variable aliases */
+  --font-serif: var(--font-display), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-ui), var(--font-thai), "Josefin Sans", "IBM Plex Sans Thai", sans-serif;
 }
 
 /* ── Base Resets ───────────────────────────────────────────────────── */
-*, *::before, *::after { box-sizing: border-box; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
-  font-family: var(--font-sans);
+  font-family: var(--font-ui), var(--font-thai), "Josefin Sans", "IBM Plex Sans Thai", sans-serif;
   color: var(--color-ink);
-  background: var(--color-cream);
+  background-color: var(--color-canvas);
   -webkit-font-smoothing: antialiased;
 }
 
-/* Body text: Montserrat with Sarabun fallback */
-p, li, span, td { font-family: var(--font-sans); }
-/* Headings: Cormorant Garamond with Prompt fallback */
-h1, h2, h3, h4 { font-family: var(--font-prompt); }
+/* Body text: Josefin Sans + IBM Plex Sans Thai */
+p, li, span, td {
+  font-family: var(--font-ui), var(--font-thai), "Josefin Sans", "IBM Plex Sans Thai", sans-serif;
+}
+
+/* Headings: Cormorant Garamond (light 300, uppercase, 2.5px tracking) */
+h1, h2, h3, h4 {
+  font-family: var(--font-display), "Cormorant Garamond", Georgia, serif;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+}
 
 /* ── Utility Layer ─────────────────────────────────────────────────── */
 @layer utilities {
   .font-serif-italic {
-    font-family: var(--font-serif);
+    font-family: var(--font-display), "Cormorant Garamond", Georgia, serif;
     font-style: italic;
   }
 
-  .text-champagne   { color: var(--color-champagne); }
-  .text-champagne-dk { color: var(--color-champagne-dk); }
-  .bg-champagne     { background-color: var(--color-champagne); }
+  .font-display-atelier {
+    font-family: var(--font-display), "Cormorant Garamond", Georgia, serif;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+  }
 
-  .border-champagne { border-color: var(--color-border-strong); }
+  .font-ui-atelier {
+    font-family: var(--font-ui), var(--font-thai), "Josefin Sans", "IBM Plex Sans Thai", sans-serif;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .border-hairline {
+    border-color: var(--color-hairline);
+  }
 
   /* Staggered fade-up for page sections */
   .animate-stagger > * {
@@ -70,61 +84,51 @@ h1, h2, h3, h4 { font-family: var(--font-prompt); }
 
 /* ── Component Layer ───────────────────────────────────────────────── */
 @layer components {
-  /* Button primary */
-  .btn-primary {
-    @apply inline-flex items-center justify-center gap-2
-           bg-champagne-400 text-white
-           px-6 py-3 rounded
-           font-sans font-semibold text-sm tracking-wide
-           transition-colors duration-200
-           hover:bg-champagne-600
-           focus:outline-none focus:ring-2 focus:ring-champagne-400 focus:ring-offset-2
-           disabled:opacity-50 disabled:cursor-not-allowed;
-  }
-
-  /* Button outline */
+  /* Ghost Pill CTA Buttons (ONLY CTAs use pill radius) */
+  .btn-cta,
+  .btn-primary,
   .btn-outline {
     @apply inline-flex items-center justify-center gap-2
-           border border-champagne-400 text-champagne-600
-           px-6 py-3 rounded
-           font-sans font-semibold text-sm tracking-wide
+           bg-transparent text-ink border border-ink
+           px-7 py-3 rounded-[99px]
+           font-ui font-light text-xs uppercase tracking-[2px]
            transition-colors duration-200
-           hover:bg-champagne-200
-           focus:outline-none focus:ring-2 focus:ring-champagne-400 focus:ring-offset-2;
+           hover:bg-white/10
+           focus:outline-none focus:ring-1 focus:ring-ink focus:ring-offset-2 focus:ring-offset-canvas
+           disabled:opacity-40 disabled:cursor-not-allowed;
   }
 
-  /* Card */
+  /* Card / Panel (0px border-radius, zero drop shadow) */
   .card {
-    @apply bg-white border border-champagne-200 rounded-xl
-           shadow-warm-sm hover:shadow-warm-md
-           transition-shadow duration-300;
+    @apply bg-surface-1 border border-hairline rounded-none shadow-none
+           transition-colors duration-300;
   }
 
-  /* Form input */
+  /* Form input (0px border-radius) */
   .input {
-    @apply w-full bg-white border border-champagne-200
-           rounded-lg px-4 py-3
-           text-ink-800 text-sm font-thai
-           placeholder:text-ink-300
-           focus:outline-none focus:ring-2 focus:ring-champagne-400 focus:border-transparent
+    @apply w-full bg-surface-1 border border-hairline
+           rounded-none px-4 py-3
+           text-ink text-sm font-ui
+           placeholder:text-ink-muted
+           focus:outline-none focus:border-ink
            transition-colors duration-200;
   }
 
   /* Section heading */
   .section-title {
-    @apply font-serif text-display-md font-bold text-ink-800 leading-tight;
+    @apply font-display text-display-md font-light uppercase tracking-[2.5px] text-ink leading-tight;
   }
 
   /* Eyebrow label */
   .eyebrow {
-    @apply text-xs font-semibold tracking-widest uppercase text-champagne-600;
+    @apply font-ui text-xs font-light tracking-[2px] uppercase text-ink-muted;
   }
 
-  /* Collection badge */
+  /* Collection badge (0px border-radius) */
   .badge-collection {
-    @apply inline-block text-xs font-semibold tracking-widest uppercase
-           bg-champagne-200 text-champagne-700
-           px-3 py-1 rounded-sm border border-champagne-300;
+    @apply inline-block font-ui text-xs font-light tracking-[2px] uppercase
+           bg-transparent text-ink-muted
+           px-3 py-1 rounded-none border border-hairline;
   }
 }
 
@@ -159,11 +163,6 @@ h1, h2, h3, h4 { font-family: var(--font-prompt); }
   to   { transform: rotate(0deg); }
 }
 
-@keyframes breathingGlow {
-  0%, 100% { filter: drop-shadow(0 0 15px currentColor) brightness(1); }
-  50% { filter: drop-shadow(0 0 35px currentColor) brightness(1.25); }
-}
-
 @keyframes floatUp {
   0% { transform: translateY(0) scale(0.8); opacity: 0; }
   10% { opacity: 0.8; }
@@ -183,10 +182,6 @@ h1, h2, h3, h4 { font-family: var(--font-prompt); }
 
 .animate-ring-rotate-rev {
   animation: ringRotationRev 20s linear infinite;
-}
-
-.animate-glow {
-  animation: breathingGlow 4s ease-in-out infinite;
 }
 
 .animate-pulse-warm {

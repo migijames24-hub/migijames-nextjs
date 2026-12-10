@@ -1,70 +1,73 @@
 const TESTIMONIALS = [
   {
     name: 'คุณอรอนงค์ ว.',
-    zodiac: 'ราศีสิงห์ · ธาตุไฟ',
-    stone: '💎 บุษราคัมพรีเมียม',
-    quote: 'ตั้งแต่ใส่แหวนบุษราคัมที่ MigiJames ออกแบบให้ตามดวงชะตา รู้สึกได้เลยว่าชีวิตงานดีขึ้นมากอย่างเห็นได้ชัด ลูกค้าและพันธมิตรให้ความไว้วางใจเจรจาง่ายขึ้นอย่างน่าประหลาดใจค่ะ',
-    type: 'เสริมการเงิน · แหวน Bespoke',
+    role: 'Executive Director · ราศีสิงห์',
+    stone: 'Yellow Sapphire · Bespoke Ring',
+    quote:
+      'ตั้งแต่สวมใส่แหวนบุษราคัมที่ MIGI & JAMES ออกแบบให้สอดคล้องกับพลังงานเฉพาะตัว รู้สึกได้ถึงความนิ่งและคมชัดในการตัดสินใจทางธุรกิจ การเจรจากับพาร์ทเนอร์ระดับสูงเป็นไปอย่างราบรื่นและมั่นคงขึ้นมากค่ะ',
+    type: 'Executive Alignment · แหวนสั่งทำพิเศษ',
   },
   {
     name: 'คุณวิชัย ส.',
-    zodiac: 'ราศีกรกฎ · ธาตุน้ำ',
-    stone: '✨ มุกแท้ & มูนสโตนนำโชค',
-    quote: 'เลือกสั่งทำสร้อยมุกและมูนสโตนให้ภรรยาตามคำแนะนำจากพื้นดวง เธอประทับใจและชอบการออกแบบมาก รู้สึกถึงความสุข พลังงานเชิงบวก และความมั่นใจในทุกครั้งที่เธอสวมใส่ครับ',
-    type: 'เสริมความรักและความอบอุ่น · สร้อยคอ',
+    role: 'Managing Partner · ราศีกรกฎ',
+    stone: 'South Sea Pearl & Moonstone',
+    quote:
+      'เลือกสั่งออกแบบสร้อยมุกและมูนสโตนให้ภรรยาในวาระสำคัญ เธอประทับใจในความประณีตและการถอดรหัสพลังงานที่สะท้อนตัวตนของเธอได้อย่างแท้จริง เป็นความสง่างามที่สวมใส่ได้ทุกวันครับ',
+    type: 'Inner Harmony · สร้อยคอดีไซน์เฉพาะบุคคล',
   },
   {
     name: 'คุณมาลี ท.',
-    zodiac: 'ราศีมกร · ธาตุดิน',
-    stone: '💍 เพชรคัดสรรพิเศษ',
-    quote: 'MigiJames ไม่ใช่เพียงร้านเครื่องประดับทั่วไป แต่คือการถอดรหัสร้อยเรียงเรื่องราวชีวิตและพลังงานที่ดีของเราลงในผลงาน ประทับใจผลงานอันประณีตและการเอาใจใส่จนต้องบอกต่อครอบครัวเลยค่ะ',
-    type: 'เสริมบารมีและอำนาจ · ต่างหูดีไซน์พิเศษ',
+    role: 'Founder & CEO · ราศีมกร',
+    stone: 'Curated Natural Diamond',
+    quote:
+      'MIGI & JAMES ไม่ใช่เพียงจิวเวลรีทั่วไป แต่คือการออกแบบพลังงานส่วนบุคคลที่ถ่ายทอดเรื่องราวและเป้าหมายชีวิตลงในชิ้นงานอย่างมีรสนิยม ใส่แล้วรู้สึกถึงสมดุลภายในและความมั่นใจในทุกบทบาทค่ะ',
+    type: 'Sovereign Presence · ต่างหูดีไซน์พิเศษ',
   },
 ]
 
 export default function TestimonialsSection() {
   return (
-    <section className="bg-cream-100 py-24 md:py-32 px-6">
+    <section className="bg-canvas border-t border-hairline py-24 md:py-32 px-6">
       <div className="max-w-7xl mx-auto">
         {/* Section Title */}
         <div className="text-center mb-16">
-          <div className="text-xs font-semibold tracking-widest uppercase text-champagne-600 flex items-center justify-center gap-4 mb-4">
-            <span className="w-8 h-px bg-champagne-300" />
-            Client Testimonials
-            <span className="w-8 h-px bg-champagne-300" />
+          <div className="font-ui-atelier text-[11px] text-ink-muted flex items-center justify-center gap-4 mb-5">
+            <span className="w-8 h-px bg-hairline" />
+            Client Perspectives
+            <span className="w-8 h-px bg-hairline" />
           </div>
-          <h2 className="font-prompt text-display-md text-ink-800 font-bold mb-4">
-            เสียงสะท้อนความประทับใจจาก <em className="font-serif-italic text-champagne-600 not-italic">ลูกค้าจริง</em>
+          <h2 className="font-display-atelier text-display-md text-ink mb-5">
+            Reflections of <span className="font-serif-italic">Alignment</span>
           </h2>
-          <p className="font-sans text-[15px] md:text-sm text-ink-600 max-w-md mx-auto leading-relaxed">
-            หลายพันเรื่องราวการจัดสรรพลังงานที่เปลี่ยนเป็นความสุขและความมั่นใจในการดำเนินชีวิตของลูกค้าคนสำคัญ
+          <p className="font-ui text-[15px] font-light text-ink-muted max-w-lg mx-auto leading-relaxed">
+            เรื่องราวจากผู้บริหารและสุภาพสตรีที่เลือกออกแบบพลังงานเฉพาะบุคคลร่วมกับ MIGI &amp; JAMES เพื่อความสมดุลภายในและศักยภาพที่เหนือระดับ
           </p>
         </div>
 
         {/* Testimonials Grid */}
         <div className="grid md:grid-cols-3 gap-6">
-          {TESTIMONIALS.map((t, idx) => (
-            <div 
-              key={t.name} 
-              className="bg-white border border-champagne-200/60 rounded-xl p-8 shadow-warm-sm hover:shadow-champagne-sm transition-all duration-300 flex flex-col justify-between"
+          {TESTIMONIALS.map((t) => (
+            <article
+              key={t.name}
+              className="bg-surface-1 border border-hairline rounded-none shadow-none p-8 hover:border-ink/50 transition-colors duration-300 flex flex-col justify-between"
             >
               <div>
-                <div className="font-sans text-xs font-bold tracking-wider text-champagne-600 mb-5">
+                <div className="font-ui-atelier text-[11px] text-ink-muted mb-6">
                   {t.stone}
                 </div>
-                <blockquote className="font-serif-italic text-[16px] text-ink-700 leading-relaxed mb-6">
-                  "{t.quote}"
+                <blockquote className="font-ui text-[15px] font-light text-ink leading-[1.8] mb-8">
+                  &ldquo;{t.quote}&rdquo;
                 </blockquote>
               </div>
-              
-              <div className="border-t border-champagne-200/50 pt-4 mt-4">
-                <div className="font-sans text-sm text-ink-800 font-bold">{t.name}</div>
-                <div className="font-sans text-xs text-ink-600 mt-1">{t.zodiac}</div>
-                <div className="font-sans text-[10px] font-bold tracking-widest uppercase text-champagne-600/70 mt-2">
+
+              <div className="border-t border-hairline pt-5 mt-4">
+                <div className="font-display-atelier text-base text-ink">{t.name}</div>
+                <div className="font-ui text-xs font-light text-ink-muted mt-1">{t.role}</div>
+                <div className="font-ui-atelier text-[10px] text-ink-muted mt-3">
                   {t.type}
                 </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>

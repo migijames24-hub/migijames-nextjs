@@ -2,7 +2,6 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { COLLECTIONS, getCollection } from '@/lib/collections'
 
-
 export async function generateStaticParams() {
   return COLLECTIONS.map((collection) => ({
     slug: collection.slug,
@@ -25,138 +24,129 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
 
   const Icon = collection.icon
 
-  // Mock Products Data (since we don't have DB models yet)
   const mockProducts = [
     {
       id: 1,
       name: `${collection.name} Resonance Ring`,
       price: 28900,
-      image: '/images/masterpiece-heart.png', // Using the existing masterpiece placeholder
+      image: '/images/masterpiece-heart.jpg',
       benefit: `เชื่อมต่อ${collection.energy}`,
     },
     {
       id: 2,
       name: `${collection.name} Celestial Necklace`,
       price: 42900,
-      image: '/images/story-craft.png', // Placeholder
-      benefit: 'ปรับสมดุลจักรวาลภายใน',
+      image: '/images/story-craft1.jpg',
+      benefit: 'ปรับสมดุลพลังงานภายใน',
     },
     {
       id: 3,
       name: `${collection.name} Infinite Bracelet`,
       price: 35000,
-      image: '/images/hero-luxury.png', // Placeholder
-      benefit: 'ดึงดูดพลังงานอย่างต่อเนื่อง',
-    }
+      image: '/images/hero-luxury1.jpg',
+      benefit: 'เสริมสร้างสภาวะ Flow อย่างต่อเนื่อง',
+    },
   ]
 
   return (
-    <main className="min-h-screen bg-cream-50 pt-24 pb-16">
-      
+    <main className="min-h-screen bg-canvas text-ink pt-24 pb-16">
       {/* ── Hero Banner ── */}
-      <section className="relative pt-16 pb-24 md:pt-24 md:pb-32 px-6 overflow-hidden bg-white border-b border-champagne-200">
-        <div className="absolute top-0 right-0 w-1/2 h-full bg-[radial-gradient(ellipse_at_top_right,rgba(201,168,132,0.1),transparent)] pointer-events-none" />
-        <div className="max-w-4xl mx-auto text-center relative z-10 animate-fade-up">
-          
-          <div className="w-20 h-20 bg-champagne-50 border border-champagne-300 rounded-full flex items-center justify-center mx-auto mb-8 shadow-warm-sm">
-             <Icon className="w-10 h-10 text-champagne-700" strokeWidth={1.5} />
+      <section className="relative pt-16 pb-20 md:pt-24 md:pb-28 px-6 bg-canvas border-b border-hairline">
+        <div className="max-w-4xl mx-auto text-center relative z-10">
+          <div className="w-16 h-16 bg-surface-1 border border-hairline rounded-none flex items-center justify-center mx-auto mb-8 shadow-none">
+            <Icon className="w-7 h-7 text-ink" strokeWidth={1.25} />
           </div>
 
-          <div className="text-[10px] font-bold tracking-[0.4em] uppercase text-champagne-600 flex items-center justify-center gap-4 mb-6">
-            <span className="w-12 h-px bg-champagne-300" />
+          <div className="font-ui-atelier text-[11px] tracking-[2.5px] text-ink-muted flex items-center justify-center gap-4 mb-6">
+            <span className="w-12 h-px bg-hairline" />
             {collection.name} COLLECTION
-            <span className="w-12 h-px bg-champagne-300" />
+            <span className="w-12 h-px bg-hairline" />
           </div>
 
-          <h1 className="font-prompt text-[clamp(2.5rem,5vw,4.5rem)] font-light text-ink-900 tracking-wide leading-tight mb-6">
+          <h1 className="font-display-atelier text-display-xl text-ink mb-6">
             {collection.nameTh}
           </h1>
 
-          <p className="font-serif italic text-xl md:text-2xl text-ink-700 font-medium tracking-wider">
-            "{collection.tagline}"
+          <p className="font-serif-italic text-xl md:text-2xl text-ink-muted tracking-wide">
+            &ldquo;{collection.tagline}&rdquo;
           </p>
-
         </div>
       </section>
 
       {/* ── The Energy Resonance ── */}
-      <section className="py-20 px-6 max-w-3xl mx-auto text-center animate-fade-up" style={{ animationDelay: '200ms' }}>
-        <h2 className="font-prompt text-2xl md:text-3xl font-light text-ink-800 mb-8">
-          พลังงานแห่ง <em className="font-serif-italic text-champagne-600 not-italic">{collection.energy}</em>
+      <section className="py-20 px-6 max-w-3xl mx-auto text-center">
+        <h2 className="font-display-atelier text-display-md text-ink mb-8">
+          พลังงานแห่ง <span className="font-serif-italic lowercase tracking-normal text-ink-muted">{collection.energy}</span>
         </h2>
-        <p className="font-sans text-sm md:text-[15px] text-ink-600 leading-relaxed tracking-wider font-thai opacity-95">
-          {collection.description} คอลเลคชันนี้ถูกรังสรรค์ขึ้นเพื่อตอบสนองต่อคลื่นความถี่ของดวงชะตาที่ต้องการการเติมเต็มในด้านนี้โดยเฉพาะ การสวมใส่อัญมณีในคอลเลคชันนี้เปรียบเสมือนการจูนจิตวิญญาณของคุณให้ตรงกับคลื่นพลังงานของจักรวาล
+        <p className="font-thai font-light text-sm md:text-[15px] text-ink-muted leading-relaxed">
+          {collection.description} คอลเลคชันนี้ถูกรังสรรค์ขึ้นเพื่อตอบสนองต่อคลื่นความถี่เฉพาะบุคคลที่ต้องการความชัดเจนและความสมดุลจากภายในสู่ภายนอก
         </p>
       </section>
 
-      {/* ── Masterpiece Showcase (Mockups) ── */}
-      <section className="py-16 px-6 max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <div className="text-[9px] font-bold tracking-[0.3em] uppercase text-ink-400 mb-2">Exclusive Pieces</div>
-          <h3 className="font-serif text-2xl text-ink-800">The Masterpieces</h3>
+      {/* ── Masterpiece Showcase ── */}
+      <section className="py-12 px-6 max-w-7xl mx-auto">
+        <div className="text-center mb-14">
+          <p className="font-ui-atelier text-[10px] text-ink-muted mb-2">Exclusive Pieces</p>
+          <h3 className="font-display-atelier text-2xl md:text-3xl text-ink">The Masterpieces</h3>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
-          {mockProducts.map((product, i) => (
-            <div key={product.id} className="group cursor-pointer">
-              <div className="relative aspect-[4/5] bg-white border border-champagne-200/50 rounded-sm overflow-hidden mb-6 shadow-sm group-hover:shadow-warm-md transition-all duration-500">
-                <img 
-                  src={product.image} 
+        <div className="grid md:grid-cols-3 gap-6">
+          {mockProducts.map((product) => (
+            <article
+              key={product.id}
+              className="group bg-surface-1 border border-hairline rounded-none shadow-none p-6 transition-colors duration-300 hover:border-ink/50"
+            >
+              <div className="relative aspect-[4/5] bg-canvas border border-hairline rounded-none overflow-hidden mb-6">
+                <img
+                  src={product.image}
                   alt={product.name}
-                  className="w-full h-full object-cover transition-transform duration-[2000ms] ease-out group-hover:scale-105"
-                  style={{ filter: 'grayscale(20%) sepia(10%) contrast(105%)' }}
+                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink-900/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                
-                {/* Overlay Tags */}
-                <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1.5 text-[8px] tracking-[0.2em] uppercase font-bold text-champagne-700 rounded-sm">
+                <div className="absolute top-3 left-3 bg-canvas/85 border border-hairline rounded-none px-2.5 py-1 font-ui-atelier text-[9px] text-ink-muted">
                   {collection.name} Series
                 </div>
               </div>
 
-              <div className="text-center px-4">
-                <h4 className="font-prompt text-lg text-ink-800 font-medium mb-2 group-hover:text-champagne-600 transition-colors">
+              <div>
+                <h4 className="font-display-atelier text-xl text-ink mb-2">
                   {product.name}
                 </h4>
-                <div className="font-serif italic text-xs text-ink-500 mb-4 tracking-wider">
-                  ✦ {product.benefit} ✦
-                </div>
-                <div className="font-sans text-sm text-ink-900 font-bold tracking-widest">
+                <p className="font-thai font-light text-xs text-ink-muted mb-4">
+                  {product.benefit}
+                </p>
+                <p className="font-ui font-light text-sm text-ink tracking-[1.5px]">
                   ฿{product.price.toLocaleString()}
-                </div>
+                </p>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </section>
 
       {/* ── CTA / Next Steps ── */}
-      <section className="py-24 px-6 mt-12 bg-white border-y border-champagne-200/50 text-center">
-        <h2 className="font-prompt text-3xl font-light text-ink-800 mb-6">
-          ค้นหาความถี่ที่ใช่สำหรับคุณ
+      <section className="py-20 px-6 mt-12 bg-surface-1 border-y border-hairline text-center">
+        <h2 className="font-display-atelier text-display-md text-ink mb-6">
+          DISCOVER YOUR PERSONAL ENERGY
         </h2>
-        <p className="font-sans text-xs text-ink-500 max-w-xl mx-auto mb-10 leading-relaxed tracking-wider">
-          อยากรู้ว่าคอลเลคชัน {collection.nameTh} นี้เหมาะสมกับโครงสร้างดวงดาวของคุณหรือไม่? ให้ระบบ Astro Matching ของเราประเมินความสอดคล้องของพลังงานให้คุณ
+        <p className="font-thai font-light text-sm text-ink-muted max-w-xl mx-auto mb-10 leading-relaxed">
+          ค้นหาว่าคอลเลคชัน {collection.nameTh} นี้สอดคล้องกับโครงสร้างพลังงานเฉพาะตัวของคุณอย่างไร ผ่านกระบวนการ Personal Energy Design ของ MIGI &amp; JAMES
         </p>
-        
+
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Link 
-            href="/#astro-match" 
-            className="px-8 py-4 bg-ink-800 text-cream-50 text-[10px] tracking-[0.2em] uppercase font-bold rounded-sm
-                       hover:bg-champagne-600 hover:text-white transition-all duration-500 shadow-warm-md w-full sm:w-auto"
+          <Link
+            href="/#astro-match"
+            className="inline-flex items-center justify-center px-8 py-3.5 rounded-[99px] bg-transparent border border-white text-white font-ui text-[12px] font-normal uppercase tracking-[2px] transition-colors duration-300 hover:bg-white hover:text-black w-full sm:w-auto"
           >
-            Astro Matching
+            DISCOVER YOUR ENERGY
           </Link>
-          <Link 
-            href="/#collections" 
-            className="px-8 py-4 border border-champagne-300 text-ink-800 text-[10px] tracking-[0.2em] uppercase font-bold rounded-sm
-                       hover:border-ink-800 hover:bg-ink-800 hover:text-white transition-all duration-500 w-full sm:w-auto"
+          <Link
+            href="/#collections"
+            className="inline-flex items-center justify-center px-8 py-3.5 rounded-[99px] bg-transparent border border-white text-white font-ui text-[12px] font-normal uppercase tracking-[2px] transition-colors duration-300 hover:bg-white hover:text-black w-full sm:w-auto"
           >
-            Back to Collections
+            BACK TO COLLECTIONS
           </Link>
         </div>
       </section>
-
     </main>
   )
 }

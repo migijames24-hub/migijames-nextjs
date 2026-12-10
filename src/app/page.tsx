@@ -1,25 +1,27 @@
-import NavBar from "@/components/layout/NavBar";
-import HeroSection from "@/components/sections/HeroSection";
+import TopNav from "@/components/layout/TopNav";
+import AtelierHero from "@/components/sections/AtelierHero";
+import BrandPhilosophySection from "@/components/sections/BrandPhilosophySection";
+import CollectionEditorialGrid from "@/components/sections/CollectionEditorialGrid";
 import StorySection from "@/components/sections/StorySection";
 import CollectionsSection from "@/components/sections/CollectionsSection";
-import AstroMatchSection from "@/components/sections/AstroMatchSection";
+import EnergyAlignmentRitual from "@/components/sections/EnergyAlignmentRitual";
 import BespokeSection from "@/components/sections/BespokeSection";
 import TestimonialsSection from "@/components/sections/TestimonialsSection";
-import BookingSection from "@/components/sections/BookingSection";
 import FooterSection from "@/components/layout/FooterSection";
 
 export default function HomePage() {
   return (
     <>
-      <NavBar />
-      <main className="min-h-screen">
-        <HeroSection />
+      <TopNav />
+      <main className="min-h-screen bg-canvas">
+        <AtelierHero />
+        <BrandPhilosophySection />
+        <CollectionEditorialGrid />
         <StorySection />
         <CollectionsSection />
-        <AstroMatchSection />
+        <EnergyAlignmentRitual />
         <BespokeSection />
         <TestimonialsSection />
-        <BookingSection />
       </main>
       <FooterSection />
     </>

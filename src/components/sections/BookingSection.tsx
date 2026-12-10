@@ -43,41 +43,47 @@ export default function BookingSection() {
   }
 
   return (
-    <section id="booking" className="bg-white py-24 md:py-32 px-6 relative">
+    <section id="booking" className="bg-canvas border-t border-hairline py-24 md:py-32 px-6 relative">
       <div className="max-w-2xl mx-auto relative z-10">
         {/* Title Area */}
         <div className="text-center mb-16 animate-fade-up">
-          <div className="text-xs font-semibold tracking-widest uppercase text-champagne-600 flex items-center justify-center gap-4 mb-4">
-            <span className="w-8 h-px bg-champagne-300" />
-            Reservation & Consultation
-            <span className="w-8 h-px bg-champagne-300" />
+          <div className="font-ui-atelier text-[11px] text-ink-muted flex items-center justify-center gap-4 mb-5">
+            <span className="w-8 h-px bg-hairline" />
+            Private Consultation
+            <span className="w-8 h-px bg-hairline" />
           </div>
-          <h2 className="font-prompt text-display-md text-ink-800 font-bold mb-4">
-            เริ่มต้นการเดินทาง <em className="font-serif-italic text-champagne-600 not-italic">จัดสรรพลังงานชีวิต</em>
+          <h2 className="font-display-atelier text-display-md text-ink mb-5">
+            Book a Private <span className="font-serif-italic">Consultation</span>
           </h2>
-          <p className="font-sans text-sm text-ink-500 leading-relaxed">
-            ลงทะเบียนจองสิทธิ์นัดปรึกษาออกแบบพลังงานและอัญมณีเฉพาะบุคคลฟรี ไม่มีค่าใช้จ่าย 
-            ผู้เชี่ยวชาญส่วนตัวจะติดต่อกลับผ่านช่องทางของคุณเพื่อยืนยันวันนัดหมายภายใน 24 ชั่วโมง
+          <p className="font-ui text-sm font-light text-ink-muted leading-relaxed max-w-lg mx-auto">
+            นัดหมายเพื่อรับคำปรึกษาการออกแบบพลังงานส่วนบุคคลและจิวเวลรีเฉพาะคุณแบบ 1:1 กับดีไซเนอร์ของ MIGI &amp; JAMES โดยทีมงานจะติดต่อกลับเพื่อยืนยันตารางเวลาภายใน 24 ชั่วโมง
           </p>
         </div>
 
         {status === 'sent' ? (
-          <div className="border border-champagne-300 bg-cream-50 rounded-2xl p-12 text-center shadow-champagne-sm animate-fade-in">
-            <div className="text-5xl mb-6">✨</div>
-            <h3 className="font-prompt text-2xl text-ink-800 font-bold mb-4">ทางเราได้รับข้อมูลของคุณแล้ว</h3>
-            <p className="font-sans text-sm text-ink-600 leading-relaxed max-w-sm mx-auto mb-8">
-              ทีมผู้เชี่ยวชาญการถอดรหัสพลังงานดวงชะตาของ MigiJames จะดำเนินการตรวจสอบเบื้องต้น และโทรติดต่อกลับท่านโดยเร็วที่สุดเพื่อยืนยันวันและเวลาทำการปรึกษาค่ะ
+          <div className="bg-surface-1 border border-hairline rounded-none shadow-none p-12 text-center animate-fade-in">
+            <div className="font-ui-atelier text-[11px] text-ink-muted mb-4">
+              Reservation Received
+            </div>
+            <h3 className="font-display-atelier text-2xl text-ink mb-4">
+              ได้รับข้อมูลการนัดหมายเรียบร้อยแล้ว
+            </h3>
+            <p className="font-ui text-sm font-light text-ink-muted leading-relaxed max-w-sm mx-auto mb-8">
+              ทีม Personal Energy Designers ของ MIGI &amp; JAMES จะดำเนินการตรวจสอบข้อมูลเบื้องต้น และติดต่อกลับท่านโดยเร็วที่สุดเพื่อยืนยันวันและเวลาสำหรับ Private Consultation ค่ะ
             </p>
-            <div className="text-xs text-champagne-600 font-semibold uppercase tracking-wider">
-              ✦ Thank you for trusting MigiJames ✦
+            <div className="font-ui-atelier text-[11px] text-ink">
+              Thank you for trusting MIGI &amp; JAMES
             </div>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="bg-cream-50/50 border border-champagne-200/60 rounded-2xl p-8 md:p-12 shadow-warm-sm space-y-6 animate-fade-up">
+          <form
+            onSubmit={handleSubmit}
+            className="bg-surface-1 border border-hairline rounded-none shadow-none p-8 md:p-12 space-y-6 animate-fade-up"
+          >
             {/* Input Row: Name & Phone */}
             <div className="grid md:grid-cols-2 gap-6">
-              <div className="space-y-2">
-                <label className="block font-sans text-xs font-semibold tracking-wide text-ink-800">
+              <div className="space-y-2.5">
+                <label className="block font-ui-atelier text-[11px] text-ink">
                   ชื่อ-นามสกุลของคุณ *
                 </label>
                 <input
@@ -85,13 +91,13 @@ export default function BookingSection() {
                   required
                   value={form.name}
                   onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
-                  className="input"
+                  className="input rounded-none bg-canvas border border-hairline text-ink placeholder:text-ink-muted focus:border-ink"
                   placeholder="กรุณาระบุชื่อ นามสกุล"
                   suppressHydrationWarning={true}
                 />
               </div>
-              <div className="space-y-2">
-                <label className="block font-sans text-xs font-semibold tracking-wide text-ink-800">
+              <div className="space-y-2.5">
+                <label className="block font-ui-atelier text-[11px] text-ink">
                   เบอร์โทรศัพท์ติดต่อ *
                 </label>
                 <input
@@ -99,7 +105,7 @@ export default function BookingSection() {
                   required
                   value={form.phone}
                   onChange={e => setForm(f => ({ ...f, phone: e.target.value }))}
-                  className="input"
+                  className="input rounded-none bg-canvas border border-hairline text-ink placeholder:text-ink-muted focus:border-ink"
                   placeholder="08x-xxx-xxxx"
                   suppressHydrationWarning={true}
                 />
@@ -108,41 +114,41 @@ export default function BookingSection() {
 
             {/* Input Row: Email, LINE ID & Birthday */}
             <div className="grid md:grid-cols-3 gap-6">
-              <div className="space-y-2">
-                <label className="block font-sans text-xs font-semibold tracking-wide text-ink-800">
-                  ที่อยู่อีเมลของคุณ (ไม่บังคับ)
+              <div className="space-y-2.5">
+                <label className="block font-ui-atelier text-[11px] text-ink">
+                  อีเมล (ไม่บังคับ)
                 </label>
                 <input
                   type="email"
                   value={form.email}
                   onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
-                  className="input"
+                  className="input rounded-none bg-canvas border border-hairline text-ink placeholder:text-ink-muted focus:border-ink"
                   placeholder="email@example.com"
                   suppressHydrationWarning={true}
                 />
               </div>
-              <div className="space-y-2">
-                <label className="block font-sans text-xs font-semibold tracking-wide text-ink-800">
-                  LINE ID สำหรับติดต่อกลับ (ถ้ามี)
+              <div className="space-y-2.5">
+                <label className="block font-ui-atelier text-[11px] text-ink">
+                  LINE ID (ถ้ามี)
                 </label>
                 <input
                   type="text"
                   value={form.lineId}
                   onChange={e => setForm(f => ({ ...f, lineId: e.target.value }))}
-                  className="input"
+                  className="input rounded-none bg-canvas border border-hairline text-ink placeholder:text-ink-muted focus:border-ink"
                   placeholder="Line ID"
                   suppressHydrationWarning={true}
                 />
               </div>
-              <div className="space-y-2">
-                <label className="block font-sans text-xs font-semibold tracking-wide text-ink-800">
-                  วัน/เดือน/ปี เกิด (เพื่อถอดรหัสพื้นดวงเบื้องต้น)
+              <div className="space-y-2.5">
+                <label className="block font-ui-atelier text-[11px] text-ink">
+                  วัน/เดือน/ปี เกิด (ไม่บังคับ)
                 </label>
                 <input
                   type="date"
                   value={form.birthday}
                   onChange={e => setForm(f => ({ ...f, birthday: e.target.value }))}
-                  className="input"
+                  className="input rounded-none bg-canvas border border-hairline text-ink placeholder:text-ink-muted focus:border-ink"
                   suppressHydrationWarning={true}
                 />
               </div>
@@ -150,24 +156,24 @@ export default function BookingSection() {
 
             {/* Channel selection */}
             <div className="space-y-3">
-              <label className="block font-sans text-xs font-semibold tracking-wide text-ink-800">
-                ช่องทางการพูดคุยปรึกษาที่ท่านสะดวกที่สุด
+              <label className="block font-ui-atelier text-[11px] text-ink">
+                รูปแบบการรับคำปรึกษาที่สะดวก
               </label>
               <div className="grid grid-cols-3 gap-3">
                 {[
                   { value: 'online', label: 'Online (Zoom)' },
-                  { value: 'onsite', label: 'On-site (Gallery)' },
-                  { value: 'workshop', label: 'Exclusive Workshop' },
+                  { value: 'onsite', label: 'Private Atelier' },
+                  { value: 'workshop', label: 'Bespoke Session' },
                 ].map(opt => (
                   <button
                     key={opt.value}
                     type="button"
                     onClick={() => setForm(f => ({ ...f, type: opt.value as typeof form.type }))}
                     className={`
-                      font-sans text-[11px] tracking-wide py-3.5 px-2 rounded-lg border font-semibold text-center transition-all duration-300
+                      font-ui-atelier text-[11px] py-3.5 px-2 rounded-none border text-center transition-colors duration-200
                       ${form.type === opt.value
-                        ? 'border-champagne-400 bg-champagne-100/50 text-champagne-700 shadow-sm'
-                        : 'border-champagne-200 bg-white text-ink-600 hover:border-champagne-300 hover:bg-cream-50'
+                        ? 'border-ink bg-ink text-canvas'
+                        : 'border-hairline bg-canvas text-ink-muted hover:border-ink/50 hover:text-ink'
                       }
                     `}
                     suppressHydrationWarning={true}
@@ -179,34 +185,34 @@ export default function BookingSection() {
             </div>
 
             {/* Inquiry textarea */}
-            <div className="space-y-2">
-              <label className="block font-sans text-xs font-semibold tracking-wide text-ink-800">
-                รายละเอียดเรื่องที่ท่านสนใจ หรือ อัญมณีที่ต้องการเป็นพิเศษ
+            <div className="space-y-2.5">
+              <label className="block font-ui-atelier text-[11px] text-ink">
+                รายละเอียดหรือความตั้งใจในการออกแบบชิ้นงาน
               </label>
               <textarea
                 rows={4}
                 value={form.topic}
                 onChange={e => setForm(f => ({ ...f, topic: e.target.value }))}
-                className="input resize-none"
-                placeholder="เช่น สนใจสั่งทำแหวน Heart Infinity เสริมการเงิน, ต้องการวางพื้นดวงหมั้นคู่รัก"
+                className="input rounded-none bg-canvas border border-hairline text-ink placeholder:text-ink-muted focus:border-ink resize-none"
+                placeholder="เช่น สนใจออกแบบแหวนสำหรับเสริมความนิ่งและการตัดสินใจในบทบาทผู้บริหาร"
                 suppressHydrationWarning={true}
               />
             </div>
 
             {/* Submit button & errors */}
-            <div className="pt-4">
+            <div className="pt-4 flex flex-col items-center">
               <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="btn-primary w-full py-4 shadow-warm-sm"
+                className="w-full py-4 rounded-[99px] bg-transparent border border-ink text-ink font-ui-atelier text-xs transition-colors duration-300 hover:bg-ink hover:text-canvas focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-surface-1 disabled:opacity-40 disabled:cursor-not-allowed"
                 suppressHydrationWarning={true}
               >
-                {status === 'sending' ? 'กำลังส่งข้อมูลนัดหมาย...' : 'จองสิทธิ์ปรึกษาพิเศษส่วนตัวส่วนบุคคล'}
+                {status === 'sending' ? 'Submitting Request...' : 'Book a Private Consultation'}
               </button>
-              
+
               {status === 'error' && (
-                <p className="font-sans text-xs font-semibold text-error text-center mt-4">
-                  ❌ เกิดข้อผิดพลาดชั่วคราว กรุณาตรวจสอบข้อมูลหรือลองใหม่อีกครั้ง หรือติดต่อโดยตรงทาง LINE
+                <p className="font-ui text-xs font-light text-ink border border-hairline bg-canvas rounded-none px-4 py-2.5 text-center mt-4 w-full">
+                  เกิดข้อผิดพลาดชั่วคราว กรุณาตรวจสอบข้อมูลหรือลองใหม่อีกครั้ง
                 </p>
               )}
             </div>

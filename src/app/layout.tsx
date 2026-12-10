@@ -1,33 +1,26 @@
 import type { Metadata } from "next";
-import { Montserrat, Cormorant_Garamond, Sarabun, Prompt } from "next/font/google";
+import { Cormorant_Garamond, Josefin_Sans, IBM_Plex_Sans_Thai } from "next/font/google";
 import "./globals.css";
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-sans",
-  display: "swap",
-});
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["300", "400", "500"],
   style: ["normal", "italic"],
-  variable: "--font-serif",
+  variable: "--font-display",
   display: "swap",
 });
 
-const sarabun = Sarabun({
+const josefin = Josefin_Sans({
+  subsets: ["latin"],
+  weight: ["300", "400"],
+  variable: "--font-ui",
+  display: "swap",
+});
+
+const ibmPlexSansThai = IBM_Plex_Sans_Thai({
   subsets: ["thai", "latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["300", "400"],
   variable: "--font-thai",
-  display: "swap",
-});
-
-const prompt = Prompt({
-  subsets: ["thai", "latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-prompt",
   display: "swap",
 });
 
@@ -67,7 +60,7 @@ const organizationSchema = {
   alternateName: "มิจิเจมส์",
   url: "https://migijames.com",
   logo: "https://migijames.com/images/logo.png",
-  image: "https://migijames.com/images/hero-luxury.png",
+  image: "https://migijames.com/images/hero-luxury1.jpg",
   description:
     "MigiJames คือแบรนด์อัญมณีสั่งทำเฉพาะบุคคล (Bespoke Sacred Jewelry) ในประเทศไทย ที่เชี่ยวชาญการปรับความถี่พลังงานอัญมณีแท้ให้สอดรับดวงชะตาและราศีเฉพาะบุคคล ด้วยประสบการณ์กว่า 7 ปีและผลงานกว่า 500 ชิ้น",
   foundingDate: "2017",
@@ -117,7 +110,7 @@ const faqSchema = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="th" className={`${montserrat.variable} ${cormorant.variable} ${sarabun.variable} ${prompt.variable}`}>
+    <html lang="th" className={`${cormorant.variable} ${josefin.variable} ${ibmPlexSansThai.variable}`}>
       <head>
         <script
           type="application/ld+json"
@@ -128,7 +121,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
         />
       </head>
-      <body className="bg-cream-100 text-ink-800 font-sans antialiased">
+      <body className="bg-canvas text-ink font-ui antialiased">
         {children}
       </body>
     </html>
