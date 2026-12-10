@@ -44,6 +44,11 @@ export default function AtelierHero() {
         width={1920}
         height={1080}
         poster="/images/hero-luxury1.jpg"
+        onLoadedMetadata={() => {
+          if (videoRef.current) {
+            videoRef.current.playbackRate = 0.85;
+          }
+        }}
         className="absolute inset-0 h-full w-full object-cover object-center"
       >
         <source src="/vidios/atelier-hero.mp4" type="video/mp4" />
